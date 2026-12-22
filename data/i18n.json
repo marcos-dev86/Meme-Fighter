@@ -1011,7 +1011,15 @@
       "vs_keyboard_hint": "TECLADO: WASD/SETAS para navegar · ENTER para confirmar · BACKSPACE para voltar",
       "vs_slot_p1": "JOGADOR 1",
       "vs_slot_confirmed": "P1 CONFIRMADO",
-      "vs_slot_waiting": "AGUARDANDO CONFIRMAÇÃO"
+      "vs_slot_waiting": "AGUARDANDO CONFIRMAÇÃO",
+      "opt_cat_video": "VÍDEO",
+      "opt_master": "VOLUME GERAL",
+      "opt_fullscreen": "TELA CHEIA",
+      "opt_vsync": "SINCRONIZAÇÃO VERTICAL",
+      "opt_video_note": "Ajustes de exibição para PC. As alterações de tela cheia e V-Sync são aplicadas imediatamente.",
+      "profile_achievement_highlights": "CONQUISTAS EM DESTAQUE",
+      "profile_achievement_all": "VER TODAS",
+      "profile_achievement_empty": "Desbloqueie conquistas para exibir seus destaques aqui."
     },
     "en": {
       "quest_rival_offer": "Gadigago wants to fight you right now. Accept the challenge?",
@@ -2017,7 +2025,15 @@
       "vs_keyboard_hint": "KEYBOARD: WASD/ARROWS to navigate · ENTER to confirm · BACKSPACE to go back",
       "vs_slot_p1": "PLAYER 1",
       "vs_slot_confirmed": "P1 CONFIRMED",
-      "vs_slot_waiting": "WAITING FOR CONFIRMATION"
+      "vs_slot_waiting": "WAITING FOR CONFIRMATION",
+      "opt_cat_video": "VIDEO",
+      "opt_master": "MASTER VOLUME",
+      "opt_fullscreen": "FULLSCREEN",
+      "opt_vsync": "VERTICAL SYNC",
+      "opt_video_note": "PC display settings. Fullscreen and V-Sync changes are applied immediately.",
+      "profile_achievement_highlights": "ACHIEVEMENT HIGHLIGHTS",
+      "profile_achievement_all": "VIEW ALL",
+      "profile_achievement_empty": "Unlock achievements to show your highlights here."
     },
     "es": {
       "quest_rival_offer": "Gadigago quiere pelear contigo ahora. Aceptas el desafio?",
@@ -3023,7 +3039,15 @@
       "vs_keyboard_hint": "TECLADO: WASD/FLECHAS para navegar · ENTER para confirmar · BACKSPACE para volver",
       "vs_slot_p1": "JUGADOR 1",
       "vs_slot_confirmed": "P1 CONFIRMADO",
-      "vs_slot_waiting": "ESPERANDO CONFIRMACIÓN"
+      "vs_slot_waiting": "ESPERANDO CONFIRMACIÓN",
+      "opt_cat_video": "VÍDEO",
+      "opt_master": "VOLUMEN GENERAL",
+      "opt_fullscreen": "PANTALLA COMPLETA",
+      "opt_vsync": "SINCRONIZACIÓN VERTICAL",
+      "opt_video_note": "Ajustes de pantalla para PC. Los cambios de pantalla completa y V-Sync se aplican inmediatamente.",
+      "profile_achievement_highlights": "LOGROS DESTACADOS",
+      "profile_achievement_all": "VER TODOS",
+      "profile_achievement_empty": "Desbloquea logros para mostrar tus destacados aquí."
     },
     "fr": {
       "quest_rival_offer": "Gadigago veut se battre avec vous maintenant. Accepter le defi ?",
@@ -4029,7 +4053,15 @@
       "vs_keyboard_hint": "CLAVIER : WASD/FLÈCHES pour naviguer · ENTRÉE pour confirmer · RETOUR ARRIÈRE pour revenir",
       "vs_slot_p1": "JOUEUR 1",
       "vs_slot_confirmed": "P1 CONFIRMÉ",
-      "vs_slot_waiting": "EN ATTENTE DE CONFIRMATION"
+      "vs_slot_waiting": "EN ATTENTE DE CONFIRMATION",
+      "opt_cat_video": "VIDÉO",
+      "opt_master": "VOLUME GÉNÉRAL",
+      "opt_fullscreen": "PLEIN ÉCRAN",
+      "opt_vsync": "SYNCHRONISATION VERTICALE",
+      "opt_video_note": "Paramètres d’affichage PC. Le plein écran et la V-Sync sont appliqués immédiatement.",
+      "profile_achievement_highlights": "SUCCÈS À LA UNE",
+      "profile_achievement_all": "TOUT VOIR",
+      "profile_achievement_empty": "Débloquez des succès pour afficher vos récompenses ici."
     },
     "ja": {
       "quest_rival_offer": "ガディガゴが今すぐ戦いたいそうです。挑戦を受けますか？",
@@ -5035,7 +5067,15 @@
       "vs_keyboard_hint": "キーボード: WASD/矢印で移動 · ENTERで決定 · BACKSPACEで戻る",
       "vs_slot_p1": "プレイヤー1",
       "vs_slot_confirmed": "P1 決定済み",
-      "vs_slot_waiting": "決定待ち"
+      "vs_slot_waiting": "決定待ち",
+      "opt_cat_video": "ビデオ",
+      "opt_master": "マスター音量",
+      "opt_fullscreen": "フルスクリーン",
+      "opt_vsync": "垂直同期",
+      "opt_video_note": "PC向けの表示設定です。フルスクリーンと垂直同期の変更はすぐに適用されます。",
+      "profile_achievement_highlights": "注目の実績",
+      "profile_achievement_all": "すべて見る",
+      "profile_achievement_empty": "実績を解除するとここに表示されます。"
     }
   }
 }

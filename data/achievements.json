@@ -11,6 +11,11 @@
       "description": {
         "pt": "Escolha o seu apelido de jogador.",
         "en": "Pick your player nickname."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "nick_set",
+        "gte": 1
       }
     },
     {
@@ -24,6 +29,11 @@
       "description": {
         "pt": "Crie o seu primeiro mundo no modo história.",
         "en": "Create your first world in story mode."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "worlds_created",
+        "gte": 1
       }
     },
     {
@@ -37,6 +47,11 @@
       "description": {
         "pt": "Vença a sua primeira luta.",
         "en": "Win your first fight."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "fights_won",
+        "gte": 1
       }
     },
     {
@@ -50,6 +65,11 @@
       "description": {
         "pt": "Vença 25 lutas.",
         "en": "Win 25 fights."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "fights_won",
+        "gte": 25
       }
     },
     {
@@ -63,6 +83,11 @@
       "description": {
         "pt": "Vença 100 lutas.",
         "en": "Win 100 fights."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "fights_won",
+        "gte": 100
       }
     },
     {
@@ -76,6 +101,11 @@
       "description": {
         "pt": "Derrote um chefe sem tomar nenhum golpe.",
         "en": "Defeat a boss without taking a single hit."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "flawless_bosses",
+        "gte": 1
       }
     },
     {
@@ -89,6 +119,11 @@
       "description": {
         "pt": "Chegue ao nível 10.",
         "en": "Reach level 10."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "level_max",
+        "gte": 10
       }
     },
     {
@@ -102,6 +137,11 @@
       "description": {
         "pt": "Chegue ao nível 25.",
         "en": "Reach level 25."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "level_max",
+        "gte": 25
       }
     },
     {
@@ -115,6 +155,11 @@
       "description": {
         "pt": "Chegue ao nível 50.",
         "en": "Reach level 50."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "level_max",
+        "gte": 50
       }
     },
     {
@@ -128,6 +173,11 @@
       "description": {
         "pt": "Vá até a Ilha Misteriosa.",
         "en": "Go to Mystery Island."
+      },
+      "condition": {
+        "type": "has",
+        "set": "islands",
+        "id": "misteriosa"
       }
     },
     {
@@ -141,6 +191,11 @@
       "description": {
         "pt": "Vá até a Ilha dos Fragmentos.",
         "en": "Go to Fragments Island."
+      },
+      "condition": {
+        "type": "has",
+        "set": "islands",
+        "id": "fragments"
       }
     },
     {
@@ -154,6 +209,11 @@
       "description": {
         "pt": "Vá até a Ilha do Acampamento.",
         "en": "Go to Camp Island."
+      },
+      "condition": {
+        "type": "has",
+        "set": "islands",
+        "id": "camp"
       }
     },
     {
@@ -167,6 +227,11 @@
       "description": {
         "pt": "Vá até a Ilha dos Cães.",
         "en": "Go to Dog Island."
+      },
+      "condition": {
+        "type": "has",
+        "set": "islands",
+        "id": "dogisland"
       }
     },
     {
@@ -180,6 +245,11 @@
       "description": {
         "pt": "Vá até a Ilha de Gelo.",
         "en": "Go to Ice Island."
+      },
+      "condition": {
+        "type": "has",
+        "set": "islands",
+        "id": "gelo"
       }
     },
     {
@@ -193,6 +263,11 @@
       "description": {
         "pt": "Vá até a Ilha do Vulcão.",
         "en": "Go to Volcano Island."
+      },
+      "condition": {
+        "type": "has",
+        "set": "islands",
+        "id": "vulcao"
       }
     },
     {
@@ -206,6 +281,11 @@
       "description": {
         "pt": "Vá até a Ilha das Trevas.",
         "en": "Go to Dark Island."
+      },
+      "condition": {
+        "type": "has",
+        "set": "islands",
+        "id": "trevas"
       }
     },
     {
@@ -219,6 +299,20 @@
       "description": {
         "pt": "Visite todas as ilhas do reino.",
         "en": "Visit every island in the kingdom."
+      },
+      "condition": {
+        "type": "all",
+        "set": "islands",
+        "ids": [
+          "main",
+          "misteriosa",
+          "fragments",
+          "camp",
+          "dogisland",
+          "gelo",
+          "vulcao",
+          "trevas"
+        ]
       }
     },
     {
@@ -232,6 +326,11 @@
       "description": {
         "pt": "Derrote a Sombra Ladra-Memes.",
         "en": "Defeat the Meme-Stealing Shadow."
+      },
+      "condition": {
+        "type": "has",
+        "set": "bosses",
+        "id": "boss_main"
       }
     },
     {
@@ -245,6 +344,11 @@
       "description": {
         "pt": "Vença o Cara Tranquilo no duelo.",
         "en": "Beat Cara Tranquilo in a duel."
+      },
+      "condition": {
+        "type": "has",
+        "set": "bosses",
+        "id": "boss_chill"
       }
     },
     {
@@ -258,6 +362,11 @@
       "description": {
         "pt": "Vença o Sahur no duelo.",
         "en": "Beat Sahur in a duel."
+      },
+      "condition": {
+        "type": "has",
+        "set": "bosses",
+        "id": "boss_sahur"
       }
     },
     {
@@ -271,6 +380,11 @@
       "description": {
         "pt": "Derrote o Encapuzado Misterioso.",
         "en": "Defeat the Mysterious Hooded One."
+      },
+      "condition": {
+        "type": "has",
+        "set": "bosses",
+        "id": "boss_misteriosa"
       }
     },
     {
@@ -284,6 +398,11 @@
       "description": {
         "pt": "Derrote o Troll Face.",
         "en": "Defeat Troll Face."
+      },
+      "condition": {
+        "type": "has",
+        "set": "bosses",
+        "id": "boss_troll"
       }
     },
     {
@@ -297,6 +416,11 @@
       "description": {
         "pt": "Derrote o Capitão Ferro.",
         "en": "Defeat Captain Iron."
+      },
+      "condition": {
+        "type": "has",
+        "set": "bosses",
+        "id": "boss_camp"
       }
     },
     {
@@ -310,6 +434,11 @@
       "description": {
         "pt": "Derrote o Rei dos Cães.",
         "en": "Defeat the Dog King."
+      },
+      "condition": {
+        "type": "has",
+        "set": "bosses",
+        "id": "boss_dogisland"
       }
     },
     {
@@ -323,6 +452,11 @@
       "description": {
         "pt": "Derrote o Dragão da Floresta.",
         "en": "Defeat the Forest Dragon."
+      },
+      "condition": {
+        "type": "has",
+        "set": "bosses",
+        "id": "boss_fragments"
       }
     },
     {
@@ -336,6 +470,11 @@
       "description": {
         "pt": "Derrote o Sahur God.",
         "en": "Defeat Sahur God."
+      },
+      "condition": {
+        "type": "has",
+        "set": "bosses",
+        "id": "boss_sahur_god"
       }
     },
     {
@@ -349,6 +488,11 @@
       "description": {
         "pt": "Derrote o Dragão do Gelo.",
         "en": "Defeat the Ice Dragon."
+      },
+      "condition": {
+        "type": "has",
+        "set": "bosses",
+        "id": "boss_gelo"
       }
     },
     {
@@ -362,6 +506,11 @@
       "description": {
         "pt": "Derrote o Guardião do Vulcão.",
         "en": "Defeat the Volcano Guardian."
+      },
+      "condition": {
+        "type": "has",
+        "set": "bosses",
+        "id": "boss_vulcao"
       }
     },
     {
@@ -375,6 +524,11 @@
       "description": {
         "pt": "Derrote o Sahur Evil.",
         "en": "Defeat Sahur Evil."
+      },
+      "condition": {
+        "type": "has",
+        "set": "bosses",
+        "id": "boss_sahur_evil"
       }
     },
     {
@@ -388,6 +542,11 @@
       "description": {
         "pt": "Derrote o Dragão Sombrio.",
         "en": "Defeat the Shadow Dragon."
+      },
+      "condition": {
+        "type": "has",
+        "set": "bosses",
+        "id": "boss_trevas"
       }
     },
     {
@@ -401,6 +560,25 @@
       "description": {
         "pt": "Derrote todos os chefes do mundo.",
         "en": "Defeat every world boss."
+      },
+      "condition": {
+        "type": "all",
+        "set": "bosses",
+        "ids": [
+          "boss_main",
+          "boss_misteriosa",
+          "boss_fragments",
+          "boss_gelo",
+          "boss_trevas",
+          "boss_troll",
+          "boss_chill",
+          "boss_sahur",
+          "boss_sahur_god",
+          "boss_sahur_evil",
+          "boss_camp",
+          "boss_dogisland",
+          "boss_vulcao"
+        ]
       }
     },
     {
@@ -414,6 +592,11 @@
       "description": {
         "pt": "Chegue ao andar 5 da Torre.",
         "en": "Reach floor 5 of the Tower."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "tower_best",
+        "gte": 5
       }
     },
     {
@@ -427,6 +610,11 @@
       "description": {
         "pt": "Chegue ao andar 10 da Torre.",
         "en": "Reach floor 10 of the Tower."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "tower_best",
+        "gte": 10
       }
     },
     {
@@ -440,6 +628,11 @@
       "description": {
         "pt": "Chegue ao andar 25 da Torre.",
         "en": "Reach floor 25 of the Tower."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "tower_best",
+        "gte": 25
       }
     },
     {
@@ -453,6 +646,11 @@
       "description": {
         "pt": "Chegue ao andar 40 da Torre.",
         "en": "Reach floor 40 of the Tower."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "tower_best",
+        "gte": 40
       }
     },
     {
@@ -466,6 +664,11 @@
       "description": {
         "pt": "Chegue ao andar 50 da Torre.",
         "en": "Reach floor 50 of the Tower."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "tower_best",
+        "gte": 50
       }
     },
     {
@@ -479,6 +682,11 @@
       "description": {
         "pt": "Vença a CPU no VERSUS.",
         "en": "Beat the CPU in VERSUS."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "versus_wins",
+        "gte": 1
       }
     },
     {
@@ -492,6 +700,11 @@
       "description": {
         "pt": "Vença a CPU 10 vezes no VERSUS.",
         "en": "Beat the CPU 10 times in VERSUS."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "versus_wins",
+        "gte": 10
       }
     },
     {
@@ -505,6 +718,11 @@
       "description": {
         "pt": "Vença a CPU 50 vezes no VERSUS.",
         "en": "Beat the CPU 50 times in VERSUS."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "versus_wins",
+        "gte": 50
       }
     },
     {
@@ -518,6 +736,11 @@
       "description": {
         "pt": "Vença a CPU no DIFÍCIL ou acima.",
         "en": "Beat the CPU on HARD or above."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "versus_hard_wins",
+        "gte": 1
       }
     },
     {
@@ -531,6 +754,11 @@
       "description": {
         "pt": "Vença a CPU no HARDCORE.",
         "en": "Beat the CPU on HARDCORE."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "versus_hardcore_wins",
+        "gte": 1
       }
     },
     {
@@ -544,6 +772,11 @@
       "description": {
         "pt": "Seja derrotado pela primeira vez.",
         "en": "Get defeated for the first time."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "deaths",
+        "gte": 1
       }
     },
     {
@@ -557,6 +790,11 @@
       "description": {
         "pt": "Seja derrotado 10 vezes.",
         "en": "Get defeated 10 times."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "deaths",
+        "gte": 10
       }
     },
     {
@@ -570,6 +808,11 @@
       "description": {
         "pt": "Fique com Meme Coins negativos depois de uma derrota.",
         "en": "Go into negative Meme Coins after a defeat."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "debt_events",
+        "gte": 1
       }
     },
     {
@@ -583,6 +826,11 @@
       "description": {
         "pt": "Reviva usando Diamond Meme.",
         "en": "Revive using Diamond Meme."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "revives",
+        "gte": 1
       }
     },
     {
@@ -596,6 +844,11 @@
       "description": {
         "pt": "Reviva 10 vezes usando Diamond Meme.",
         "en": "Revive 10 times using Diamond Meme."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "revives",
+        "gte": 10
       }
     },
     {
@@ -609,6 +862,11 @@
       "description": {
         "pt": "Tenha o seu primeiro cosmético.",
         "en": "Own your first cosmetic."
+      },
+      "condition": {
+        "type": "count",
+        "set": "cosmetics",
+        "gte": 1
       }
     },
     {
@@ -622,6 +880,16 @@
       "description": {
         "pt": "Tenha todas as skins.",
         "en": "Own every skin."
+      },
+      "condition": {
+        "type": "all",
+        "set": "cosmetics",
+        "ids": [
+          "skin_gelo",
+          "skin_floresta",
+          "skin_sombra",
+          "skin_ouro"
+        ]
       }
     },
     {
@@ -635,6 +903,11 @@
       "description": {
         "pt": "Tenha todos os cosméticos.",
         "en": "Own every cosmetic."
+      },
+      "condition": {
+        "type": "count",
+        "set": "cosmetics",
+        "gte": 19
       }
     },
     {
@@ -648,6 +921,11 @@
       "description": {
         "pt": "Libere 5 lutadores.",
         "en": "Unlock 5 fighters."
+      },
+      "condition": {
+        "type": "count",
+        "set": "fighters",
+        "gte": 5
       }
     },
     {
@@ -661,6 +939,11 @@
       "description": {
         "pt": "Libere todos os lutadores.",
         "en": "Unlock every fighter."
+      },
+      "condition": {
+        "type": "count",
+        "set": "fighters",
+        "gte": 16
       }
     },
     {
@@ -674,6 +957,11 @@
       "description": {
         "pt": "Compre um ícone de perfil.",
         "en": "Buy a profile icon."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "bought_avatars",
+        "gte": 1
       }
     },
     {
@@ -687,6 +975,11 @@
       "description": {
         "pt": "Compre um fundo com efeito.",
         "en": "Buy an effect background."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "bought_backgrounds",
+        "gte": 1
       }
     },
     {
@@ -700,6 +993,11 @@
       "description": {
         "pt": "Compre uma moldura de perfil.",
         "en": "Buy a profile frame."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "bought_frames",
+        "gte": 1
       }
     },
     {
@@ -713,6 +1011,11 @@
       "description": {
         "pt": "Ganhe 100 Diamond Meme no total.",
         "en": "Earn 100 Diamond Meme in total."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "diamonds_earned",
+        "gte": 100
       }
     },
     {
@@ -726,6 +1029,11 @@
       "description": {
         "pt": "Ganhe 500 Diamond Meme no total.",
         "en": "Earn 500 Diamond Meme in total."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "diamonds_earned",
+        "gte": 500
       }
     },
     {
@@ -739,6 +1047,11 @@
       "description": {
         "pt": "Troque Diamond Meme por Meme Coins.",
         "en": "Trade Diamond Meme for Meme Coins."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "exchanges",
+        "gte": 1
       }
     },
     {
@@ -752,7 +1065,13 @@
       "description": {
         "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM DOGGE",
         "en": "BEAT STORY MODE USING DOGGE"
-      }
+      },
+      "condition": {
+        "type": "has",
+        "set": "clears",
+        "id": "dogge"
+      },
+      "needs_story": "dogge"
     },
     {
       "id": "story_gadigago",
@@ -765,7 +1084,13 @@
       "description": {
         "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM GADIGAGO",
         "en": "BEAT STORY MODE USING GADIGAGO"
-      }
+      },
+      "condition": {
+        "type": "has",
+        "set": "clears",
+        "id": "gadigago"
+      },
+      "needs_story": "gadigago"
     },
     {
       "id": "story_orc",
@@ -778,7 +1103,13 @@
       "description": {
         "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM ORC",
         "en": "BEAT STORY MODE USING ORC"
-      }
+      },
+      "condition": {
+        "type": "has",
+        "set": "clears",
+        "id": "orc"
+      },
+      "needs_story": "orc"
     },
     {
       "id": "story_soldier",
@@ -791,7 +1122,13 @@
       "description": {
         "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM SOLDADO",
         "en": "BEAT STORY MODE USING SOLDIER"
-      }
+      },
+      "condition": {
+        "type": "has",
+        "set": "clears",
+        "id": "soldier"
+      },
+      "needs_story": "soldier"
     },
     {
       "id": "story_dogking",
@@ -804,7 +1141,13 @@
       "description": {
         "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM DOG KING",
         "en": "BEAT STORY MODE USING DOG KING"
-      }
+      },
+      "condition": {
+        "type": "has",
+        "set": "clears",
+        "id": "dogking"
+      },
+      "needs_story": "dogking"
     },
     {
       "id": "story_tank",
@@ -817,7 +1160,13 @@
       "description": {
         "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM TANQUE",
         "en": "BEAT STORY MODE USING TANK"
-      }
+      },
+      "condition": {
+        "type": "has",
+        "set": "clears",
+        "id": "tank"
+      },
+      "needs_story": "tank"
     },
     {
       "id": "story_ninja",
@@ -830,7 +1179,13 @@
       "description": {
         "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM NINJA",
         "en": "BEAT STORY MODE USING NINJA"
-      }
+      },
+      "condition": {
+        "type": "has",
+        "set": "clears",
+        "id": "ninja"
+      },
+      "needs_story": "ninja"
     },
     {
       "id": "story_mystic",
@@ -843,7 +1198,13 @@
       "description": {
         "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM MÍSTICO",
         "en": "BEAT STORY MODE USING MYSTIC"
-      }
+      },
+      "condition": {
+        "type": "has",
+        "set": "clears",
+        "id": "mystic"
+      },
+      "needs_story": "mystic"
     },
     {
       "id": "story_green_dragon",
@@ -856,7 +1217,13 @@
       "description": {
         "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM DRAGÃO DA FLORESTA",
         "en": "BEAT STORY MODE USING FOREST DRAGON"
-      }
+      },
+      "condition": {
+        "type": "has",
+        "set": "clears",
+        "id": "green_dragon"
+      },
+      "needs_story": "green_dragon"
     },
     {
       "id": "story_ice_dragon",
@@ -869,7 +1236,13 @@
       "description": {
         "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM DRAGÃO DO GELO",
         "en": "BEAT STORY MODE USING ICE DRAGON"
-      }
+      },
+      "condition": {
+        "type": "has",
+        "set": "clears",
+        "id": "ice_dragon"
+      },
+      "needs_story": "ice_dragon"
     },
     {
       "id": "story_shadow_dragon",
@@ -882,7 +1255,13 @@
       "description": {
         "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM DRAGÃO SOMBRIO",
         "en": "BEAT STORY MODE USING SHADOW DRAGON"
-      }
+      },
+      "condition": {
+        "type": "has",
+        "set": "clears",
+        "id": "shadow_dragon"
+      },
+      "needs_story": "shadow_dragon"
     },
     {
       "id": "story_troll_face",
@@ -895,7 +1274,13 @@
       "description": {
         "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM TROLL FACE",
         "en": "BEAT STORY MODE USING TROLL FACE"
-      }
+      },
+      "condition": {
+        "type": "has",
+        "set": "clears",
+        "id": "troll_face"
+      },
+      "needs_story": "troll_face"
     },
     {
       "id": "story_cara_tranquilo",
@@ -908,7 +1293,13 @@
       "description": {
         "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM CARA TRANQUILO",
         "en": "BEAT STORY MODE USING CARA TRANQUILO"
-      }
+      },
+      "condition": {
+        "type": "has",
+        "set": "clears",
+        "id": "cara_tranquilo"
+      },
+      "needs_story": "cara_tranquilo"
     },
     {
       "id": "story_sahur",
@@ -921,7 +1312,13 @@
       "description": {
         "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM SAHUR",
         "en": "BEAT STORY MODE USING SAHUR"
-      }
+      },
+      "condition": {
+        "type": "has",
+        "set": "clears",
+        "id": "sahur"
+      },
+      "needs_story": "sahur"
     },
     {
       "id": "story_sahur_god",
@@ -934,7 +1331,13 @@
       "description": {
         "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM SAHUR GOD",
         "en": "BEAT STORY MODE USING SAHUR GOD"
-      }
+      },
+      "condition": {
+        "type": "has",
+        "set": "clears",
+        "id": "sahur_god"
+      },
+      "needs_story": "sahur_god"
     },
     {
       "id": "story_sahur_evil",
@@ -947,7 +1350,13 @@
       "description": {
         "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM SAHUR EVIL",
         "en": "BEAT STORY MODE USING SAHUR EVIL"
-      }
+      },
+      "condition": {
+        "type": "has",
+        "set": "clears",
+        "id": "sahur_evil"
+      },
+      "needs_story": "sahur_evil"
     },
     {
       "id": "story_all",
@@ -960,6 +1369,28 @@
       "description": {
         "pt": "ZERE O MODO HISTÓRIA COM TODOS OS PERSONAGENS",
         "en": "BEAT STORY MODE WITH EVERY CHARACTER"
+      },
+      "condition": {
+        "type": "all",
+        "set": "clears",
+        "ids": [
+          "dogge",
+          "gadigago",
+          "orc",
+          "soldier",
+          "dogking",
+          "tank",
+          "ninja",
+          "mystic",
+          "green_dragon",
+          "ice_dragon",
+          "shadow_dragon",
+          "troll_face",
+          "cara_tranquilo",
+          "sahur",
+          "sahur_god",
+          "sahur_evil"
+        ]
       }
     },
     {
@@ -973,6 +1404,11 @@
       "description": {
         "pt": "Mergulhe pela primeira vez.",
         "en": "Dive for the first time."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_dives",
+        "gte": 1
       }
     },
     {
@@ -986,6 +1422,11 @@
       "description": {
         "pt": "Faça 25 mergulhos.",
         "en": "Make 25 dives."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_dives",
+        "gte": 25
       }
     },
     {
@@ -999,6 +1440,11 @@
       "description": {
         "pt": "Abra 5 baús submarinos.",
         "en": "Open 5 undersea chests."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_chests",
+        "gte": 5
       }
     },
     {
@@ -1012,6 +1458,11 @@
       "description": {
         "pt": "Abra todos os 15 baús do fundo do mar.",
         "en": "Open all 15 chests of the deep."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_chests",
+        "gte": 15
       }
     },
     {
@@ -1025,6 +1476,11 @@
       "description": {
         "pt": "Conclua uma travessia submarina entre ilhas.",
         "en": "Finish an underwater crossing between islands."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_crossings",
+        "gte": 1
       }
     },
     {
@@ -1038,6 +1494,11 @@
       "description": {
         "pt": "Conclua as 8 travessias diferentes.",
         "en": "Finish all 8 different crossings."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_cross_unique",
+        "gte": 8
       }
     },
     {
@@ -1051,6 +1512,11 @@
       "description": {
         "pt": "Visite os 9 locais de mergulho.",
         "en": "Visit all 9 dive sites."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_sites",
+        "gte": 9
       }
     },
     {
@@ -1064,6 +1530,11 @@
       "description": {
         "pt": "Derrote 25 criaturas marinhas.",
         "en": "Defeat 25 sea creatures."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_kills",
+        "gte": 25
       }
     },
     {
@@ -1077,6 +1548,11 @@
       "description": {
         "pt": "Ajude 5 criaturas amigáveis.",
         "en": "Help 5 friendly creatures."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_helps",
+        "gte": 5
       }
     },
     {
@@ -1090,6 +1566,11 @@
       "description": {
         "pt": "Encontre as 16 criaturas marinhas.",
         "en": "Meet all 16 sea creatures."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_known",
+        "gte": 16
       }
     },
     {
@@ -1103,6 +1584,11 @@
       "description": {
         "pt": "Conclua 5 eventos aleatórios do mar.",
         "en": "Finish 5 random sea events."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_events",
+        "gte": 5
       }
     },
     {
@@ -1116,6 +1602,11 @@
       "description": {
         "pt": "Descubra uma parede secreta no fundo do mar.",
         "en": "Discover a secret wall underwater."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_secrets",
+        "gte": 1
       }
     },
     {
@@ -1129,6 +1620,11 @@
       "description": {
         "pt": "Descubra as 4 paredes secretas.",
         "en": "Discover all 4 secret walls."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_secrets",
+        "gte": 4
       }
     },
     {
@@ -1142,6 +1638,11 @@
       "description": {
         "pt": "Derrote o Sea Beast no fundo do abismo.",
         "en": "Defeat the Sea Beast in the abyss."
+      },
+      "condition": {
+        "type": "has",
+        "set": "bosses",
+        "id": "boss_sea_beast"
       }
     },
     {
@@ -1155,6 +1656,11 @@
       "description": {
         "pt": "Fique sem fôlego e consiga respirar de novo.",
         "en": "Run out of breath and breathe again."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_survived_empty",
+        "gte": 1
       }
     },
     {
@@ -1168,6 +1674,11 @@
       "description": {
         "pt": "Morra afogado.",
         "en": "Die by drowning."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "deaths_drowning",
+        "gte": 1
       }
     },
     {
@@ -1181,6 +1692,11 @@
       "description": {
         "pt": "Nade 60 segundos com fôlego infinito.",
         "en": "Swim 60 seconds with infinite breath."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_infinite_sec",
+        "gte": 60
       }
     },
     {
@@ -1194,6 +1710,11 @@
       "description": {
         "pt": "Passe 120 segundos na zona profunda.",
         "en": "Spend 120 seconds in the deep zone."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_deep_sec",
+        "gte": 120
       }
     },
     {
@@ -1207,6 +1728,11 @@
       "description": {
         "pt": "Converse com a Baleia Filósofa.",
         "en": "Talk to the Philosopher Whale."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_help_whale",
+        "gte": 1
       }
     },
     {
@@ -1220,6 +1746,11 @@
       "description": {
         "pt": "Ache 3 itens Secret no fundo do mar.",
         "en": "Find 3 Secret items underwater."
+      },
+      "condition": {
+        "type": "stat",
+        "key": "dive_secret_items",
+        "gte": 3
       }
     },
     {
@@ -1239,6 +1770,11 @@
         "es": "Acierta 5 golpes seguidos sin recibir daño.",
         "fr": "Enchaînez 5 coups sans subir de dégâts.",
         "ja": "ダメージを受けずに5連続でヒットさせる。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "best_combo",
+        "gte": 5
       }
     },
     {
@@ -1258,6 +1794,11 @@
         "es": "Haz un combo de 10 golpes.",
         "fr": "Réalisez un combo de 10 coups.",
         "ja": "10ヒットのコンボを決める。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "best_combo",
+        "gte": 10
       }
     },
     {
@@ -1277,6 +1818,11 @@
         "es": "Haz un combo de 20 golpes.",
         "fr": "Réalisez un combo de 20 coups.",
         "ja": "20ヒットのコンボを決める。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "best_combo",
+        "gte": 20
       }
     },
     {
@@ -1296,6 +1842,11 @@
         "es": "Haz un combo de 30 golpes.",
         "fr": "Réalisez un combo de 30 coups.",
         "ja": "30ヒットのコンボを決める。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "best_combo",
+        "gte": 30
       }
     },
     {
@@ -1315,6 +1866,11 @@
         "es": "Haz un combo de 50 golpes.",
         "fr": "Réalisez un combo de 50 coups.",
         "ja": "50ヒットのコンボを決める。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "best_combo",
+        "gte": 50
       }
     },
     {
@@ -1334,6 +1890,11 @@
         "es": "Gana una pelea sin recibir daño.",
         "fr": "Gagnez un combat sans subir aucun dégât.",
         "ja": "ダメージを受けずに勝利する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "perfect_wins",
+        "gte": 1
       }
     },
     {
@@ -1353,6 +1914,11 @@
         "es": "Consigue 10 victorias perfectas.",
         "fr": "Obtenez 10 victoires parfaites.",
         "ja": "パーフェクト勝利を10回達成する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "perfect_wins",
+        "gte": 10
       }
     },
     {
@@ -1372,6 +1938,11 @@
         "es": "Gana 5 peleas seguidas.",
         "fr": "Gagnez 5 combats d’affilée.",
         "ja": "5連勝する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "win_streak_best",
+        "gte": 5
       }
     },
     {
@@ -1391,6 +1962,11 @@
         "es": "Gana 10 peleas seguidas.",
         "fr": "Gagnez 10 combats d’affilée.",
         "ja": "10連勝する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "win_streak_best",
+        "gte": 10
       }
     },
     {
@@ -1410,6 +1986,11 @@
         "es": "Gana 25 peleas seguidas.",
         "fr": "Gagnez 25 combats d’affilée.",
         "ja": "25連勝する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "win_streak_best",
+        "gte": 25
       }
     },
     {
@@ -1429,6 +2010,11 @@
         "es": "Gana 250 peleas.",
         "fr": "Gagnez 250 combats.",
         "ja": "250回勝利する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "fights_won",
+        "gte": 250
       }
     },
     {
@@ -1448,6 +2034,11 @@
         "es": "Gana 500 peleas.",
         "fr": "Gagnez 500 combats.",
         "ja": "500回勝利する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "fights_won",
+        "gte": 500
       }
     },
     {
@@ -1467,6 +2058,11 @@
         "es": "Acierta 500 golpes en total.",
         "fr": "Placez 500 coups au total.",
         "ja": "合計500回ヒットさせる。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "hits_landed",
+        "gte": 500
       }
     },
     {
@@ -1486,6 +2082,11 @@
         "es": "Acierta 5000 golpes en total.",
         "fr": "Placez 5000 coups au total.",
         "ja": "合計5000回ヒットさせる。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "hits_landed",
+        "gte": 5000
       }
     },
     {
@@ -1505,6 +2106,11 @@
         "es": "Bloquea 100 golpes con el escudo.",
         "fr": "Bloquez 100 coups avec le bouclier.",
         "ja": "盾で100回防御する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "blocks_total",
+        "gte": 100
       }
     },
     {
@@ -1524,6 +2130,11 @@
         "es": "Acierta 10 ultimates.",
         "fr": "Placez 10 ultimates.",
         "ja": "アルティメットを10回ヒットさせる。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "ults_landed",
+        "gte": 10
       }
     },
     {
@@ -1543,6 +2154,11 @@
         "es": "Acierta 50 ultimates.",
         "fr": "Placez 50 ultimates.",
         "ja": "アルティメットを50回ヒットさせる。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "ults_landed",
+        "gte": 50
       }
     },
     {
@@ -1562,6 +2178,11 @@
         "es": "Gana una pelea tras perder el primer round.",
         "fr": "Gagnez un combat après avoir perdu le premier round.",
         "ja": "第1ラウンドを落としたあと勝利する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "comeback_wins",
+        "gte": 1
       }
     },
     {
@@ -1581,6 +2202,11 @@
         "es": "Gana una pelea terminando con 10% de vida o menos.",
         "fr": "Gagnez un combat en finissant avec 10% de vie ou moins.",
         "ja": "体力10%以下で勝利する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "clutch_wins",
+        "gte": 1
       }
     },
     {
@@ -1600,6 +2226,11 @@
         "es": "Gana una pelea en menos de 40 segundos.",
         "fr": "Gagnez un combat en moins de 40 secondes.",
         "ja": "40秒未満で勝利する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "quick_wins",
+        "gte": 1
       }
     },
     {
@@ -1619,6 +2250,11 @@
         "es": "Gana una pelea sin perder ningún round.",
         "fr": "Gagnez un combat sans perdre un seul round.",
         "ja": "1ラウンドも落とさず勝利する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "sweep_wins",
+        "gte": 1
       }
     },
     {
@@ -1638,6 +2274,11 @@
         "es": "Termina una pelea con un ultimate.",
         "fr": "Terminez un combat avec un ultimate.",
         "ja": "アルティメットで試合を決める。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "ult_finishers",
+        "gte": 1
       }
     },
     {
@@ -1657,6 +2298,11 @@
         "es": "Gana un round por tiempo, sin KO.",
         "fr": "Gagnez un round au temps, sans K.O.",
         "ja": "KOなしで、時間切れで1ラウンド勝つ。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "rounds_won_by_time",
+        "gte": 1
       }
     },
     {
@@ -1676,6 +2322,11 @@
         "es": "Pierde 10 peleas de historia, jefe o torre.",
         "fr": "Perdez 10 combats d’histoire, de boss ou de tour.",
         "ja": "ストーリー、ボス、塔の戦いで10回負ける。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "fights_lost",
+        "gte": 10
       }
     },
     {
@@ -1695,6 +2346,11 @@
         "es": "Pierde 50 peleas y sigue intentándolo.",
         "fr": "Perdez 50 combats et continuez d’essayer.",
         "ja": "50回負けても挑戦を続ける。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "fights_lost",
+        "gte": 50
       }
     },
     {
@@ -1714,6 +2370,11 @@
         "es": "Gana 100 peleas de VERSUS contra la CPU.",
         "fr": "Gagnez 100 combats VERSUS contre l’ordinateur.",
         "ja": "CPUとのVERSUSで100勝する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "versus_wins",
+        "gte": 100
       }
     },
     {
@@ -1733,6 +2394,11 @@
         "es": "Completa 10 misiones.",
         "fr": "Terminez 10 missions.",
         "ja": "ミッションを10個達成する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "missions_done",
+        "gte": 10
       }
     },
     {
@@ -1752,6 +2418,11 @@
         "es": "Completa 50 misiones.",
         "fr": "Terminez 50 missions.",
         "ja": "ミッションを50個達成する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "missions_done",
+        "gte": 50
       }
     },
     {
@@ -1771,6 +2442,11 @@
         "es": "Completa 150 misiones.",
         "fr": "Terminez 150 missions.",
         "ja": "ミッションを150個達成する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "missions_done",
+        "gte": 150
       }
     },
     {
@@ -1790,6 +2466,11 @@
         "es": "Gana 1000 Diamond Memes en total.",
         "fr": "Gagnez 1000 Diamond Memes au total.",
         "ja": "合計1000ダイヤミームを稼ぐ。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "diamonds_earned",
+        "gte": 1000
       }
     },
     {
@@ -1809,6 +2490,11 @@
         "es": "Termina el modo historia con Kuroshio.",
         "fr": "Terminez le mode histoire avec Kuroshio.",
         "ja": "クロシオでストーリーモードをクリアする。"
+      },
+      "condition": {
+        "type": "has",
+        "set": "clears",
+        "id": "poseidon"
       }
     },
     {
@@ -1828,6 +2514,11 @@
         "es": "Pelea entre la medianoche y las 5 de la mañana.",
         "fr": "Combattez entre minuit et 5 h du matin.",
         "ja": "深夜0時から午前5時の間に戦う。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "night_fights",
+        "gte": 1
       }
     },
     {
@@ -1847,6 +2538,11 @@
         "es": "Pausa el juego 25 veces durante peleas.",
         "fr": "Mettez le jeu en pause 25 fois pendant les combats.",
         "ja": "戦闘中に25回ポーズする。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "pauses",
+        "gte": 25
       }
     },
     {
@@ -1866,6 +2562,11 @@
         "es": "Gana una pelea con 2% de vida o menos.",
         "fr": "Gagnez un combat avec 2% de vie ou moins.",
         "ja": "体力2%以下で勝利する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "clutch_1pct",
+        "gte": 1
       }
     },
     {
@@ -1885,6 +2586,11 @@
         "es": "Derrota a 3 jefes sin recibir daño.",
         "fr": "Battez 3 boss sans subir de dégâts.",
         "ja": "ダメージなしでボスを3体倒す。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "flawless_bosses",
+        "gte": 3
       }
     },
     {
@@ -1904,6 +2610,11 @@
         "es": "Bloquea 20 golpes en una sola pelea.",
         "fr": "Bloquez 20 coups dans un seul combat.",
         "ja": "1回の戦いで20回防御する。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "max_blocks_fight",
+        "gte": 20
       }
     },
     {
@@ -1923,6 +2634,11 @@
         "es": "Acierta 3 ultimates en una sola pelea.",
         "fr": "Placez 3 ultimates dans un seul combat.",
         "ja": "1回の戦いでアルティメットを3回ヒットさせる。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "max_ults_fight",
+        "gte": 3
       }
     },
     {
@@ -1942,6 +2658,11 @@
         "es": "Termina una pelea con un ultimate sin haber recibido daño.",
         "fr": "Terminez un combat avec un ultimate sans avoir subi de dégâts.",
         "ja": "ダメージを受けずにアルティメットで試合を決める。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "perfect_ult_finishers",
+        "gte": 1
       }
     },
     {
@@ -1961,6 +2682,11 @@
         "es": "Gana el VERSUS en Hardcore sin recibir daño.",
         "fr": "Gagnez le VERSUS en Hardcore sans subir de dégâts.",
         "ja": "ハードコアのVERSUSでダメージなしで勝つ。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "hardcore_perfect_wins",
+        "gte": 1
       }
     },
     {
@@ -1980,6 +2706,11 @@
         "es": "Pide revancha 5 veces.",
         "fr": "Demandez la revanche 5 fois.",
         "ja": "リマッチを5回申し込む。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "rematches",
+        "gte": 5
       }
     },
     {
@@ -1999,6 +2730,11 @@
         "es": "Cambia el idioma del juego 4 veces.",
         "fr": "Changez la langue du jeu 4 fois.",
         "ja": "ゲームの言語を4回切り替える。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "lang_changes",
+        "gte": 4
       }
     },
     {
@@ -2018,6 +2754,11 @@
         "es": "Derrota al Sea Beast sin recibir daño.",
         "fr": "Battez le Sea Beast sans subir de dégâts.",
         "ja": "ダメージなしでシービーストを倒す。"
+      },
+      "condition": {
+        "type": "stat",
+        "key": "flawless_boss_sea_beast",
+        "gte": 1
       }
     }
   ]

@@ -59,4 +59,13 @@ Desenvolvimento incremental, com validação e documentação por etapa. As entr
 
 A pasta `assets/` foi restaurada a partir do pacote completo de recursos fornecido pelo desenvolvedor. Inclui sprites de luta, avatares, skins, NPCs, inimigos, conquistas, ícones, cenários, itens e recursos de exploração. Consulte `docs/reports/FASE_02_INTERFACE_ASSETS.md` para o registro desta atualização.
 
-O perfil já apresenta o catálogo de 136 conquistas com ícones originais, nomes, descrições, raridade e recompensa, respeitando conquistas secretas. A interface de batalha está em prioridade PC: os botões virtuais de combate e o editor visual de D-pad foram removidos. A seleção usa retratos autorais e a batalha usa os sprites `idle.png`; a implementação dos comandos de combate por teclado faz parte da etapa de gameplay. Os controles mobile serão adicionados posteriormente.
+O perfil já apresenta o catálogo de 136 conquistas com ícones originais, nomes, descrições, raridade, progresso e recompensa, respeitando conquistas secretas; os sete fundos de efeito e as molduras animadas também foram portados. A navegação das telas possui foco visível por teclado/controle, e a seleção de lutadores respeita os desbloqueios do protótipo. A interface de batalha está em prioridade PC: os botões virtuais de combate e o editor visual de D-pad foram removidos. A batalha ainda é uma tela demonstrativa com poses `idle.png`; a lógica de combate por teclado será implementada nas fases de gameplay. Os controles mobile serão adicionados posteriormente.
+
+
+### Opções PC
+
+A tela de opções separa áudio, vídeo, jogo, controles, idioma e cutscenes. O áudio permite ajustar Master, música, ambiente e efeitos. A categoria de vídeo persiste tela cheia, V-Sync e exibição de FPS; tela cheia e V-Sync são aplicados assim que alterados.
+
+### Perfil e conquistas
+
+A visão geral do perfil mostra até quatro conquistas desbloqueadas, priorizando as raridades mais altas. Cada destaque usa o ícone original e abre a coleção completa ao ser selecionado. Os contadores `level` e `level_max` são sincronizados para preservar compatibilidade com saves antigos e com as condições das conquistas.

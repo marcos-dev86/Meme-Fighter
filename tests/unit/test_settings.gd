@@ -23,6 +23,8 @@ func test_defaults_without_file() -> void:
 	check_eq(_settings.get_value("game", "language"), "pt", "idioma padrão")
 	check_near(_settings.get_value("audio", "master") as float, 1.0, 0.0001, "volume master padrão")
 	check_eq(_settings.get_value("video", "show_fps"), false, "FPS oculto por padrão")
+	check_eq(_settings.get_value("video", "fullscreen"), false, "janela inicia em modo janela")
+	check_eq(_settings.get_value("video", "vsync"), true, "V-Sync vem ativo por padrão")
 
 
 func test_set_get_and_clamp() -> void:
