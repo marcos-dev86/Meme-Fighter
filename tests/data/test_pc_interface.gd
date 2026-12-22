@@ -9,8 +9,8 @@ const FIGHTERS := [
 ]
 
 func test_every_playable_fighter_has_required_fight_poses() -> void:
-	for fighter in FIGHTERS:
-		for pose in ["idle", "portrait", "walk1", "walk2", "flash", "strong", "hurt", "ult"]:
+	for fighter: String in FIGHTERS:
+		for pose: String in ["idle", "portrait", "walk1", "walk2", "flash", "strong", "hurt", "ult"]:
 			check(
 				FileAccess.file_exists("res://assets/sprites-v2/%s/%s.png" % [fighter, pose]),
 				"pose %s disponível para %s" % [pose, fighter]
@@ -19,7 +19,7 @@ func test_every_playable_fighter_has_required_fight_poses() -> void:
 func test_profile_has_the_full_achievement_icon_set() -> void:
 	var files := DirAccess.get_files_at("res://assets/achievements")
 	var icons := 0
-	for filename in files:
+	for filename: String in files:
 		if filename.get_extension().to_lower() in ["png", "webp", "jpg"]:
 			icons += 1
 	check_eq(icons, 136, "136 ícones de conquistas preservados")
@@ -37,11 +37,15 @@ func test_character_selection_uses_supplied_portrait_art() -> void:
 	check(source.contains('_fighter_asset_path(selected_character, "idle")'), "combate usa animação/pose original do personagem")
 	check(source.contains("achievement_catalog.size()"), "perfil usa o catálogo de metadados para o total de conquistas")
 
-func test_pc_menus_assign_keyboard_focus_and_show_focus_state() -> void:
+func test_pc_menus_use_animated_focus_without_white_outline() -> void:
 	var source := FileAccess.get_file_as_string(MAIN_PATH)
 	check(source.contains('call_deferred("_focus_first_control")'), "cada tela entrega foco inicial ao teclado/controle")
 	check(source.contains("func _find_focusable_control(node: Node) -> Control"), "busca de foco ignora elementos não interativos")
-	check(source.contains('focus.border_color = Color(1.0, 1.0, 1.0, 0.98)'), "foco tem destaque visual distinto")
+	check(source.contains('button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())'), "foco do teclado não desenha borda branca")
+	check(source.contains('button.mouse_entered.connect(_set_button_pointer_state.bind(button, true))'), "hover do mouse ativa o feedback")
+	check(source.contains('button.focus_entered.connect(_set_button_focus_state.bind(button, true))'), "foco do teclado ativa o feedback")
+	check(source.contains('tween.set_loops()'), "feedback permanece animado enquanto o botão está ativo")
+	check(not source.contains('icon_max_width ='), "largura dos ícones usa override de constante do tema")
 	check(source.contains('tile.name = "Fighter_" + id'), "seleção permite focar o personagem em destaque")
 
 func test_versus_selection_respects_unlock_rules_by_side_and_mode() -> void:
@@ -76,7 +80,7 @@ func test_new_profile_and_video_labels_exist_in_all_supported_languages() -> voi
 		return
 	var tables: Dictionary = parsed.get("strings", {})
 	var keys := ["opt_cat_video", "opt_master", "opt_fullscreen", "opt_vsync", "opt_video_note", "profile_achievement_highlights", "profile_achievement_all", "profile_achievement_empty"]
-	for language in ["pt", "en", "es", "fr", "ja"]:
+	for language: String in ["pt", "en", "es", "fr", "ja"]:
 		var table: Dictionary = tables.get(language, {})
-		for key in keys:
+		for key: String in keys:
 			check(not str(table.get(key, "")).is_empty(), "%s está traduzida em %s" % [key, language])
