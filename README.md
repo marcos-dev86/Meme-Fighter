@@ -55,3 +55,9 @@ Importante: a versão 4.3 citada no README do protótipo não é suficiente na p
 
 Desenvolvimento **incremental**: uma fase por vez, cada uma testada e documentada, sem avançar sem aprovação.
 Cada entrega é um ZIP **parcial** (`MemeFighter_Godot_Fase_NN.zip`) com só os arquivos novos ou alterados, mais `LEIAME_FASE_NN.txt` (como aplicar e o que remover).
+
+## Atualização de assets e interface
+
+A pasta `assets/` foi restaurada a partir do pacote completo de recursos fornecido pelo desenvolvedor. Inclui sprites de luta, avatares, skins, NPCs, inimigos, conquistas, ícones, cenários, itens e recursos de exploração. Consulte `docs/reports/FASE_02_INTERFACE_ASSETS.md` para o registro desta atualização.
+
+A interface de batalha está em prioridade PC: os botões virtuais de combate foram removidos do HUD. A implementação dos comandos de combate por teclado faz parte da etapa de gameplay; os controles mobile serão adicionados posteriormente.

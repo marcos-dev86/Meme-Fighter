@@ -124,7 +124,7 @@ func _render() -> void:
 		return
 
 	var scene := str(SCREEN_SCENES.get(page, "sunset"))
-	var rail := page in ["home", "play", "options", "progress", "status", "exit"]
+	var rail := page in ["home", "play", "progress", "status", "exit"]
 	var dim := not rail
 	_draw_background(scene, dim)
 	var content := _make_content(rail)
@@ -557,50 +557,58 @@ func _draw_options(parent: VBoxContainer) -> void:
 		"controls": title_key = "opt_cat_controls"
 		"language": title_key = "options_language"
 		"cutscenes": title_key = "opt_cat_cutscenes"
-	_title(parent, _t(title_key), 21)
-	if option_page == "hub":
-		var items := VBoxContainer.new()
-		items.add_theme_constant_override("separation", 8)
-		parent.add_child(items)
-		_button(items, _t("opt_cat_sound"), func(): _set_and_render("option_page", "sound"), "primary", 280, 44)
-		_button(items, _t("opt_cat_game"), func(): _set_and_render("option_page", "game"), "primary", 280, 44)
-		_button(items, _t("opt_cat_controls"), func(): _set_and_render("option_page", "controls"), "primary", 280, 44)
-		_button(items, _t("options_language"), func(): _set_and_render("option_page", "language"), "primary", 280, 44)
-		_button(items, _t("opt_cat_cutscenes"), func(): _set_and_render("option_page", "cutscenes"), "ghost", 280, 44)
-		return
-	var box := _make_panel(parent, PANEL, Color(1, 0.843, 0, 0.42), 12)
-	if option_page == "sound":
-		_add_slider(box, _t("opt_music"), "music")
-		_add_slider(box, _t("opt_ambient"), "ambient")
-		_add_slider(box, _t("opt_sfx"), "sfx")
-	elif option_page == "game":
-		_add_toggle(box, _t("options_autosave"), "autosave")
-		_label(box, _t("options_autosave_note"), 11, Color(0.82, 0.85, 0.92))
-		var interval := _hbox(box, 8)
-		_label(interval, _t("options_autosave_every"), 12, GOLD)
-		_button(interval, "15s", func(): options_values["autosave_interval"] = 15, "ghost", 82, 35)
-		_button(interval, "30s", func(): options_values["autosave_interval"] = 30, "ghost", 82, 35)
-		for entry in [["opt_tips", "tips"], ["opt_light_mode", "light"], ["opt_reduce_fx", "reduce_fx"], ["opt_fight_tutorial", "fight_tutorial"], ["opt_weather_particles", "weather"], ["opt_wave_anim", "waves"], ["opt_night_dark", "night"], ["opt_short_cutscenes", "cutscenes"]]:
-			_add_toggle(box, _t(entry[0]), entry[1])
-	elif option_page == "controls":
-		_button(box, _t("options_edit_controls"), func(): _goto("controls_edit"), "ghost", 270)
-		_button(box, _t("controls_title"), func(): _goto("controls"), "ghost", 270)
-		_add_toggle(box, _t("opt_haptics"), "haptics")
-		_label(box, _t("opt_haptics_note"), 11, Color(0.82, 0.85, 0.92))
-	elif option_page == "language":
-		_label(box, _t("options_language"), 13, GOLD, true)
-		var grid := GridContainer.new()
-		grid.columns = 2
-		grid.add_theme_constant_override("h_separation", 10)
-		grid.add_theme_constant_override("v_separation", 8)
-		box.add_child(grid)
-		for code in LANGUAGES:
-			var label: String = str(LANGUAGE_LABELS.get(code, code)) + ("  ✓" if code == lang else "")
-			_button(grid, label, func(): _change_language(code), "primary" if code == lang else "ghost", 210, 42)
-	elif option_page == "cutscenes":
-		_label(box, _t("cutscenes_note"), 12, Color(0.88, 0.9, 1.0))
-		for idx in range(4):
-			_button(box, ["INTRODUÇÃO", "O RIVAL", "CHEFE", "FINAL"][idx], func(): _open_cutscene(idx), "ghost", 250, 40)
+	_title(parent, _t("options_title"), 24)
+	var layout := _hbox(parent, 16)
+	var navigation := _make_panel(layout, PANEL_SOFT, Color(1, 0.843, 0, 0.35), 12)
+	navigation.custom_minimum_size = Vector2(225, 0)
+	_title(navigation, "CATEGORIAS", 14, GOLD_LIGHT)
+	var categories := [
+		["sound", "opt_cat_sound"], ["game", "opt_cat_game"],
+		["controls", "opt_cat_controls"], ["language", "options_language"],
+		["cutscenes", "opt_cat_cutscenes"]
+	]
+	for entry in categories:
+		var category_id: String = entry[0]
+		_button(navigation, _t(entry[1]), func(): _set_and_render("option_page", category_id), "primary" if option_page == category_id else "ghost", 195, 44)
+	var content := _make_panel(layout, PANEL, Color(1, 0.843, 0, 0.42), 18)
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_title(content, _t(title_key), 20)
+	match option_page:
+		"sound":
+			_label(content, "AJUSTE OS NÍVEIS DE ÁUDIO", 12, GOLD_LIGHT)
+			_add_slider(content, _t("opt_music"), "music")
+			_add_slider(content, _t("opt_ambient"), "ambient")
+			_add_slider(content, _t("opt_sfx"), "sfx")
+		"game":
+			_add_toggle(content, _t("options_autosave"), "autosave")
+			_label(content, _t("options_autosave_note"), 11, Color(0.82, 0.85, 0.92))
+			var interval := _hbox(content, 8)
+			_label(interval, _t("options_autosave_every"), 12, GOLD)
+			_button(interval, "15s", func(): options_values["autosave_interval"] = 15, "ghost", 82, 35)
+			_button(interval, "30s", func(): options_values["autosave_interval"] = 30, "ghost", 82, 35)
+			for entry in [["opt_tips", "tips"], ["opt_light_mode", "light"], ["opt_reduce_fx", "reduce_fx"], ["opt_fight_tutorial", "fight_tutorial"], ["opt_weather_particles", "weather"], ["opt_wave_anim", "waves"], ["opt_night_dark", "night"], ["opt_short_cutscenes", "cutscenes"]]:
+				_add_toggle(content, _t(entry[0]), entry[1])
+		"controls":
+			_label(content, "CONFIGURAÇÃO PARA TECLADO E CONTROLE", 12, GOLD_LIGHT)
+			_button(content, _t("options_edit_controls"), func(): _goto("controls_edit"), "ghost", 290, 42)
+			_button(content, _t("controls_title"), func(): _goto("controls"), "ghost", 290, 42)
+			_add_toggle(content, _t("opt_haptics"), "haptics")
+			_label(content, _t("opt_haptics_note"), 11, Color(0.82, 0.85, 0.92))
+		"language":
+			_label(content, _t("options_language"), 13, GOLD_LIGHT)
+			var grid := GridContainer.new()
+			grid.columns = 2
+			grid.add_theme_constant_override("h_separation", 12)
+			grid.add_theme_constant_override("v_separation", 10)
+			content.add_child(grid)
+			for code in LANGUAGES:
+				var label: String = str(LANGUAGE_LABELS.get(code, code)) + ("  ✓" if code == lang else "")
+				_button(grid, label, func(): _change_language(code), "primary" if code == lang else "ghost", 230, 46)
+		"cutscenes":
+			_label(content, _t("cutscenes_note"), 12, Color(0.88, 0.9, 1.0))
+			for idx in range(4):
+				_button(content, ["INTRODUÇÃO", "O RIVAL", "CHEFE", "FINAL"][idx], func(): _open_cutscene(idx), "ghost", 250, 40)
 
 func _add_slider(parent: Control, label_text: String, key: String) -> void:
 	_label(parent, label_text, 13, GOLD)
@@ -719,11 +727,20 @@ func _draw_versus(parent: VBoxContainer) -> void:
 				_button(choices, _t("difficulty_" + difficulty), func(): _set_option_and_render("difficulty", difficulty), "primary" if options_values.get("difficulty", "medium") == difficulty else "ghost", 145, 42)
 			_button(parent, _t("versus_next_diff"), func(): _set_and_render("versus_step", "characters"))
 		"characters":
-			_title(parent, _t("versus_choose_fighters"), 19)
-			_label(parent, _t("versus_player1"), 12, GOLD, true)
-			var first := _character_grid(parent, selected_character, true)
-			_label(parent, _t("versus_player2"), 12, GOLD, true)
-			var second := _character_grid(parent, rival_character, false)
+			_title(parent, _t("versus_choose_fighters"), 22)
+			var selections := _hbox(parent, 16)
+			var first_panel := _make_panel(selections, PANEL, Color(0.35, 0.65, 1.0, 0.65), 12)
+			var second_panel := _make_panel(selections, PANEL, Color(1.0, 0.45, 0.35, 0.65), 12)
+			first_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			second_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			_label(first_panel, _t("versus_player1"), 14, Color(0.55, 0.75, 1.0), true)
+			_image(first_panel, "res://assets/avatars/%s.png" % selected_character, 100, 100)
+			_title(first_panel, FIGHTER_NAMES.get(selected_character, selected_character.to_upper()), 15, Color.WHITE)
+			_character_grid(first_panel, selected_character, true)
+			_label(second_panel, _t("versus_player2"), 14, Color(1.0, 0.60, 0.48), true)
+			_image(second_panel, "res://assets/avatars/%s.png" % rival_character, 100, 100)
+			_title(second_panel, FIGHTER_NAMES.get(rival_character, rival_character.to_upper()), 15, Color.WHITE)
+			_character_grid(second_panel, rival_character, false)
 			_button(parent, _t("versus_next"), func(): _set_and_render("versus_step", "stage"))
 		"stage":
 			_title(parent, _t("versus_choose_stage"), 19)
@@ -760,17 +777,26 @@ func _draw_versus(parent: VBoxContainer) -> void:
 			_button(actions, _t("versus_start"), func(): _goto("battle"), "primary", 190, 42)
 
 func _character_grid(parent: Control, active: String, is_first: bool) -> GridContainer:
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(0, 270)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(scroll)
 	var grid := GridContainer.new()
-	grid.columns = 9
-	grid.add_theme_constant_override("h_separation", 5)
-	grid.add_theme_constant_override("v_separation", 5)
-	parent.add_child(grid)
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 7)
+	grid.add_theme_constant_override("v_separation", 7)
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(grid)
 	for id in FIGHTERS:
 		var tile := Button.new()
-		tile.custom_minimum_size = Vector2(76, 68)
+		tile.custom_minimum_size = Vector2(145, 58)
+		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tile.icon = load("res://assets/avatars/%s.png" % id)
-		tile.expand_icon = true
-		tile.text = ""
+		tile.icon_max_width = 38
+		tile.text = str(FIGHTER_NAMES.get(id, id.to_upper()))
+		tile.clip_text = true
+		tile.add_theme_font_size_override("font_size", 10)
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(1, 0.843, 0, 0.20) if id == active else Color(0.04, 0.045, 0.12, 0.7)
 		sb.border_color = GOLD if id == active else Color(1, 1, 1, 0.18)
@@ -778,6 +804,7 @@ func _character_grid(parent: Control, active: String, is_first: bool) -> GridCon
 		sb.set_corner_radius_all(8)
 		tile.add_theme_stylebox_override("normal", sb)
 		tile.add_theme_stylebox_override("hover", sb)
+		tile.add_theme_stylebox_override("pressed", sb)
 		tile.pressed.connect(func():
 			if is_first: selected_character = id
 			else: rival_character = id
@@ -802,61 +829,112 @@ func _draw_ranking(parent: VBoxContainer) -> void:
 	_button(panel, _t("rank_reset"), func(): _render(), "ghost", 220, 38)
 
 func _draw_profile(parent: VBoxContainer) -> void:
-	_title(parent, _t("profile_tab_info"), 20)
-	var panel := _make_panel(parent, PANEL, Color(1, 0.843, 0, 0.42), 12)
+	_title(parent, _t("profile_tab_info"), 22)
+	var panel := _make_panel(parent, PANEL, Color(1, 0.843, 0, 0.42), 14)
 	var body := _hbox(panel, 18)
-	var side := VBoxContainer.new()
-	side.custom_minimum_size = Vector2(180, 0)
-	side.alignment = BoxContainer.ALIGNMENT_CENTER
-	side.add_theme_constant_override("separation", 8)
-	body.add_child(side)
-	_image(side, "res://assets/avatars/dogge.png", 100, 100)
-	_title(side, "Meme Fighter", 16, Color.WHITE)
-	_button(side, _t("profile_nick_edit"), func(): _show_nickname_dialog(), "ghost", 160, 36)
-	_label(side, "💎 0", 16, GOLD, true)
+	var side := _make_panel(body, PANEL_SOFT, Color(1, 0.843, 0, 0.30), 12)
+	side.custom_minimum_size = Vector2(205, 0)
+	side.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_image(side, "res://assets/avatars/dogge.png", 112, 112)
+	_title(side, "MEME FIGHTER", 16, Color.WHITE)
+	_label(side, "JOGADOR", 11, GOLD_LIGHT, true)
+	_button(side, _t("profile_nick_edit"), func(): _show_nickname_dialog(), "ghost", 175, 36)
+	var currency := _hbox(side, 8)
+	_image(currency, "res://assets/icons/gem.png", 24, 24)
+	_label(currency, "0", 15, GOLD, true)
+	_image(side, "res://assets/icons/trophy.png", 30, 30)
+	_label(side, "%d CONQUISTAS" % _get_achievement_files().size(), 11, GOLD_LIGHT, true)
 	var main := VBoxContainer.new()
 	main.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	main.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	main.add_theme_constant_override("separation", 9)
 	body.add_child(main)
 	var tabs := _hbox(main, 7)
 	for tab in ["info", "ach", "look"]:
-		_button(tabs, _t("profile_tab_" + tab), func(): _set_and_render("profile_tab", tab), "primary" if profile_tab == tab else "ghost", 145, 39)
-	var content := _make_panel(main, Color(0.025, 0.03, 0.09, 0.66), Color(1, 1, 1, 0.14), 10)
+		_button(tabs, _t("profile_tab_" + tab), func(): _set_and_render("profile_tab", tab), "primary" if profile_tab == tab else "ghost", 150, 39)
+	var content := _make_panel(main, Color(0.025, 0.03, 0.09, 0.66), Color(1, 1, 1, 0.14), 12)
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	if profile_tab == "info":
-		_label(content, _t("profile_favorite"), 14, GOLD)
-		var favorites := _hbox(content, 5)
+		_label(content, _t("profile_favorite"), 13, GOLD)
+		var favorites := _hbox(content, 8)
 		for id in ["dogge", "gadigago", "ninja", "dogking", "tank"]:
-			_image(favorites, "res://assets/avatars/%s.png" % id, 45, 45)
-		_label(content, _t("profile_stats"), 14, GOLD)
+			var favorite := _make_mini_card(favorites, 78, 76)
+			_image(favorite, "res://assets/avatars/%s.png" % id, 46, 46)
+			_label(favorite, str(FIGHTER_NAMES.get(id, id.to_upper())), 9, Color.WHITE, true)
+		_label(content, _t("profile_stats"), 13, GOLD)
 		var stats := GridContainer.new()
-		stats.columns = 3
-		stats.add_theme_constant_override("h_separation", 10)
-		stats.add_theme_constant_override("v_separation", 7)
+		stats.columns = 4
+		stats.add_theme_constant_override("h_separation", 9)
+		stats.add_theme_constant_override("v_separation", 8)
 		content.add_child(stats)
-		for k in ["stat_achievements", "stat_level", "stat_fights_won", "stat_versus_wins", "stat_tower", "stat_bosses", "stat_islands", "stat_fighters", "stat_cosmetics", "stat_worlds", "stat_deaths", "stat_revives"]:
-			_label(stats, "%s\n0" % _t(k), 11, Color.WHITE, true)
+		var stat_data := [
+			["stat_achievements", "trophy"], ["stat_level", "star"], ["stat_fights_won", "fist"],
+			["stat_versus_wins", "swords"], ["stat_tower", "tower"], ["stat_bosses", "skull"],
+			["stat_islands", "map"], ["stat_fighters", "dog"], ["stat_cosmetics", "sparkle"],
+			["stat_worlds", "tree"], ["stat_deaths", "heart"], ["stat_revives", "sun"]
+		]
+		for entry in stat_data:
+			var card := _make_mini_card(stats, 135, 68)
+			var stat_icon := "res://assets/icons/%s.png" % entry[1]
+			_image(card, stat_icon, 26, 26)
+			_label(card, _t(entry[0]), 9, Color(0.86, 0.88, 0.96), true)
+			_title(card, "0", 15, GOLD)
 	elif profile_tab == "ach":
-		_label(content, "0 / %d" % 28, 14, GOLD, true)
-		_progress(content, _t("stat_achievements"), 0.0, GOLD)
+		var achievements := _get_achievement_files()
+		_label(content, "%d CONQUISTAS DISPONÍVEIS" % achievements.size(), 13, GOLD, true)
+		_label(content, "As imagens originais das conquistas estão vinculadas abaixo. O progresso será conectado ao sistema de save.", 10, Color(0.78, 0.82, 0.92), true)
 		var filters := _hbox(content, 6)
-		for f in ["all", "done", "todo"]:
-			_button(filters, _t("ach_filter_" + f), func(): _set_and_render("achievement_filter", f), "primary" if achievement_filter == f else "ghost", 100, 33)
-		if achievement_filter != "done":
-			for i in range(5):
-				_label(content, "◇  %s %d" % [_t("stat_achievements"), i + 1], 12, Color(0.85, 0.87, 0.94))
+		for filter_id in ["all", "done", "todo"]:
+			_button(filters, _t("ach_filter_" + filter_id), func(): _set_and_render("achievement_filter", filter_id), "primary" if achievement_filter == filter_id else "ghost", 105, 32)
+		if achievement_filter == "done":
+			_label(content, "O progresso das conquistas ainda não está conectado ao salvamento.", 12, Color(0.82, 0.85, 0.92), true)
+		else:
+			var scroll := ScrollContainer.new()
+			scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			scroll.custom_minimum_size = Vector2(0, 345)
+			content.add_child(scroll)
+			var grid := GridContainer.new()
+			grid.columns = 7
+			grid.add_theme_constant_override("h_separation", 8)
+			grid.add_theme_constant_override("v_separation", 8)
+			grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			scroll.add_child(grid)
+			for file_name in achievements:
+				var achievement_id := file_name.get_basename()
+				var tile := _make_mini_card(grid, 105, 94)
+				tile.tooltip_text = achievement_id.replace("_", " ").capitalize()
+				_image(tile, "res://assets/achievements/%s" % file_name, 48, 48)
+				_label(tile, achievement_id.replace("_", " ").to_upper(), 8, Color(0.88, 0.9, 1.0), true)
 	else:
 		_label(content, _t("profile_tab_look"), 13, GOLD)
+		var looks_scroll := ScrollContainer.new()
+		looks_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		content.add_child(looks_scroll)
 		var looks := GridContainer.new()
-		looks.columns = 6
+		looks.columns = 7
 		looks.add_theme_constant_override("h_separation", 8)
 		looks.add_theme_constant_override("v_separation", 8)
-		content.add_child(looks)
+		looks_scroll.add_child(looks)
 		for id in FIGHTERS:
 			var tile := Button.new()
-			tile.custom_minimum_size = Vector2(64, 64)
+			tile.custom_minimum_size = Vector2(92, 76)
 			tile.icon = load("res://assets/avatars/%s.png" % id)
-			tile.expand_icon = true
+			tile.icon_max_width = 44
+			tile.text = str(FIGHTER_NAMES.get(id, id.to_upper()))
+			tile.add_theme_font_size_override("font_size", 9)
 			tile.pressed.connect(func(): _select_fighter(id, true))
 			looks.add_child(tile)
+
+func _get_achievement_files() -> Array[String]:
+	var files: Array[String] = []
+	var directory := DirAccess.open("res://assets/achievements")
+	if directory == null:
+		return files
+	for file_name in directory.get_files():
+		if file_name.get_extension().to_lower() in ["png", "webp", "jpg"]:
+			files.append(file_name)
+	files.sort()
+	return files
 
 func _show_nickname_dialog() -> void:
 	var dialog := AcceptDialog.new()
@@ -1267,7 +1345,6 @@ func _draw_battle() -> void:
 	_image(self, "res://assets/avatars/%s.png" % rival_character, 165, 165).position = Vector2(size.x * 0.64, size.y * 0.49)
 	var pause := _button(self, "Ⅱ", func(): _toggle_pause(true), "ghost", 60, 44)
 	pause.position = Vector2(size.x - 82, 20)
-	_add_battle_actions()
 	if battle_pause:
 		_draw_pause_overlay(true)
 
@@ -1279,13 +1356,6 @@ func _battle_side(parent: Control, fighter: String, title: String, health: float
 	_label(side, title + " · " + FIGHTER_NAMES.get(fighter, fighter.to_upper()), 13, GOLD, true)
 	_progress(side, "HP", health, Color(0.93, 0.20, 0.18))
 	_progress(side, "ENERGIA", 0.45, GOLD)
-
-func _add_battle_actions() -> void:
-	var size := get_viewport_rect().size
-	var items := [["FLASH", Vector2(size.x - 270, size.y - 140)], ["ESCUDO", Vector2(size.x - 210, size.y - 190)], ["SUPER", Vector2(size.x - 145, size.y - 140)], ["FORTE", Vector2(size.x - 210, size.y - 80)], ["PULO", Vector2(35, size.y - 85)]]
-	for data in items:
-		var b := _button(self, data[0], func(): pass, "ghost", 92, 54)
-		b.position = data[1]
 
 func _draw_ending() -> void:
 	_draw_stage_background(1 if ending_step % 2 == 0 else 2)

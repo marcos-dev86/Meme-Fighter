@@ -1,0 +1,105 @@
+{
+ "folha": "tools/art_src/sheets/ninja.png",
+ "layout": "newA",
+ "altura_corpo_px": 200,
+ "altura_corpo_original_px": 222,
+ "reducao": 0.901,
+ "poses": {
+  "portrait": {
+   "w": 261,
+   "h": 362,
+   "tipo": "solto"
+  },
+  "walk1": {
+   "w": 168,
+   "h": 200,
+   "tipo": "corpo"
+  },
+  "walk2": {
+   "w": 180,
+   "h": 200,
+   "tipo": "corpo"
+  },
+  "walk3": {
+   "w": 166,
+   "h": 200,
+   "tipo": "corpo"
+  },
+  "walk4": {
+   "w": 175,
+   "h": 200,
+   "tipo": "corpo"
+  },
+  "walk5": {
+   "w": 160,
+   "h": 200,
+   "tipo": "corpo"
+  },
+  "guard": {
+   "w": 182,
+   "h": 200,
+   "tipo": "corpo"
+  },
+  "flash": {
+   "w": 191,
+   "h": 200,
+   "tipo": "corpo"
+  },
+  "strong": {
+   "w": 315,
+   "h": 200,
+   "tipo": "corpo"
+  },
+  "dash": {
+   "w": 526,
+   "h": 200,
+   "tipo": "corpo"
+  },
+  "idle": {
+   "w": 146,
+   "h": 200,
+   "tipo": "corpo"
+  },
+  "charge": {
+   "w": 223,
+   "h": 200,
+   "tipo": "corpo"
+  },
+  "ult": {
+   "w": 251,
+   "h": 152,
+   "tipo": "efeito"
+  },
+  "cast": {
+   "w": 344,
+   "h": 200,
+   "tipo": "corpo"
+  },
+  "exp1": {
+   "w": 223,
+   "h": 200,
+   "tipo": "corpo"
+  },
+  "exp2": {
+   "w": 229,
+   "h": 200,
+   "tipo": "corpo"
+  },
+  "exp3": {
+   "w": 182,
+   "h": 200,
+   "tipo": "corpo"
+  },
+  "ko": {
+   "w": 353,
+   "h": 200,
+   "tipo": "corpo"
+  },
+  "hurt": {
+   "w": 229,
+   "h": 200,
+   "tipo": "corpo"
+  }
+ },
+ "notas": "idle = retrato parado; guard = guarda; flash = guarda 2 (soco curto); strong = conjurar; dash = conjurar + explosao; charge = aura; cast = bola na mao; ult = rastro (efeito do ultimate); hurt = quadro com marcas de impacto (linha 3); exp1-4 = poses; ko = nocaute."
+}
