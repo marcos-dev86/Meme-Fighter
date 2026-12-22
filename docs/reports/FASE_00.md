@@ -1,3 +1,5 @@
+> **Aviso de atualização:** este relatório é um registro histórico. As conclusões iniciais sobre direitos/remoção de assets foram substituídas pela ADR-0015 revisada. Todos os assets visuais e textos enviados pelo desenvolvedor são autorais e devem ser preservados. A versão atual da engine está declarada em `project.godot` (4.8); as referências históricas a Godot 4.7 não validam a revisão atual.
+
 # Relatório da Fase 0: Auditoria e planejamento
 
 Projeto: porte e melhoria do Meme Fighter RPG (React Native/Expo) para a Godot Engine 4.7.x.

@@ -86,6 +86,13 @@ func test_out_of_range_values_in_file_are_sanitized() -> void:
 	check_eq(_settings.get_value("video", "vsync"), true, "tipo inválido vira padrão")
 
 
+func test_new_game_options_validate_integer_values() -> void:
+	check(_settings.set_value("game", "autosave_interval", 60), "aceita intervalo de autosave disponível")
+	check_eq(_settings.get_value("game", "autosave_interval"), 60, "guarda intervalo")
+	check(not _settings.set_value("game", "autosave_interval", 45), "rejeita intervalo não listado")
+	check(_settings.set_value("game", "combo_preset", 5), "aceita preset numérico")
+	check_eq(_settings.get_value("game", "combo_preset"), 3, "limita preset ao intervalo permitido")
+
 func test_reset_defaults() -> void:
 	_settings.set_value("game", "language", "fr")
 	_settings.reset_defaults()

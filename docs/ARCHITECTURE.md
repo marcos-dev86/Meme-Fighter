@@ -16,18 +16,18 @@ Cada decisão relevante tem um registro em `DECISIONS.md`. Itens marcados **[ten
 7. **Porte com melhoria:** o original é a referência de **o quê** (sistemas, números, conteúdo), nunca de **como** (a arquitetura React Native não é copiada). Onde o original era rascunho, a versão Godot corrige.
 8. **Migração sem quebrar:** o protótipo continua abrindo durante todo o processo; o monólito `main.gd` é desmontado tela a tela (ver `PROTOTYPE_BASELINE.md` §5).
 9. **Fidelidade ao original na interface (ADR-0019):** telas de luta, escolha de item, HUD etc. devem ficar idênticas ou o mais próximo possível das do projeto React; a especificação é o código do original, conferida por tabela de fidelidade em cada relatório.
-10. **Zero direitos de terceiros (ADR-0015):** só entra o que for do autor, gerado por este projeto ou CC0, sempre registrado em `ASSETS_LEDGER.md` e verificado por teste.
+10. **Preservação de conteúdo autoral (ADR-0015):** assets visuais e textos enviados pelo desenvolvedor devem ser preservados; nunca substituir por placeholders por causa de nomes, memes ou referências. Áudios são revisados individualmente quanto à origem e licença.
 11. **PC primeiro:** o HUD de luta não mostra botões virtuais nem D-pad até a Fase 12; no PC mostra dicas de teclado/controle.
 
 ## 2. Versão, linguagem e configuração base
 
 | Item | Decisão | Observação |
 |---|---|---|
-| Engine | **Godot 4.7.x**, validado com **4.7.2-stable** (18/08/2026; a mais recente encontrada). O protótipo recebido já foi salvo pela 4.7 (`config/features = 4.7`) | o import e a execução do protótipo foram testados na 4.7.2 (headless): 0 erros. Fixar a versão no `README` e no export |
+| Engine | **Godot 4.8.x** (versão declarada no `project.godot`; execução e importação pendentes de validação local) | não usar resultados de engine anteriores como prova de compatibilidade do estado atual; confirmar no computador do desenvolvedor |
 | Linguagem | **GDScript tipado** (`var x: int`, retorno `-> void`, `class_name`) | warnings de tipo tratados como erro no `project.godot` a partir da Fase 1 |
 | Renderer | **Compatibility** (já configurado no protótipo) **[tentativo]** | jogo 2D; maior alcance em PC/mobile/web. Medir na Fase 1 contra *Mobile*; trocar só com evidência |
 | Resolução de referência | **1280 x 720** (16:9), a mesma arena lógica do original (1280x720) | |
-| Stretch | `mode = canvas_items`, `aspect = expand` | **o protótipo tem só `canvas_items`** (aspecto padrão = manter, com barras); `expand` entra na Fase 1 e as telas devem ancorar-se às bordas |
+| Stretch | `mode = canvas_items`, `aspect = expand` | configurado no projeto atual; as telas devem ancorar-se às bordas e responder à largura disponível |
 | Orientação | paisagem | |
 | Filtro de textura | o protótipo usa *nearest* global; proposta: linear para retratos, cenários e sprites HD, *nearest* só para tiles **[tentativo]** | decidir vendo as telas rodando (headless não mostra aparência) |
 | Física | 2D padrão; luta usa **passo fixo de 60 Hz** (`_physics_process`) | ver §6 |
@@ -62,8 +62,7 @@ Meme_Fighter_Godot/            (raiz do projeto Godot)
 ├── ui/                        tema, componentes, fundos, overlays, transições
 ├── screens/                   telas completas (main_menu, mode_select, settings, saves, versus...)
 ├── scripts/                   main.gd do protótipo (será removido junto com Main.tscn)
-└── assets/                    avatars/, icons/, items/, scenes/, stages/, images/ (existem);
-                               futuramente audio/, fonts/, sprites/
+└── assets/                    avatars/, icons/, items/, scenes/, legacy-art/, sprites-v2/, achievements/ e demais recursos recebidos
 ```
 
 ### 3.2 Estrutura atual (fim da Fase 1)
@@ -73,7 +72,7 @@ Meme_Fighter_Godot/
 ├── project.godot   export_presets.cfg   Main.tscn (protótipo)   scripts/main.gd (protótipo, 1316 linhas)
 ├── autoload/   settings.gd  audio_bus.gd  scene_router.gd  perf_overlay.gd
 ├── core/       game_constants.gd  input_actions.gd
-├── data/       i18n.json (991 chaves x 5 idiomas)
+├── data/       i18n.json (1.004 chaves x 5 idiomas: 991 originais + 13 novas strings localizadas)
 ├── assets/     avatars  icons  items  scenes  stages  images   (ver ASSETS_LEDGER.md)
 ├── tests/      run_tests.gd  test_case.gd  unit/  integration/  data/  fixtures/
 ├── tools/      audit/  art_gen/  placeholders/  dev/
@@ -205,7 +204,7 @@ Controle (gamepad): padrão do SDL (X/A/B/Y, gatilhos). Toque (Fase 12): `TouchS
 
 ## 12. Internacionalização (Fase 3)
 
-`TranslationServer` com tabelas CSV/PO; idioma-fonte pt-BR; en, es, fr, ja. **As 991 chaves x 5 idiomas já existem** em `data/i18n.json` do protótipo (sem chave faltando) e são a fonte inicial; a Fase 3 as converte para o formato do `TranslationServer` sem renomear chaves. Pendências herdadas: nomes de lutadores/ações/cenários ainda fixos em português no script (B5). Japonês exige fonte com glifos CJK de licença livre. Texto nunca é concatenado: sempre chave + parâmetros.
+`TranslationServer` com tabelas CSV/PO; idioma-fonte pt-BR; en, es, fr, ja. **As 1.004 chaves x 5 idiomas estão em `data/i18n.json`** (991 originais do protótipo + 13 strings de interface adicionadas no porte) e são a fonte inicial; a Fase 3 as converte para o formato do `TranslationServer` sem renomear chaves. Pendências herdadas: nomes de lutadores/ações/cenários ainda fixos em português no script (B5). Japonês exige fonte com glifos CJK de licença livre. Texto nunca é concatenado: sempre chave + parâmetros.
 
 ## 13. Dados e conteúdo
 

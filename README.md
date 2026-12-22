@@ -15,25 +15,25 @@ O repositório original **não é modificado**: serve só de referência.
 
 | | |
 |---|---|
-| Engine | Godot **4.7.x** (validado com 4.7.2-stable) |
+| Engine | Godot **4.8.x** (a versão de projeto declarada em `project.godot`; runtime precisa ser validado localmente) |
 | Linguagem | GDScript tipado |
-| Fase | **Fase 1 (fundação) entregue, aguardando aprovação** (Fase 0 aprovada) |
+| Fase | **Fase 2 (interface PC/assets) em andamento**; fundação Fase 1 integrada |
 | Código | protótipo de interface (21 rotas, só visual) + fundação da Fase 1: configurações, áudio, cenas, entrada, testes, exportação |
-| Direitos | política **zero terceiros**: só arte própria por código ou CC0 (`docs/ASSETS_LEDGER.md`) |
+| Direitos | assets visuais e textos autorais confirmados pelo desenvolvedor; áudio revisado individualmente (`docs/ASSETS_LEDGER.md`) |
 | Combos | o jogo terá sistema de combos (Fase 5) |
-| Próxima fase | Fase 2 (telas com fidelidade ao React), só após aprovação |
+| Próxima fase | validação visual/runtime da interface Godot |
 
 Detalhes em `docs/PROGRESS.md`.
 
 ## Como abrir
 
-1. Instale a **Godot 4.7.x** (a mesma versão ou mais nova da série 4.7; o projeto foi salvo pela 4.7).
+1. Instale a **Godot 4.8.x** (confira a versão instalada antes de abrir o projeto).
 2. Extraia o ZIP, abra o Project Manager da Godot, **Import** e escolha `project.godot`.
-3. Na primeira abertura a Godot importa as ~335 imagens (alguns segundos) e cria a pasta `.godot/` (não faz parte da entrega).
+3. Na primeira abertura a Godot importa os assets do projeto (alguns segundos) e cria a pasta `.godot/` (não faz parte da entrega).
 4. Pressione **F5** (cena principal: `Main.tscn`). **F3** liga o medidor de desempenho.
 5. Testes: `godot --headless --import --path .` e depois `godot --headless --path . --script res://tests/run_tests.gd` (ver `docs/TESTING.md`).
 
-Importante: a versão 4.3 citada no README do protótipo não é suficiente na prática (o projeto usa arquivos `.uid`, da 4.4+, e foi salvo pela 4.7).
+A versão da engine declarada em `project.godot` é 4.8; confirme compatibilidade ao abrir.
 
 ## Documentação
 
@@ -53,11 +53,10 @@ Importante: a versão 4.3 citada no README do protótipo não é suficiente na p
 
 ## Regras do projeto
 
-Desenvolvimento **incremental**: uma fase por vez, cada uma testada e documentada, sem avançar sem aprovação.
-Cada entrega é um ZIP **parcial** (`MemeFighter_Godot_Fase_NN.zip`) com só os arquivos novos ou alterados, mais `LEIAME_FASE_NN.txt` (como aplicar e o que remover).
+Desenvolvimento incremental, com validação e documentação por etapa. As entregas desta etapa são ZIPs completos do projeto Godot; não são gerados arquivos BUNDLE.
 
 ## Atualização de assets e interface
 
 A pasta `assets/` foi restaurada a partir do pacote completo de recursos fornecido pelo desenvolvedor. Inclui sprites de luta, avatares, skins, NPCs, inimigos, conquistas, ícones, cenários, itens e recursos de exploração. Consulte `docs/reports/FASE_02_INTERFACE_ASSETS.md` para o registro desta atualização.
 
-A interface de batalha está em prioridade PC: os botões virtuais de combate foram removidos do HUD. A implementação dos comandos de combate por teclado faz parte da etapa de gameplay; os controles mobile serão adicionados posteriormente.
+O perfil já apresenta o catálogo de 136 conquistas com ícones originais, nomes, descrições, raridade e recompensa, respeitando conquistas secretas. A interface de batalha está em prioridade PC: os botões virtuais de combate e o editor visual de D-pad foram removidos. A seleção usa retratos autorais e a batalha usa os sprites `idle.png`; a implementação dos comandos de combate por teclado faz parte da etapa de gameplay. Os controles mobile serão adicionados posteriormente.

@@ -1,0 +1,2024 @@
+{
+  "achievements": [
+    {
+      "id": "welcome",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "BEM-VINDO AO REINO",
+        "en": "WELCOME TO THE KINGDOM"
+      },
+      "description": {
+        "pt": "Escolha o seu apelido de jogador.",
+        "en": "Pick your player nickname."
+      }
+    },
+    {
+      "id": "first_world",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "NOVO MUNDO",
+        "en": "NEW WORLD"
+      },
+      "description": {
+        "pt": "Crie o seu primeiro mundo no modo história.",
+        "en": "Create your first world in story mode."
+      }
+    },
+    {
+      "id": "first_win",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "PRIMEIRO SANGUE",
+        "en": "FIRST BLOOD"
+      },
+      "description": {
+        "pt": "Vença a sua primeira luta.",
+        "en": "Win your first fight."
+      }
+    },
+    {
+      "id": "wins_25",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "VALENTÃO DO BAIRRO",
+        "en": "NEIGHBORHOOD BRAWLER"
+      },
+      "description": {
+        "pt": "Vença 25 lutas.",
+        "en": "Win 25 fights."
+      }
+    },
+    {
+      "id": "wins_100",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "VETERANO DE GUERRA",
+        "en": "WAR VETERAN"
+      },
+      "description": {
+        "pt": "Vença 100 lutas.",
+        "en": "Win 100 fights."
+      }
+    },
+    {
+      "id": "flawless",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "SEM UM ARRANHÃO",
+        "en": "NOT A SCRATCH"
+      },
+      "description": {
+        "pt": "Derrote um chefe sem tomar nenhum golpe.",
+        "en": "Defeat a boss without taking a single hit."
+      }
+    },
+    {
+      "id": "lvl_10",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "ESTRELINHA",
+        "en": "LITTLE STAR"
+      },
+      "description": {
+        "pt": "Chegue ao nível 10.",
+        "en": "Reach level 10."
+      }
+    },
+    {
+      "id": "lvl_25",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "ESTRELA CADENTE",
+        "en": "SHOOTING STAR"
+      },
+      "description": {
+        "pt": "Chegue ao nível 25.",
+        "en": "Reach level 25."
+      }
+    },
+    {
+      "id": "lvl_50",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "SUPERNOVA",
+        "en": "SUPERNOVA"
+      },
+      "description": {
+        "pt": "Chegue ao nível 50.",
+        "en": "Reach level 50."
+      }
+    },
+    {
+      "id": "isl_misteriosa",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "NEBLINA SUSPEITA",
+        "en": "SUSPICIOUS FOG"
+      },
+      "description": {
+        "pt": "Vá até a Ilha Misteriosa.",
+        "en": "Go to Mystery Island."
+      }
+    },
+    {
+      "id": "isl_fragments",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "TRILHA DOS FRAGMENTOS",
+        "en": "TRAIL OF FRAGMENTS"
+      },
+      "description": {
+        "pt": "Vá até a Ilha dos Fragmentos.",
+        "en": "Go to Fragments Island."
+      }
+    },
+    {
+      "id": "isl_camp",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "ACAMPAMENTO ARMADO",
+        "en": "ARMED CAMP"
+      },
+      "description": {
+        "pt": "Vá até a Ilha do Acampamento.",
+        "en": "Go to Camp Island."
+      }
+    },
+    {
+      "id": "isl_dogisland",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "AU AU AU",
+        "en": "BARK BARK BARK"
+      },
+      "description": {
+        "pt": "Vá até a Ilha dos Cães.",
+        "en": "Go to Dog Island."
+      }
+    },
+    {
+      "id": "isl_gelo",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "NEVOU!!",
+        "en": "IT SNOWED!!"
+      },
+      "description": {
+        "pt": "Vá até a Ilha de Gelo.",
+        "en": "Go to Ice Island."
+      }
+    },
+    {
+      "id": "isl_vulcao",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "CHEIRO DE ENXOFRE",
+        "en": "SMELLS LIKE SULFUR"
+      },
+      "description": {
+        "pt": "Vá até a Ilha do Vulcão.",
+        "en": "Go to Volcano Island."
+      }
+    },
+    {
+      "id": "isl_trevas",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "LUZ NO FIM DO TÚNEL",
+        "en": "LIGHT AT THE END OF THE TUNNEL"
+      },
+      "description": {
+        "pt": "Vá até a Ilha das Trevas.",
+        "en": "Go to Dark Island."
+      }
+    },
+    {
+      "id": "isl_all",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "NAVEGADOR DO MEME",
+        "en": "MEME NAVIGATOR"
+      },
+      "description": {
+        "pt": "Visite todas as ilhas do reino.",
+        "en": "Visit every island in the kingdom."
+      }
+    },
+    {
+      "id": "boss_main",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "LADRÃO DE MEMES",
+        "en": "MEME THIEF"
+      },
+      "description": {
+        "pt": "Derrote a Sombra Ladra-Memes.",
+        "en": "Defeat the Meme-Stealing Shadow."
+      }
+    },
+    {
+      "id": "boss_chill",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "TRANQUILO, TRANQUILO",
+        "en": "CHILL OUT"
+      },
+      "description": {
+        "pt": "Vença o Cara Tranquilo no duelo.",
+        "en": "Beat Cara Tranquilo in a duel."
+      }
+    },
+    {
+      "id": "boss_sahur",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "ACORDA PRA CUIDAR",
+        "en": "WAKE-UP CALL"
+      },
+      "description": {
+        "pt": "Vença o Sahur no duelo.",
+        "en": "Beat Sahur in a duel."
+      }
+    },
+    {
+      "id": "boss_misteriosa",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "REVELADO!",
+        "en": "UNMASKED!"
+      },
+      "description": {
+        "pt": "Derrote o Encapuzado Misterioso.",
+        "en": "Defeat the Mysterious Hooded One."
+      }
+    },
+    {
+      "id": "boss_troll",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "PROBLEM?",
+        "en": "PROBLEM?"
+      },
+      "description": {
+        "pt": "Derrote o Troll Face.",
+        "en": "Defeat Troll Face."
+      }
+    },
+    {
+      "id": "boss_camp",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "CAPITULAÇÃO",
+        "en": "SURRENDER"
+      },
+      "description": {
+        "pt": "Derrote o Capitão Ferro.",
+        "en": "Defeat Captain Iron."
+      }
+    },
+    {
+      "id": "boss_dogisland",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "REI MORTO, REI POSTO",
+        "en": "THE KING IS DEAD"
+      },
+      "description": {
+        "pt": "Derrote o Rei dos Cães.",
+        "en": "Defeat the Dog King."
+      }
+    },
+    {
+      "id": "boss_fragments",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "FOLHA SECA",
+        "en": "DRY LEAF"
+      },
+      "description": {
+        "pt": "Derrote o Dragão da Floresta.",
+        "en": "Defeat the Forest Dragon."
+      }
+    },
+    {
+      "id": "boss_sahur_god",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "BLASFÊMIA",
+        "en": "BLASPHEMY"
+      },
+      "description": {
+        "pt": "Derrote o Sahur God.",
+        "en": "Defeat Sahur God."
+      }
+    },
+    {
+      "id": "boss_gelo",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "DEGELO",
+        "en": "THAW"
+      },
+      "description": {
+        "pt": "Derrote o Dragão do Gelo.",
+        "en": "Defeat the Ice Dragon."
+      }
+    },
+    {
+      "id": "boss_vulcao",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "APAGOU O VULCÃO",
+        "en": "VOLCANO SNUFFED"
+      },
+      "description": {
+        "pt": "Derrote o Guardião do Vulcão.",
+        "en": "Defeat the Volcano Guardian."
+      }
+    },
+    {
+      "id": "boss_sahur_evil",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "O LADO ESCURO DO SAHUR",
+        "en": "SAHUR'S DARK SIDE"
+      },
+      "description": {
+        "pt": "Derrote o Sahur Evil.",
+        "en": "Defeat Sahur Evil."
+      }
+    },
+    {
+      "id": "boss_trevas",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "APAGAR AS TREVAS",
+        "en": "SNUFF THE DARK"
+      },
+      "description": {
+        "pt": "Derrote o Dragão Sombrio.",
+        "en": "Defeat the Shadow Dragon."
+      }
+    },
+    {
+      "id": "boss_all",
+      "rarity": "legendary",
+      "secret": false,
+      "title": {
+        "pt": "MATADOR DE LENDAS",
+        "en": "LEGEND SLAYER"
+      },
+      "description": {
+        "pt": "Derrote todos os chefes do mundo.",
+        "en": "Defeat every world boss."
+      }
+    },
+    {
+      "id": "tower_5",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "PRIMEIROS ANDARES",
+        "en": "FIRST FLOORS"
+      },
+      "description": {
+        "pt": "Chegue ao andar 5 da Torre.",
+        "en": "Reach floor 5 of the Tower."
+      }
+    },
+    {
+      "id": "tower_10",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "DEZENA NA TORRE",
+        "en": "TEN ON THE TOWER"
+      },
+      "description": {
+        "pt": "Chegue ao andar 10 da Torre.",
+        "en": "Reach floor 10 of the Tower."
+      }
+    },
+    {
+      "id": "tower_25",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "QUASE LÁ EM CIMA",
+        "en": "ALMOST UP THERE"
+      },
+      "description": {
+        "pt": "Chegue ao andar 25 da Torre.",
+        "en": "Reach floor 25 of the Tower."
+      }
+    },
+    {
+      "id": "tower_40",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "FÊNIX DA TORRE",
+        "en": "TOWER PHOENIX"
+      },
+      "description": {
+        "pt": "Chegue ao andar 40 da Torre.",
+        "en": "Reach floor 40 of the Tower."
+      }
+    },
+    {
+      "id": "tower_50",
+      "rarity": "legendary",
+      "secret": false,
+      "title": {
+        "pt": "TOCANDO O CÉU",
+        "en": "TOUCHING THE SKY"
+      },
+      "description": {
+        "pt": "Chegue ao andar 50 da Torre.",
+        "en": "Reach floor 50 of the Tower."
+      }
+    },
+    {
+      "id": "vs_1",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "NA PONTA DOS DEDOS",
+        "en": "AT YOUR FINGERTIPS"
+      },
+      "description": {
+        "pt": "Vença a CPU no VERSUS.",
+        "en": "Beat the CPU in VERSUS."
+      }
+    },
+    {
+      "id": "vs_10",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "VICIADO EM ARCADE",
+        "en": "ARCADE ADDICT"
+      },
+      "description": {
+        "pt": "Vença a CPU 10 vezes no VERSUS.",
+        "en": "Beat the CPU 10 times in VERSUS."
+      }
+    },
+    {
+      "id": "vs_50",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "CAMPEÃO DO FLIPERAMA",
+        "en": "ARCADE CHAMPION"
+      },
+      "description": {
+        "pt": "Vença a CPU 50 vezes no VERSUS.",
+        "en": "Beat the CPU 50 times in VERSUS."
+      }
+    },
+    {
+      "id": "vs_hard",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "CPU SOFREU",
+        "en": "CPU SUFFERED"
+      },
+      "description": {
+        "pt": "Vença a CPU no DIFÍCIL ou acima.",
+        "en": "Beat the CPU on HARD or above."
+      }
+    },
+    {
+      "id": "vs_hardcore",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "HARDCORE É POUCO",
+        "en": "HARDCORE IS NOT ENOUGH"
+      },
+      "description": {
+        "pt": "Vença a CPU no HARDCORE.",
+        "en": "Beat the CPU on HARDCORE."
+      }
+    },
+    {
+      "id": "death_1",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "ISSO FOI DE PROPÓSITO",
+        "en": "ON PURPOSE"
+      },
+      "description": {
+        "pt": "Seja derrotado pela primeira vez.",
+        "en": "Get defeated for the first time."
+      }
+    },
+    {
+      "id": "death_10",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "MORRER FAZ PARTE",
+        "en": "DYING IS PART OF IT"
+      },
+      "description": {
+        "pt": "Seja derrotado 10 vezes.",
+        "en": "Get defeated 10 times."
+      }
+    },
+    {
+      "id": "debt",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "NO VERMELHO",
+        "en": "IN THE RED"
+      },
+      "description": {
+        "pt": "Fique com Meme Coins negativos depois de uma derrota.",
+        "en": "Go into negative Meme Coins after a defeat."
+      }
+    },
+    {
+      "id": "revive_1",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "RENASCIDO",
+        "en": "REBORN"
+      },
+      "description": {
+        "pt": "Reviva usando Diamond Meme.",
+        "en": "Revive using Diamond Meme."
+      }
+    },
+    {
+      "id": "revive_10",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "FÊNIX DE MEME",
+        "en": "MEME PHOENIX"
+      },
+      "description": {
+        "pt": "Reviva 10 vezes usando Diamond Meme.",
+        "en": "Revive 10 times using Diamond Meme."
+      }
+    },
+    {
+      "id": "cos_1",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "ESTILOSO",
+        "en": "STYLISH"
+      },
+      "description": {
+        "pt": "Tenha o seu primeiro cosmético.",
+        "en": "Own your first cosmetic."
+      }
+    },
+    {
+      "id": "cos_skins",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "TROCA DE PELE",
+        "en": "NEW SKIN"
+      },
+      "description": {
+        "pt": "Tenha todas as skins.",
+        "en": "Own every skin."
+      }
+    },
+    {
+      "id": "cos_all",
+      "rarity": "legendary",
+      "secret": false,
+      "title": {
+        "pt": "GUARDA-ROUPA INFINITO",
+        "en": "INFINITE WARDROBE"
+      },
+      "description": {
+        "pt": "Tenha todos os cosméticos.",
+        "en": "Own every cosmetic."
+      }
+    },
+    {
+      "id": "roster_5",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "ELENCO CRESCENDO",
+        "en": "GROWING ROSTER"
+      },
+      "description": {
+        "pt": "Libere 5 lutadores.",
+        "en": "Unlock 5 fighters."
+      }
+    },
+    {
+      "id": "roster_all",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "ELENCO COMPLETO",
+        "en": "FULL ROSTER"
+      },
+      "description": {
+        "pt": "Libere todos os lutadores.",
+        "en": "Unlock every fighter."
+      }
+    },
+    {
+      "id": "buy_avatar",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "NOVA CARA",
+        "en": "NEW FACE"
+      },
+      "description": {
+        "pt": "Compre um ícone de perfil.",
+        "en": "Buy a profile icon."
+      }
+    },
+    {
+      "id": "buy_bg",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "FUNDO DE LUXO",
+        "en": "LUXURY BACKDROP"
+      },
+      "description": {
+        "pt": "Compre um fundo com efeito.",
+        "en": "Buy an effect background."
+      }
+    },
+    {
+      "id": "buy_frame",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "EMOLDURADO",
+        "en": "FRAMED"
+      },
+      "description": {
+        "pt": "Compre uma moldura de perfil.",
+        "en": "Buy a profile frame."
+      }
+    },
+    {
+      "id": "diamonds_100",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "BRILHANTE",
+        "en": "BRILLIANT"
+      },
+      "description": {
+        "pt": "Ganhe 100 Diamond Meme no total.",
+        "en": "Earn 100 Diamond Meme in total."
+      }
+    },
+    {
+      "id": "diamonds_500",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "MINA DE DIAMANTES",
+        "en": "DIAMOND MINE"
+      },
+      "description": {
+        "pt": "Ganhe 500 Diamond Meme no total.",
+        "en": "Earn 500 Diamond Meme in total."
+      }
+    },
+    {
+      "id": "exchange",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "CÂMBIO DO MEME",
+        "en": "MEME EXCHANGE"
+      },
+      "description": {
+        "pt": "Troque Diamond Meme por Meme Coins.",
+        "en": "Trade Diamond Meme for Meme Coins."
+      }
+    },
+    {
+      "id": "story_dogge",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "REI DOS MEMES",
+        "en": "KING OF MEMES"
+      },
+      "description": {
+        "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM DOGGE",
+        "en": "BEAT STORY MODE USING DOGGE"
+      }
+    },
+    {
+      "id": "story_gadigago",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "RIVAL ETERNO",
+        "en": "ETERNAL RIVAL"
+      },
+      "description": {
+        "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM GADIGAGO",
+        "en": "BEAT STORY MODE USING GADIGAGO"
+      }
+    },
+    {
+      "id": "story_orc",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "VERDE DE RAIVA",
+        "en": "GREEN WITH RAGE"
+      },
+      "description": {
+        "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM ORC",
+        "en": "BEAT STORY MODE USING ORC"
+      }
+    },
+    {
+      "id": "story_soldier",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "CUMPRINDO ORDENS",
+        "en": "FOLLOWING ORDERS"
+      },
+      "description": {
+        "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM SOLDADO",
+        "en": "BEAT STORY MODE USING SOLDIER"
+      }
+    },
+    {
+      "id": "story_dogking",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "DE QUATRO PATAS AO TRONO",
+        "en": "FROM PAWS TO THRONE"
+      },
+      "description": {
+        "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM DOG KING",
+        "en": "BEAT STORY MODE USING DOG KING"
+      }
+    },
+    {
+      "id": "story_tank",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "PASSANDO POR CIMA",
+        "en": "RUNNING THEM OVER"
+      },
+      "description": {
+        "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM TANQUE",
+        "en": "BEAT STORY MODE USING TANK"
+      }
+    },
+    {
+      "id": "story_ninja",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "SEM FAZER BARULHO",
+        "en": "WITHOUT A SOUND"
+      },
+      "description": {
+        "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM NINJA",
+        "en": "BEAT STORY MODE USING NINJA"
+      }
+    },
+    {
+      "id": "story_mystic",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "MAGO DE VERDADE",
+        "en": "A REAL WIZARD"
+      },
+      "description": {
+        "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM MÍSTICO",
+        "en": "BEAT STORY MODE USING MYSTIC"
+      }
+    },
+    {
+      "id": "story_green_dragon",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "FÔLEGO DE FLORESTA",
+        "en": "FOREST BREATH"
+      },
+      "description": {
+        "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM DRAGÃO DA FLORESTA",
+        "en": "BEAT STORY MODE USING FOREST DRAGON"
+      }
+    },
+    {
+      "id": "story_ice_dragon",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "SANGUE FRIO",
+        "en": "COLD BLOODED"
+      },
+      "description": {
+        "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM DRAGÃO DO GELO",
+        "en": "BEAT STORY MODE USING ICE DRAGON"
+      }
+    },
+    {
+      "id": "story_shadow_dragon",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "ASAS DA NOITE",
+        "en": "WINGS OF NIGHT"
+      },
+      "description": {
+        "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM DRAGÃO SOMBRIO",
+        "en": "BEAT STORY MODE USING SHADOW DRAGON"
+      }
+    },
+    {
+      "id": "story_troll_face",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "PROBLEMA SEU",
+        "en": "YOUR PROBLEM"
+      },
+      "description": {
+        "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM TROLL FACE",
+        "en": "BEAT STORY MODE USING TROLL FACE"
+      }
+    },
+    {
+      "id": "story_cara_tranquilo",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "SEM PRESSA",
+        "en": "NO RUSH"
+      },
+      "description": {
+        "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM CARA TRANQUILO",
+        "en": "BEAT STORY MODE USING CARA TRANQUILO"
+      }
+    },
+    {
+      "id": "story_sahur",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "MADRUGADA FIRME",
+        "en": "EARLY RISER"
+      },
+      "description": {
+        "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM SAHUR",
+        "en": "BEAT STORY MODE USING SAHUR"
+      }
+    },
+    {
+      "id": "story_sahur_god",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "ASCENSÃO",
+        "en": "ASCENSION"
+      },
+      "description": {
+        "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM SAHUR GOD",
+        "en": "BEAT STORY MODE USING SAHUR GOD"
+      }
+    },
+    {
+      "id": "story_sahur_evil",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "QUEIMANDO TUDO",
+        "en": "BURN IT ALL"
+      },
+      "description": {
+        "pt": "ZERE O MODO HISTÓRIA USANDO O PERSONAGEM SAHUR EVIL",
+        "en": "BEAT STORY MODE USING SAHUR EVIL"
+      }
+    },
+    {
+      "id": "story_all",
+      "rarity": "legendary",
+      "secret": false,
+      "title": {
+        "pt": "LENDA DOS MEMES",
+        "en": "LEGEND OF MEMES"
+      },
+      "description": {
+        "pt": "ZERE O MODO HISTÓRIA COM TODOS OS PERSONAGENS",
+        "en": "BEAT STORY MODE WITH EVERY CHARACTER"
+      }
+    },
+    {
+      "id": "sea_first_dive",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "PRIMEIRO MERGULHO",
+        "en": "FIRST DIVE"
+      },
+      "description": {
+        "pt": "Mergulhe pela primeira vez.",
+        "en": "Dive for the first time."
+      }
+    },
+    {
+      "id": "sea_dives_25",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "RATO DE RECIFE",
+        "en": "REEF RAT"
+      },
+      "description": {
+        "pt": "Faça 25 mergulhos.",
+        "en": "Make 25 dives."
+      }
+    },
+    {
+      "id": "sea_chests_5",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "CAÇADOR DE TESOUROS",
+        "en": "TREASURE HUNTER"
+      },
+      "description": {
+        "pt": "Abra 5 baús submarinos.",
+        "en": "Open 5 undersea chests."
+      }
+    },
+    {
+      "id": "sea_chests_all",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "TESOURO NA MÃO",
+        "en": "TREASURE IN HAND"
+      },
+      "description": {
+        "pt": "Abra todos os 15 baús do fundo do mar.",
+        "en": "Open all 15 chests of the deep."
+      }
+    },
+    {
+      "id": "sea_cross_first",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "POR BAIXO DAS ONDAS",
+        "en": "UNDER THE WAVES"
+      },
+      "description": {
+        "pt": "Conclua uma travessia submarina entre ilhas.",
+        "en": "Finish an underwater crossing between islands."
+      }
+    },
+    {
+      "id": "sea_cross_all",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "ATRAVESSA-MARES",
+        "en": "SEA CROSSER"
+      },
+      "description": {
+        "pt": "Conclua as 8 travessias diferentes.",
+        "en": "Finish all 8 different crossings."
+      }
+    },
+    {
+      "id": "sea_all_sites",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "CARTÓGRAFO DO MAR",
+        "en": "SEA CARTOGRAPHER"
+      },
+      "description": {
+        "pt": "Visite os 9 locais de mergulho.",
+        "en": "Visit all 9 dive sites."
+      }
+    },
+    {
+      "id": "sea_hunter",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "PREDADOR DE RECIFE",
+        "en": "REEF PREDATOR"
+      },
+      "description": {
+        "pt": "Derrote 25 criaturas marinhas.",
+        "en": "Defeat 25 sea creatures."
+      }
+    },
+    {
+      "id": "sea_friend",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "AMIGO DOS BICHOS",
+        "en": "FRIEND OF THE CRITTERS"
+      },
+      "description": {
+        "pt": "Ajude 5 criaturas amigáveis.",
+        "en": "Help 5 friendly creatures."
+      }
+    },
+    {
+      "id": "sea_bestiary",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "ENCICLOPÉDIA DO MAR",
+        "en": "SEA ENCYCLOPEDIA"
+      },
+      "description": {
+        "pt": "Encontre as 16 criaturas marinhas.",
+        "en": "Meet all 16 sea creatures."
+      }
+    },
+    {
+      "id": "sea_events",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "SORTE DE MERGULHADOR",
+        "en": "DIVER'S LUCK"
+      },
+      "description": {
+        "pt": "Conclua 5 eventos aleatórios do mar.",
+        "en": "Finish 5 random sea events."
+      }
+    },
+    {
+      "id": "sea_secret_wall",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "A PAREDE QUE NÃO ERA",
+        "en": "THE WALL THAT WASN'T"
+      },
+      "description": {
+        "pt": "Descubra uma parede secreta no fundo do mar.",
+        "en": "Discover a secret wall underwater."
+      }
+    },
+    {
+      "id": "sea_secret_walls_4",
+      "rarity": "legendary",
+      "secret": false,
+      "title": {
+        "pt": "QUEM SABE TUDO DO MAR",
+        "en": "WHO KNOWS THE SEA"
+      },
+      "description": {
+        "pt": "Descubra as 4 paredes secretas.",
+        "en": "Discover all 4 secret walls."
+      }
+    },
+    {
+      "id": "sea_beast_slayer",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "DOMADOR DO LEVIATÃ",
+        "en": "LEVIATHAN TAMER"
+      },
+      "description": {
+        "pt": "Derrote o Sea Beast no fundo do abismo.",
+        "en": "Defeat the Sea Beast in the abyss."
+      }
+    },
+    {
+      "id": "sea_near_drown",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "RESPIRA, MEU FILHO",
+        "en": "BREATHE, KID"
+      },
+      "description": {
+        "pt": "Fique sem fôlego e consiga respirar de novo.",
+        "en": "Run out of breath and breathe again."
+      }
+    },
+    {
+      "id": "sea_glub",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "GLUB GLUB",
+        "en": "GLUB GLUB"
+      },
+      "description": {
+        "pt": "Morra afogado.",
+        "en": "Die by drowning."
+      }
+    },
+    {
+      "id": "sea_gills",
+      "rarity": "legendary",
+      "secret": false,
+      "title": {
+        "pt": "NUNCA PRECISEI SUBIR",
+        "en": "NEVER NEEDED TO SURFACE"
+      },
+      "description": {
+        "pt": "Nade 60 segundos com fôlego infinito.",
+        "en": "Swim 60 seconds with infinite breath."
+      }
+    },
+    {
+      "id": "sea_deep",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "PRESSÃO NÃO É COM EU",
+        "en": "PRESSURE? NOT ME"
+      },
+      "description": {
+        "pt": "Passe 120 segundos na zona profunda.",
+        "en": "Spend 120 seconds in the deep zone."
+      }
+    },
+    {
+      "id": "sea_whale",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "PERGUNTA EXISTENCIAL",
+        "en": "EXISTENTIAL QUESTION"
+      },
+      "description": {
+        "pt": "Converse com a Baleia Filósofa.",
+        "en": "Talk to the Philosopher Whale."
+      }
+    },
+    {
+      "id": "sea_secret_items",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "COLECIONADOR SECRETO",
+        "en": "SECRET COLLECTOR"
+      },
+      "description": {
+        "pt": "Ache 3 itens Secret no fundo do mar.",
+        "en": "Find 3 Secret items underwater."
+      }
+    },
+    {
+      "id": "combo_5",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "COMBINHA",
+        "en": "WARM-UP COMBO",
+        "es": "COMBITO",
+        "fr": "PETIT COMBO",
+        "ja": "ウォームアップ"
+      },
+      "description": {
+        "pt": "Acerte 5 golpes seguidos sem levar dano.",
+        "en": "Land 5 hits in a row without taking damage.",
+        "es": "Acierta 5 golpes seguidos sin recibir daño.",
+        "fr": "Enchaînez 5 coups sans subir de dégâts.",
+        "ja": "ダメージを受けずに5連続でヒットさせる。"
+      }
+    },
+    {
+      "id": "combo_10",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "MÃO PESADA",
+        "en": "HEAVY HANDS",
+        "es": "MANOS PESADAS",
+        "fr": "POINGS LOURDS",
+        "ja": "重い拳"
+      },
+      "description": {
+        "pt": "Faça um combo de 10 golpes.",
+        "en": "Land a 10 hit combo.",
+        "es": "Haz un combo de 10 golpes.",
+        "fr": "Réalisez un combo de 10 coups.",
+        "ja": "10ヒットのコンボを決める。"
+      }
+    },
+    {
+      "id": "combo_20",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "NÃO PARA MAIS",
+        "en": "UNSTOPPABLE",
+        "es": "IMPARABLE",
+        "fr": "INARRÊTABLE",
+        "ja": "止まらない"
+      },
+      "description": {
+        "pt": "Faça um combo de 20 golpes.",
+        "en": "Land a 20 hit combo.",
+        "es": "Haz un combo de 20 golpes.",
+        "fr": "Réalisez un combo de 20 coups.",
+        "ja": "20ヒットのコンボを決める。"
+      }
+    },
+    {
+      "id": "combo_30",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "LIQUIDIFICADOR",
+        "en": "BLENDER",
+        "es": "LICUADORA",
+        "fr": "MIXEUR",
+        "ja": "ミキサー"
+      },
+      "description": {
+        "pt": "Faça um combo de 30 golpes.",
+        "en": "Land a 30 hit combo.",
+        "es": "Haz un combo de 30 golpes.",
+        "fr": "Réalisez un combo de 30 coups.",
+        "ja": "30ヒットのコンボを決める。"
+      }
+    },
+    {
+      "id": "combo_50",
+      "rarity": "legendary",
+      "secret": false,
+      "title": {
+        "pt": "COMBO INFINITO",
+        "en": "INFINITE COMBO",
+        "es": "COMBO INFINITO",
+        "fr": "COMBO INFINI",
+        "ja": "無限コンボ"
+      },
+      "description": {
+        "pt": "Faça um combo de 50 golpes.",
+        "en": "Land a 50 hit combo.",
+        "es": "Haz un combo de 50 golpes.",
+        "fr": "Réalisez un combo de 50 coups.",
+        "ja": "50ヒットのコンボを決める。"
+      }
+    },
+    {
+      "id": "perfect_1",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "VITÓRIA PERFEITA",
+        "en": "PERFECT VICTORY",
+        "es": "VICTORIA PERFECTA",
+        "fr": "VICTOIRE PARFAITE",
+        "ja": "パーフェクト勝利"
+      },
+      "description": {
+        "pt": "Vença uma luta sem levar nenhum dano.",
+        "en": "Win a fight without taking any damage.",
+        "es": "Gana una pelea sin recibir daño.",
+        "fr": "Gagnez un combat sans subir aucun dégât.",
+        "ja": "ダメージを受けずに勝利する。"
+      }
+    },
+    {
+      "id": "perfect_10",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "INTOCÁVEL",
+        "en": "UNTOUCHABLE",
+        "es": "INTOCABLE",
+        "fr": "INTOUCHABLE",
+        "ja": "触れさせない"
+      },
+      "description": {
+        "pt": "Faça 10 vitórias perfeitas.",
+        "en": "Get 10 perfect victories.",
+        "es": "Consigue 10 victorias perfectas.",
+        "fr": "Obtenez 10 victoires parfaites.",
+        "ja": "パーフェクト勝利を10回達成する。"
+      }
+    },
+    {
+      "id": "streak_5",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "EM CHAMAS",
+        "en": "ON FIRE",
+        "es": "EN LLAMAS",
+        "fr": "EN FEU",
+        "ja": "絶好調"
+      },
+      "description": {
+        "pt": "Vença 5 lutas seguidas.",
+        "en": "Win 5 fights in a row.",
+        "es": "Gana 5 peleas seguidas.",
+        "fr": "Gagnez 5 combats d’affilée.",
+        "ja": "5連勝する。"
+      }
+    },
+    {
+      "id": "streak_10",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "RODOU SEM FREIO",
+        "en": "RAMPAGE",
+        "es": "SIN FRENOS",
+        "fr": "SANS FREIN",
+        "ja": "ブレーキなし"
+      },
+      "description": {
+        "pt": "Vença 10 lutas seguidas.",
+        "en": "Win 10 fights in a row.",
+        "es": "Gana 10 peleas seguidas.",
+        "fr": "Gagnez 10 combats d’affilée.",
+        "ja": "10連勝する。"
+      }
+    },
+    {
+      "id": "streak_25",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "SEQUÊNCIA LENDÁRIA",
+        "en": "LEGENDARY STREAK",
+        "es": "RACHA LEGENDARIA",
+        "fr": "SÉRIE LÉGENDAIRE",
+        "ja": "伝説の連勝"
+      },
+      "description": {
+        "pt": "Vença 25 lutas seguidas.",
+        "en": "Win 25 fights in a row.",
+        "es": "Gana 25 peleas seguidas.",
+        "fr": "Gagnez 25 combats d’affilée.",
+        "ja": "25連勝する。"
+      }
+    },
+    {
+      "id": "wins_250",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "MÁQUINA DE VENCER",
+        "en": "WINNING MACHINE",
+        "es": "MÁQUINA DE GANAR",
+        "fr": "MACHINE À GAGNER",
+        "ja": "勝利マシン"
+      },
+      "description": {
+        "pt": "Vença 250 lutas.",
+        "en": "Win 250 fights.",
+        "es": "Gana 250 peleas.",
+        "fr": "Gagnez 250 combats.",
+        "ja": "250回勝利する。"
+      }
+    },
+    {
+      "id": "wins_500",
+      "rarity": "legendary",
+      "secret": false,
+      "title": {
+        "pt": "LENDA DO RINGUE",
+        "en": "RING LEGEND",
+        "es": "LEYENDA DEL RING",
+        "fr": "LÉGENDE DU RING",
+        "ja": "リングの伝説"
+      },
+      "description": {
+        "pt": "Vença 500 lutas.",
+        "en": "Win 500 fights.",
+        "es": "Gana 500 peleas.",
+        "fr": "Gagnez 500 combats.",
+        "ja": "500回勝利する。"
+      }
+    },
+    {
+      "id": "hits_500",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "SOCA, SOCA, SOCA",
+        "en": "PUNCH PUNCH PUNCH",
+        "es": "PUM, PUM, PUM",
+        "fr": "PAF, PAF, PAF",
+        "ja": "パンチパンチパンチ"
+      },
+      "description": {
+        "pt": "Acerte 500 golpes no total.",
+        "en": "Land 500 hits in total.",
+        "es": "Acierta 500 golpes en total.",
+        "fr": "Placez 500 coups au total.",
+        "ja": "合計500回ヒットさせる。"
+      }
+    },
+    {
+      "id": "hits_5000",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "CHUVA DE GOLPES",
+        "en": "HAIL OF BLOWS",
+        "es": "LLUVIA DE GOLPES",
+        "fr": "PLUIE DE COUPS",
+        "ja": "打撃の雨"
+      },
+      "description": {
+        "pt": "Acerte 5000 golpes no total.",
+        "en": "Land 5000 hits in total.",
+        "es": "Acierta 5000 golpes en total.",
+        "fr": "Placez 5000 coups au total.",
+        "ja": "合計5000回ヒットさせる。"
+      }
+    },
+    {
+      "id": "blocks_100",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "PAREDÃO",
+        "en": "THE WALL",
+        "es": "MURALLA",
+        "fr": "LE MUR",
+        "ja": "鉄壁"
+      },
+      "description": {
+        "pt": "Bloqueie 100 golpes com o escudo.",
+        "en": "Block 100 hits with the shield.",
+        "es": "Bloquea 100 golpes con el escudo.",
+        "fr": "Bloquez 100 coups avec le bouclier.",
+        "ja": "盾で100回防御する。"
+      }
+    },
+    {
+      "id": "ults_10",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "SUPER IMPACTO",
+        "en": "SUPER IMPACT",
+        "es": "SUPER IMPACTO",
+        "fr": "SUPER IMPACT",
+        "ja": "スーパーインパクト"
+      },
+      "description": {
+        "pt": "Acerte 10 ultimates.",
+        "en": "Land 10 ultimates.",
+        "es": "Acierta 10 ultimates.",
+        "fr": "Placez 10 ultimates.",
+        "ja": "アルティメットを10回ヒットさせる。"
+      }
+    },
+    {
+      "id": "ults_50",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "FIM DO SHOW",
+        "en": "SHOW’S OVER",
+        "es": "FIN DEL ESPECTÁCULO",
+        "fr": "FIN DU SPECTACLE",
+        "ja": "ショーの終わり"
+      },
+      "description": {
+        "pt": "Acerte 50 ultimates.",
+        "en": "Land 50 ultimates.",
+        "es": "Acierta 50 ultimates.",
+        "fr": "Placez 50 ultimates.",
+        "ja": "アルティメットを50回ヒットさせる。"
+      }
+    },
+    {
+      "id": "comeback",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "VIRADA ÉPICA",
+        "en": "EPIC COMEBACK",
+        "es": "REMONTADA ÉPICA",
+        "fr": "REMONTADA ÉPIQUE",
+        "ja": "奇跡の逆転"
+      },
+      "description": {
+        "pt": "Vença uma luta depois de perder o primeiro round.",
+        "en": "Win a fight after losing the first round.",
+        "es": "Gana una pelea tras perder el primer round.",
+        "fr": "Gagnez un combat après avoir perdu le premier round.",
+        "ja": "第1ラウンドを落としたあと勝利する。"
+      }
+    },
+    {
+      "id": "clutch",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "NO LIMITE",
+        "en": "ON THE EDGE",
+        "es": "AL LÍMITE",
+        "fr": "AU BORD DU GOUFFRE",
+        "ja": "ギリギリ"
+      },
+      "description": {
+        "pt": "Vença uma luta terminando com 10% de vida ou menos.",
+        "en": "Win a fight ending with 10% health or less.",
+        "es": "Gana una pelea terminando con 10% de vida o menos.",
+        "fr": "Gagnez un combat en finissant avec 10% de vie ou moins.",
+        "ja": "体力10%以下で勝利する。"
+      }
+    },
+    {
+      "id": "quick",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "RELÂMPAGO",
+        "en": "LIGHTNING",
+        "es": "RELÁMPAGO",
+        "fr": "ÉCLAIR",
+        "ja": "稲妻"
+      },
+      "description": {
+        "pt": "Vença uma luta em menos de 40 segundos.",
+        "en": "Win a fight in under 40 seconds.",
+        "es": "Gana una pelea en menos de 40 segundos.",
+        "fr": "Gagnez un combat en moins de 40 secondes.",
+        "ja": "40秒未満で勝利する。"
+      }
+    },
+    {
+      "id": "sweep",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "VARRIDA",
+        "en": "CLEAN SWEEP",
+        "es": "BARRIDA",
+        "fr": "BALAYAGE",
+        "ja": "完全勝利"
+      },
+      "description": {
+        "pt": "Vença uma luta sem perder nenhum round.",
+        "en": "Win a fight without losing a round.",
+        "es": "Gana una pelea sin perder ningún round.",
+        "fr": "Gagnez un combat sans perdre un seul round.",
+        "ja": "1ラウンドも落とさず勝利する。"
+      }
+    },
+    {
+      "id": "finisher_ult",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "GOLPE DE MESTRE",
+        "en": "MASTER STROKE",
+        "es": "GOLPE MAESTRO",
+        "fr": "COUP DE MAÎTRE",
+        "ja": "会心の一撃"
+      },
+      "description": {
+        "pt": "Termine uma luta com um ultimate.",
+        "en": "Finish a fight with an ultimate.",
+        "es": "Termina una pelea con un ultimate.",
+        "fr": "Terminez un combat avec un ultimate.",
+        "ja": "アルティメットで試合を決める。"
+      }
+    },
+    {
+      "id": "timeout_win",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "NA BASE DO TEMPO",
+        "en": "BEATING THE CLOCK",
+        "es": "CONTRA EL RELOJ",
+        "fr": "CONTRE LA MONTRE",
+        "ja": "時間切れ勝ち"
+      },
+      "description": {
+        "pt": "Vença um round no tempo, sem nocaute.",
+        "en": "Win a round on time, without a knockout.",
+        "es": "Gana un round por tiempo, sin KO.",
+        "fr": "Gagnez un round au temps, sans K.O.",
+        "ja": "KOなしで、時間切れで1ラウンド勝つ。"
+      }
+    },
+    {
+      "id": "lose_10",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "TREINO É TREINO",
+        "en": "PRACTICE IS PRACTICE",
+        "es": "ENTRENAR ES ENTRENAR",
+        "fr": "L’ENTRAÎNEMENT, C’EST L’ENTRAÎNEMENT",
+        "ja": "練習は練習"
+      },
+      "description": {
+        "pt": "Perca 10 lutas da história, de chefe ou da torre.",
+        "en": "Lose 10 story, boss or tower fights.",
+        "es": "Pierde 10 peleas de historia, jefe o torre.",
+        "fr": "Perdez 10 combats d’histoire, de boss ou de tour.",
+        "ja": "ストーリー、ボス、塔の戦いで10回負ける。"
+      }
+    },
+    {
+      "id": "lose_50",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "ELE NÃO DESISTE",
+        "en": "HE NEVER QUITS",
+        "es": "NO SE RINDE",
+        "fr": "IL N’ABANDONNE JAMAIS",
+        "ja": "決してあきらめない"
+      },
+      "description": {
+        "pt": "Perca 50 lutas e continue tentando.",
+        "en": "Lose 50 fights and keep trying.",
+        "es": "Pierde 50 peleas y sigue intentándolo.",
+        "fr": "Perdez 50 combats et continuez d’essayer.",
+        "ja": "50回負けても挑戦を続ける。"
+      }
+    },
+    {
+      "id": "versus_100",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "REI DO FLIPERAMA",
+        "en": "ARCADE KING",
+        "es": "REY DEL ARCADE",
+        "fr": "ROI DE L’ARCADE",
+        "ja": "アーケードの王"
+      },
+      "description": {
+        "pt": "Vença 100 lutas do VERSUS contra a CPU.",
+        "en": "Win 100 VERSUS fights against the CPU.",
+        "es": "Gana 100 peleas de VERSUS contra la CPU.",
+        "fr": "Gagnez 100 combats VERSUS contre l’ordinateur.",
+        "ja": "CPUとのVERSUSで100勝する。"
+      }
+    },
+    {
+      "id": "missions_10",
+      "rarity": "common",
+      "secret": false,
+      "title": {
+        "pt": "FAZ-TUDO",
+        "en": "ERRAND RUNNER",
+        "es": "HACELOTODO",
+        "fr": "TOUCHE-À-TOUT",
+        "ja": "なんでも屋"
+      },
+      "description": {
+        "pt": "Conclua 10 missões.",
+        "en": "Complete 10 missions.",
+        "es": "Completa 10 misiones.",
+        "fr": "Terminez 10 missions.",
+        "ja": "ミッションを10個達成する。"
+      }
+    },
+    {
+      "id": "missions_50",
+      "rarity": "uncommon",
+      "secret": false,
+      "title": {
+        "pt": "HERÓI DE ALUGUEL",
+        "en": "HERO FOR HIRE",
+        "es": "HÉROE POR ENCARGO",
+        "fr": "HÉROS À LOUER",
+        "ja": "雇われヒーロー"
+      },
+      "description": {
+        "pt": "Conclua 50 missões.",
+        "en": "Complete 50 missions.",
+        "es": "Completa 50 misiones.",
+        "fr": "Terminez 50 missions.",
+        "ja": "ミッションを50個達成する。"
+      }
+    },
+    {
+      "id": "missions_150",
+      "rarity": "rare",
+      "secret": false,
+      "title": {
+        "pt": "CIDADÃO HONORÁRIO",
+        "en": "HONORARY CITIZEN",
+        "es": "CIUDADANO HONORARIO",
+        "fr": "CITOYEN D’HONNEUR",
+        "ja": "名誉市民"
+      },
+      "description": {
+        "pt": "Conclua 150 missões.",
+        "en": "Complete 150 missions.",
+        "es": "Completa 150 misiones.",
+        "fr": "Terminez 150 missions.",
+        "ja": "ミッションを150個達成する。"
+      }
+    },
+    {
+      "id": "diamonds_1000",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "RICO DE VERDADE",
+        "en": "PROPERLY RICH",
+        "es": "RICO DE VERDAD",
+        "fr": "VRAIMENT RICHE",
+        "ja": "本物の金持ち"
+      },
+      "description": {
+        "pt": "Ganhe 1000 Diamond Memes no total.",
+        "en": "Earn 1000 Diamond Memes in total.",
+        "es": "Gana 1000 Diamond Memes en total.",
+        "fr": "Gagnez 1000 Diamond Memes au total.",
+        "ja": "合計1000ダイヤミームを稼ぐ。"
+      }
+    },
+    {
+      "id": "story_poseidon",
+      "rarity": "epic",
+      "secret": false,
+      "title": {
+        "pt": "NINJA DAS MARÉS",
+        "en": "NINJA OF THE TIDES",
+        "es": "NINJA DE LAS MAREAS",
+        "fr": "NINJA DES MARÉES",
+        "ja": "潮の忍"
+      },
+      "description": {
+        "pt": "Zere o modo história com o Kuroshio.",
+        "en": "Finish the story mode with Kuroshio.",
+        "es": "Termina el modo historia con Kuroshio.",
+        "fr": "Terminez le mode histoire avec Kuroshio.",
+        "ja": "クロシオでストーリーモードをクリアする。"
+      }
+    },
+    {
+      "id": "sec_night",
+      "rarity": "rare",
+      "secret": true,
+      "title": {
+        "pt": "CORUJA DA MADRUGADA",
+        "en": "NIGHT OWL",
+        "es": "BÚHO DE MADRUGADA",
+        "fr": "HIBOU DE MINUIT",
+        "ja": "真夜中のフクロウ"
+      },
+      "description": {
+        "pt": "Lute entre meia-noite e as 5 da manhã.",
+        "en": "Fight between midnight and 5 AM.",
+        "es": "Pelea entre la medianoche y las 5 de la mañana.",
+        "fr": "Combattez entre minuit et 5 h du matin.",
+        "ja": "深夜0時から午前5時の間に戦う。"
+      }
+    },
+    {
+      "id": "sec_pause",
+      "rarity": "uncommon",
+      "secret": true,
+      "title": {
+        "pt": "PRECISO DE UM TEMPO",
+        "en": "I NEED A MINUTE",
+        "es": "NECESITO UN MOMENTO",
+        "fr": "J’AI BESOIN D’UNE PAUSE",
+        "ja": "ちょっとタイム"
+      },
+      "description": {
+        "pt": "Pause o jogo 25 vezes durante lutas.",
+        "en": "Pause the game 25 times during fights.",
+        "es": "Pausa el juego 25 veces durante peleas.",
+        "fr": "Mettez le jeu en pause 25 fois pendant les combats.",
+        "ja": "戦闘中に25回ポーズする。"
+      }
+    },
+    {
+      "id": "sec_1hp",
+      "rarity": "legendary",
+      "secret": true,
+      "title": {
+        "pt": "UM FIO DE VIDA",
+        "en": "BY A THREAD",
+        "es": "POR UN HILO",
+        "fr": "À UN FIL",
+        "ja": "首の皮一枚"
+      },
+      "description": {
+        "pt": "Vença uma luta com 2% de vida ou menos.",
+        "en": "Win a fight with 2% health or less.",
+        "es": "Gana una pelea con 2% de vida o menos.",
+        "fr": "Gagnez un combat avec 2% de vie ou moins.",
+        "ja": "体力2%以下で勝利する。"
+      }
+    },
+    {
+      "id": "sec_flawless3",
+      "rarity": "legendary",
+      "secret": true,
+      "title": {
+        "pt": "CAÇADOR SEM ARRANHÃO",
+        "en": "SCRATCHLESS HUNTER",
+        "es": "CAZADOR SIN RASGUÑOS",
+        "fr": "CHASSEUR SANS ÉGRATIGNURE",
+        "ja": "無傷のハンター"
+      },
+      "description": {
+        "pt": "Derrote 3 chefes sem levar dano.",
+        "en": "Defeat 3 bosses without taking damage.",
+        "es": "Derrota a 3 jefes sin recibir daño.",
+        "fr": "Battez 3 boss sans subir de dégâts.",
+        "ja": "ダメージなしでボスを3体倒す。"
+      }
+    },
+    {
+      "id": "sec_wall",
+      "rarity": "epic",
+      "secret": true,
+      "title": {
+        "pt": "MURO DE PEDRA",
+        "en": "STONE WALL",
+        "es": "MURO DE PIEDRA",
+        "fr": "MUR DE PIERRE",
+        "ja": "石の壁"
+      },
+      "description": {
+        "pt": "Bloqueie 20 golpes em uma única luta.",
+        "en": "Block 20 hits in a single fight.",
+        "es": "Bloquea 20 golpes en una sola pelea.",
+        "fr": "Bloquez 20 coups dans un seul combat.",
+        "ja": "1回の戦いで20回防御する。"
+      }
+    },
+    {
+      "id": "sec_triple_ult",
+      "rarity": "epic",
+      "secret": true,
+      "title": {
+        "pt": "TRIPLO SUPER",
+        "en": "TRIPLE SUPER",
+        "es": "TRIPLE SUPER",
+        "fr": "TRIPLE SUPER",
+        "ja": "トリプルスーパー"
+      },
+      "description": {
+        "pt": "Acerte 3 ultimates em uma única luta.",
+        "en": "Land 3 ultimates in a single fight.",
+        "es": "Acierta 3 ultimates en una sola pelea.",
+        "fr": "Placez 3 ultimates dans un seul combat.",
+        "ja": "1回の戦いでアルティメットを3回ヒットさせる。"
+      }
+    },
+    {
+      "id": "sec_glory",
+      "rarity": "legendary",
+      "secret": true,
+      "title": {
+        "pt": "GLÓRIA ABSOLUTA",
+        "en": "ABSOLUTE GLORY",
+        "es": "GLORIA ABSOLUTA",
+        "fr": "GLOIRE ABSOLUE",
+        "ja": "絶対の栄光"
+      },
+      "description": {
+        "pt": "Termine uma luta com um ultimate sem ter levado nenhum dano.",
+        "en": "Finish a fight with an ultimate without taking any damage.",
+        "es": "Termina una pelea con un ultimate sin haber recibido daño.",
+        "fr": "Terminez un combat avec un ultimate sans avoir subi de dégâts.",
+        "ja": "ダメージを受けずにアルティメットで試合を決める。"
+      }
+    },
+    {
+      "id": "sec_hardcore_perfect",
+      "rarity": "legendary",
+      "secret": true,
+      "title": {
+        "pt": "NEM O HARDCORE TE ALCANÇA",
+        "en": "HARDCORE CAN’T TOUCH YOU",
+        "es": "NI EL HARDCORE TE ALCANZA",
+        "fr": "MÊME LE HARDCORE NE VOUS TOUCHE PAS",
+        "ja": "ハードコアも触れられない"
+      },
+      "description": {
+        "pt": "Vença o VERSUS no Hardcore sem levar dano.",
+        "en": "Win VERSUS on Hardcore without taking damage.",
+        "es": "Gana el VERSUS en Hardcore sin recibir daño.",
+        "fr": "Gagnez le VERSUS en Hardcore sans subir de dégâts.",
+        "ja": "ハードコアのVERSUSでダメージなしで勝つ。"
+      }
+    },
+    {
+      "id": "sec_rematch",
+      "rarity": "uncommon",
+      "secret": true,
+      "title": {
+        "pt": "MAIS UMA!",
+        "en": "ONE MORE!",
+        "es": "¡OTRA MÁS!",
+        "fr": "ENCORE UNE !",
+        "ja": "もう一回！"
+      },
+      "description": {
+        "pt": "Peça revanche 5 vezes.",
+        "en": "Ask for a rematch 5 times.",
+        "es": "Pide revancha 5 veces.",
+        "fr": "Demandez la revanche 5 fois.",
+        "ja": "リマッチを5回申し込む。"
+      }
+    },
+    {
+      "id": "sec_polyglot",
+      "rarity": "uncommon",
+      "secret": true,
+      "title": {
+        "pt": "POLIGLOTA",
+        "en": "POLYGLOT",
+        "es": "POLÍGLOTA",
+        "fr": "POLYGLOTTE",
+        "ja": "ポリグロット"
+      },
+      "description": {
+        "pt": "Troque o idioma do jogo 4 vezes.",
+        "en": "Change the game language 4 times.",
+        "es": "Cambia el idioma del juego 4 veces.",
+        "fr": "Changez la langue du jeu 4 fois.",
+        "ja": "ゲームの言語を4回切り替える。"
+      }
+    },
+    {
+      "id": "sec_seabeast_flawless",
+      "rarity": "legendary",
+      "secret": true,
+      "title": {
+        "pt": "A SOMBRA NÃO TOCA O NINJA",
+        "en": "THE SHADOW CAN’T TOUCH THE NINJA",
+        "es": "LA SOMBRA NO TOCA AL NINJA",
+        "fr": "L’OMBRE NE TOUCHE PAS LE NINJA",
+        "ja": "影は忍に触れられない"
+      },
+      "description": {
+        "pt": "Derrote o Sea Beast sem levar dano.",
+        "en": "Defeat the Sea Beast without taking damage.",
+        "es": "Derrota al Sea Beast sin recibir daño.",
+        "fr": "Battez le Sea Beast sans subir de dégâts.",
+        "ja": "ダメージなしでシービーストを倒す。"
+      }
+    }
+  ]
+}

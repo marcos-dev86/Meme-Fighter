@@ -2,7 +2,7 @@
 
 > **Contexto:** o Meme Fighter RPG original (React Native/Expo/TypeScript) está sendo **portado e melhorado para a Godot Engine**.
 > Este documento lista **o que existe no original** e, portanto, **o que será reconstruído** (não copiado linha por linha).
-> O repositório original é só referência e **não é modificado**. Os **assets** dele não são importados automaticamente: vale a política "zero terceiros" (`ASSETS_LEDGER.md`). A coluna "Na Godot hoje" (§16) mostra o que o protótipo já cobre.
+> O repositório original é só referência e **não é modificado**. Os assets visuais e textos fornecidos pelo desenvolvedor são autorais e devem ser preservados (ADR-0015); áudios passam por revisão individual de licença. A coluna "Na Godot hoje" (§16) mostra o que o protótipo já cobre.
 
 Fonte: https://github.com/marcos-dev86/Meme-Fighter-Game (branch `main`, commit `f31d987`, clonado em dezembro de 2026).
 Os números abaixo vêm do código real: ou foram lidos no fonte, ou obtidos executando os módulos de dados do original no Node

@@ -1,3 +1,5 @@
+> **Aviso de correção:** este relatório contém decisões e descrições que foram posteriormente identificadas como interpretação incorreta do pedido do desenvolvedor. A política de "zero terceiros", a remoção de assets visuais/textos e a blacklist de nomes/memes estão revogadas pela ADR-0015. Não usar este relatório para justificar exclusões. Os assets originais foram fornecidos e integrados na Fase 2. A entrega atual usa a configuração Godot 4.8 declarada em `project.godot`; resultados históricos não comprovam runtime atual.
+
 # Relatório da Fase 1: Fundação sobre o protótipo
 
 Projeto: porte e melhoria do Meme Fighter RPG (React Native/Expo) para a Godot 4.7.x. Fase 0 aprovada (tag `fase-00`).

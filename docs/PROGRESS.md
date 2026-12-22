@@ -1,16 +1,17 @@
 # Progresso
 
-Projeto: **porte e melhoria do Meme Fighter RPG (React Native/Expo) para a Godot 4.7.x.**
+Projeto: **porte e melhoria do Meme Fighter RPG (React Native/Expo) para a Godot 4.8.x.**
 
 ## Fases
 
 | Fase | Situação | Evidência |
 |---|---|---|
 | 0. Auditoria e planejamento | **Aprovada** (tag `fase-00`) | `reports/FASE_00.md` |
-| 1. Fundação sobre o protótipo | **Entregue, aguardando aprovação** | `reports/FASE_01.md`, `MemeFighter_Godot_Fase_01.zip` |
-| 2 a 12 | Não iniciadas | |
+| 1. Fundação sobre o protótipo | **Base entregue; interface PC em atualização** | `reports/FASE_01.md`, relatório de interface |
+| 2. Interface PC e restauração de assets | **Em andamento** | `reports/FASE_02_INTERFACE_ASSETS.md` |
+| 3 a 12 | Não iniciadas | |
 
-## Funcionalidades implementadas (Fase 1)
+## Funcionalidades da fundação
 
 - `Settings`: ConfigFile em `user://settings.cfg`, validação, padrões, sinal `changed`.
 - `AudioBus`: barramentos Master/Music/SFX/Ambient, volumes ligados às configurações, música com cross-fade, pool de 8 SFX.
@@ -19,25 +20,24 @@ Projeto: **porte e melhoria do Meme Fighter RPG (React Native/Expo) para a Godot
 - `InputMap` com 27 ações (2 jogadores: teclado e controle; compartilhadas: interact, pause, debug_perf).
 - `project.godot`: `expand`, GDScript tipado obrigatório (exceto o protótipo), autoloads.
 - Exportação Windows e Linux (`export_presets.cfg`), excluindo `tools/ tests/ docs/`.
-- Runner de testes próprio e 46 testes.
-- **Política de direitos "zero terceiros"** (pedido do autor): limpeza de assets e textos, `ASSETS_LEDGER.md`, testes que a impõem.
+- Runner de testes próprio; a suíte inclui verificações de perfil/assets/settings e precisa ser executada novamente no Godot.
+- Registro de assets em `ASSETS_LEDGER.md`, com preservação de recursos visuais autorais e revisão individual de áudio.
 
-## Provisório (a substituir)
+## Interface PC e recursos
 
-| Item | Situação | Substituído em |
-|---|---|---|
-| 58 avatares, 28 itens, 13 cenários, 2 logos, 3 arenas, 39 ícones: **arte provisória gerada por código (CC0)** | provisório | arte própria confirmada pelo autor (P-11) |
-| Slots, ranking, perfil, inventário, progresso, opções (variáveis de `main.gd`) | temporário | Fase 3 |
-| Mundo, batalha, final, cutscene (HUD/prévias) | demo | Fases 8, 5, 9 |
-| Listas fixas em `main.gd`; ids internos legados (`troll_face`, `sahur*`, `cara_tranquilo`, `npc_seis_sete`) | dívida | Fases 2 a 4 |
+- Biblioteca recebida: 1.348 arquivos em 22 pastas, incluindo 385 sprites de personagens e 136 ícones de conquistas.
+- Perfil: abas de informações, conquistas e personalização; 136 ícones, títulos/descrições PT-EN, 42 traduções ES/FR/JA adicionais, raridade, recompensa, filtros e segredos ocultos; avatar, fundo, moldura e apelido com persistência local.
+- Seleção de lutadores: grade com avatares, prévia usando os retratos originais, confirmação em duas etapas e navegação WASD/setas/Enter/Backspace; a tela de batalha já apresenta as poses idle originais.
+- Configurações: hub de categorias inspirado no protótipo React Native e valores persistidos em `user://settings.cfg`.
+- PC primeiro: os botões virtuais de movimento/combate foram retirados das telas de jogo; a UI de batalha mantém apenas pausa.
 
-## Problemas conhecidos
+## Limitações conhecidas
 
-- `PROTOTYPE_BASELINE.md` §4 (B1 a B14); B7 e B11 resolvidos, B4 e B5 parciais.
-- Sem áudio, sem sprites de lutadores e sem a tela de créditos (a política de direitos tirou o que não era comprovadamente do autor).
-- Windows e macOS não executados; aparência e FPS reais dependem do autor.
+- A versão Godot ainda não foi executada neste ambiente com a engine. É necessário abrir na Godot 4.8.x e validar cenas, layout e importação.
+- As estatísticas e desbloqueios do perfil possuem armazenamento local inicial, mas a integração com os eventos de gameplay/save ainda está pendente; por isso não são inventados resultados de partidas.
+- Os 74 arquivos de áudio foram mantidos para revisão individual de procedência/licença. Não houve remoção em lote.
 
 ## Próximas atividades (após aprovação)
 
-1. **Fase 2:** migrar e aprimorar as telas com fidelidade ao React (tabela por tela), sem botões de toque; recriar créditos (P-10).
-2. Autor responde P-11 (quais sprites são dele), P-12 (nome Dogge), P-04b, P-06, P-07, P-09, P-10.
+1. **Fase 2:** validar visualmente na Godot 4.8.x e conectar condições/progresso/desbloqueio automático das conquistas aos eventos reais do gameplay.
+2. Assets visuais e autoria dos personagens já foram confirmados pelo desenvolvedor; não voltar a solicitar confirmação por sprite. As pendências restantes estão em `DECISIONS.md`.

@@ -1,3 +1,5 @@
+> **Nota histórica:** este diagnóstico registra o estado anterior à restauração dos assets e à revisão de direitos. As conclusões de remoção de conteúdo visual/textual foram revogadas pela ADR-0015. O projeto atual já inclui os assets autorais fornecidos pelo desenvolvedor e declara Godot 4.8 em `project.godot`.
+
 # Protótipo de interface recebido: diagnóstico (Fase 0)
 
 O autor enviou `Meme_Fighter_Godot.zip`: um primeiro protótipo da **camada de interface** do porte para a Godot, feito até a metade.

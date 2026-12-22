@@ -8,7 +8,7 @@ Todo critério abaixo precisa ser **demonstrado** (teste executado ou checklist 
 
 ## Entrega de cada fase
 
-`MemeFighter_Godot_Fase_NN.zip` **parcial** (ADR-0018): só os arquivos **criados ou alterados** desde a entrega anterior, na estrutura do projeto, com `LEIAME_FASE_NN.txt` (como aplicar, **lista de arquivos a remover**, apagar `.godot/`) e o relatório `docs/reports/FASE_NN.md` (criados, modificados, removidos, testes, problemas, tabela de fidelidade quando houver interface). Sem `.godot/`, builds ou caches. Git: commits na branch `develop` do projeto Godot; tag `fase-NN`; um `git bundle` completo acompanha cada entrega. O repositório original nunca é alterado (ADR-0002).
+`MemeFighter_Godot_PC_Fase_NN.zip` **completo** (ADR-0018): projeto Godot inteiro, com assets, scripts, cenas, dados, documentação e testes. Excluir apenas caches gerados (`.godot/`), builds locais e arquivos temporários. A entrega acompanha relatório e commit recomendado. Não gerar `.BUNDLE`/`git bundle`. O repositório React Native é somente referência e nunca é alterado.
 
 ---
 
@@ -19,26 +19,26 @@ Todo critério abaixo precisa ser **demonstrado** (teste executado ou checklist 
 ## FASE 1: Fundação do projeto, **sobre o protótipo** (M) · **entregue, aguardando aprovação**
 O projeto Godot já existe (protótipo). A fase cria a infraestrutura **ao lado** do `main.gd`, sem quebrá-lo.
 **Escopo:** corrigir `project.godot` (`stretch/aspect = expand`, ações do `InputMap`, `config/features` e nome do projeto), autoloads `SceneRouter`/`AudioBus`/`Settings`, estrutura de pastas usada (só as que ganham arquivo), medidor de desempenho (F3), `export_presets.cfg` (Windows/Linux, filtro excluindo `tools/ tests/ docs/`), `ASSETS_LEDGER.md` (inclui os 335 assets do protótipo), framework/runner de testes (P-08) e o **teste de fumaça do protótipo automatizado** (`tools/smoke/` -> `tests/`).
-**Acrescentado na execução (pedido do autor):** política de direitos "zero terceiros" (limpeza de assets e textos, ledger e testes que a impõem; ADR-0015). **Fora do escopo:** migrar telas, luta, saves.
+**Registro histórico corrigido:** a política "zero terceiros" foi aplicada incorretamente e está revogada pela ADR-0015. Os recursos visuais e textos autorais foram restaurados a partir do pacote enviado pelo desenvolvedor. **Fora do escopo original da Fase 1:** migrar telas, luta, saves.
 **Critérios de conclusão:**
-1. Extrai e abre na Godot 4.7.x sem erros nem avisos; o protótipo continua funcionando (teste de fumaça passa).
+1. O projeto declara Godot 4.8.x; a importação e execução precisam ser validadas na instalação do desenvolvedor. Resultados históricos de 4.7.x não comprovam o estado atual.
 2. Janela redimensionada em 16:9, 21:9 e 4:3 mantém UI ancorada, sem barras indesejadas (verificação visual do autor).
 3. `SceneRouter` troca entre duas cenas de teste com fade e trata caminho inexistente sem travar.
 4. `Settings` grava e relê `user://settings.cfg`.
-5. Teste automatizado headless passa (rodado por mim na 4.7.2).
+5. A suíte automatizada deve ser executada novamente na versão Godot compatível com o projeto.
 6. Export de debug para Linux (rodável aqui) gera executável que abre; Windows validado pelo autor.
 
 ## FASE 2: Migrar e aprimorar as telas existentes (G)
 O visual e os fluxos já existem; a fase os **transforma em cenas** e os melhora.
-**Escopo (uma tela por vez, na ordem do mapa em `PROTOTYPE_BASELINE.md` §5):** início, jogar, opções (5 abas), slots/novo mundo, Versus (5 etapas) e ranking, perfil, inventário, missões, progresso, status/habilidades, Torre, tutorial, controles e editor, pausa/saída; **recriar a tela de créditos** (P-10). Telas demonstrativas (mundo, batalha, final, cutscene) ficam congeladas e rotuladas.
-**Fidelidade (ADR-0019):** cada tela entrega uma **tabela de fidelidade** com o React (elemento, valor no original com arquivo, valor na Godot, status), principalmente luta, escolha de item e HUD; sem botões virtuais de luta (PC primeiro). **Critérios:** cada tela migrada sai do `main.gd`, vira `screens/<nome>/` com script < 300 linhas, passa no teste de fumaça e no checklist visual do autor; navegação por **teclado e controle** com foco visível em todas; animação de entrada e feedback de botão; funciona nas 4 proporções; nenhum texto fixo novo; `main.gd` e `Main.tscn` removidos ao final.
+**Escopo (uma tela por vez, na ordem do mapa em `PROTOTYPE_BASELINE.md` §5):** início, jogar, opções (hub + categorias), slots/novo mundo, Versus, ranking, perfil, inventário, missões, progresso, status/habilidades, Torre, tutorial, controles PC (teclado/controle), pausa/saída; **recriar a tela de créditos** (P-10). Telas demonstrativas (mundo, batalha, final, cutscene) ficam congeladas e rotuladas.
+**Fidelidade (ADR-0019):** cada tela entrega uma **tabela de fidelidade** com o React (elemento, valor no original com arquivo, valor na Godot, status), principalmente luta, escolha de item e HUD; sem botões virtuais de luta nem editor de D-pad na versão PC; adaptação mobile fica para a Fase 12. **Critérios:** cada tela migrada sai do `main.gd`, vira `screens/<nome>/` com script < 300 linhas, passa no teste de fumaça e no checklist visual do autor; navegação por **teclado e controle** com foco visível em todas; animação de entrada e feedback de botão; funciona nas 4 proporções; nenhum texto fixo novo; `main.gd` e `Main.tscn` removidos ao final.
 
 ## FASE 3: Sistemas fundamentais (G)
 **Escopo:** `SaveService` (criar/ler/atualizar/excluir, migração, escrita atômica, `.bak`), `Session`, i18n (5 idiomas, estrutura + as chaves já existentes das telas), identificadores, validador de dados, tratamento de erros padronizado, verificação de camadas (§4 da arquitetura), refino do `InputRouter` (buffer de entrada de ~120 ms para combos, remapeamento, 2 jogadores, gamepad).
 **Critérios:** salvar -> fechar -> reabrir devolve o mesmo estado; arquivo corrompido não derruba o jogo (usa `.bak` ou avisa); trocar idioma em tempo real; remapear tecla persiste; testes unitários cobrem save, migração e remapeamento; telas da Fase 2 passam a usar os serviços reais.
 
 ## FASE 4: Personagens e animações (G)
-**Pré-requisito (política ADR-0015):** nenhum sprite de lutador foi importado. Entram só as folhas que o autor **confirmar por escrito por personagem** (P-11); os demais ganham **personagens provisórios gerados por código** (CC0), com as mesmas poses e nomes de animação, para a luta não esperar arte.
+**Pré-requisito (ADR-0015):** as folhas de sprites recebidas em `assets/sprites-v2/` foram confirmadas pelo desenvolvedor como autorais e já estão incluídas no projeto. Usar os sprites fornecidos; não criar placeholders nem solicitar confirmação personagem por personagem. As animações devem ser montadas a partir dos arquivos de pose e dos metadados disponíveis.
 **Escopo:** `FighterDef`, importador de folhas -> `SpriteFrames`, `FighterBody` com máquina de estados (movimento, pulo, gravidade), colisão, fallback de pose; cena de teste com **3 a 4 personagens** de estilos diferentes (sugestão: `dogge` e `gadigago` [padrão], `orc` [layout especial], `green_dragon` [voo]).
 **Critérios:** cada personagem carrega e anima todos os estados disponíveis; pose ausente cai no alternativo sem erro; tamanho em tela consistente com o original; nenhum script > 300 linhas.
 
@@ -69,7 +69,7 @@ Campanha do Dogge (124 missões em 3 grupos: história, mar, cassino) em lotes p
 Opcionais, **sob aprovação separada**: cassino, Torre, rival/elites, conquistas/platina.
 
 ## FASE 10: Campanhas e história completa (GG)
-**Uma campanha por vez**, na ordem do original: (1) gadigago+orc, (2) soldier+dogking, (3) tank+ninja, (4) mystic+green_dragon, (5) ice_dragon+shadow_dragon, (6) troll_face+cara_tranquilo, (7) sahur+sahur_god, (8) sahur_evil, (9) poseidon (depende de arte do mar **própria**: todo o conteúdo de terceiros do mar foi descartado). Cada campanha entrega: missões, diálogos, cutscenes, escolha final e finais, árvore de habilidades, habilidade exclusiva, validador e teste de caminho completo.
+**Uma campanha por vez**, na ordem do original: (1) gadigago+orc, (2) soldier+dogking, (3) tank+ninja, (4) mystic+green_dragon, (5) ice_dragon+shadow_dragon, (6) troll_face+cara_tranquilo, (7) sahur+sahur_god, (8) sahur_evil, (9) poseidon (utilizar os assets de mar fornecidos pelo desenvolvedor; preservar o conteúdo autoral). Cada campanha entrega: missões, diálogos, cutscenes, escolha final e finais, árvore de habilidades, habilidade exclusiva, validador e teste de caminho completo.
 
 ## FASE 11: Integração final (G)
 Regressão completa (todos os modos, todos os saves), correção de inconsistências, auditoria de performance e de memória, revisão de créditos/licenças contra o `ASSETS_LEDGER`, empacotamento desktop.
@@ -83,7 +83,7 @@ Controles virtuais (as mesmas ações do `InputMap`), layout e escala, otimizaç
 
 | ID | Risco | Prob. | Impacto | Mitigação |
 |---|---|---|---|---|
-| R1 | **Direitos de assets**: 9 músicas possivelmente CC BY-NC-ND sem crédito; origem desconhecida de SFX, criaturas, Sea Beast, efeitos, emojis; autoria das folhas de sprite a confirmar | Alta | Alto | `ASSETS_LEDGER` obrigatório; placeholders; confirmação do autor antes da Fase 4 e do áudio |
+| R1 | **Licença de áudio**: 74 arquivos de áudio recebidos; origem e licença ainda precisam ser avaliadas individualmente. Os assets visuais/textuais foram confirmados como autorais pelo desenvolvedor. | Alta | Alto | Preservar todos os assets visuais; auditar cada áudio com fonte/licença antes da distribuição. Não remover em lote. |
 | R2 | **Escopo enorme**: ~66 mil linhas, 422 missões, 83 itens, 83 NPCs, 136 conquistas, 5 idiomas | Alta | Alto | Fases estreitas; dados em massa por validador; opcionais isolados (cassino, Torre, conquistas) |
 | R3 | **Feel da luta** diferente do original (números afinados à mão, sem testes de feel) | Média | Alto | Passo fixo de 60 Hz; unidades originais nos dados; testes de paridade numérica; checklist de feel na Fase 6 |
 | R4 | **Mundo gigante** (~2,3 milhões de tiles) | Média | Alto | Blocos sob demanda; dado compacto; uma região por vez; medir memória a cada região |
@@ -92,7 +92,7 @@ Controles virtuais (as mesmas ações do `InputMap`), layout e escala, otimizaç
 | R7 | **Original não é base estável** (rascunho; 4 testes antigos falham; 64 assets referenciados ausentes; docs parcialmente desatualizados) | Média | Médio | Cada fase relê o código da parte que reconstrói; divergências registradas |
 | R8 | **Cutscenes por código** são muitas (23 + 16 + 16 campanhas) | Média | Médio | `CutsceneDef` + um player só; conversão dos roteiros em lote, se P-06 aprovar |
 | R9 | **i18n**: traduções sem revisão nativa; falas de campanhas só em pt; japonês pede fonte CJK | Média | Médio | Estrutura completa na Fase 3; revisão nativa listada como pendência |
-| R10 | **Validação visual**: o modo headless da Godot (usado nos testes do assistente) não renderiza; aparência, 60 FPS reais, toque e GPU dependem do autor | Alta | Médio | O binário 4.7.2 oficial **roda no ambiente do assistente** (import, execução e teste de fumaça já executados na Fase 0). Aparência e desempenho: checklist visual do autor a cada fase; cada relatório diz **o que foi executado de fato** |
+| R10 | **Validação visual**: o modo headless da Godot (usado nos testes do assistente) não renderiza; aparência, 60 FPS reais, toque e GPU dependem do autor | Alta | Médio | A engine não estava disponível no ambiente desta revisão. Aparência, desempenho e input reais exigem checklist visual do autor; cada relatório deve declarar exatamente quais testes foram executados. |
 | R14 | **Perda de arte por política de direitos**: sprites, músicas, SFX e arte do mar não podem ser importados sem confirmação do autor | Certa | Alto | Personagens e sons provisórios por código; autor confirma o que é seu (P-11); áudio sintetizado na Fase 6 |
 | R15 | **Combos são conteúdo novo**: sem referência de paridade, risco de desbalanceamento ou combo infinito | Média | Médio | Números em dados; teto de acertos e decaimento do atordoamento; testes determinísticos; afinação na Fase 6 |
 | R13 | **Protótipo monolítico** (1316 linhas, estado e UI misturados, reconstrói tudo a cada clique) | Certa | Médio | Absorção tela a tela (ADR-0012) com teste de fumaça a cada passo |

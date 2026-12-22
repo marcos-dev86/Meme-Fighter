@@ -7,11 +7,11 @@ Runner próprio (ADR-0017), sem addons: `tests/run_tests.gd` descobre `tests/{un
 | Camada | Pasta | O que cobre |
 |---|---|---|
 | Unidade | `tests/unit/` | `Settings` (valores, validação, persistência, arquivo corrompido), `InputMap` (27 ações, sem teclas disputadas entre jogadores, controle por jogador), `AudioBus`, `PerfOverlay` |
-| Dados / política | `tests/data/` | `project.godot` (1280x720, `canvas_items`, `expand`, renderer, autoloads, GDScript tipado), **ledger de assets** (toda pasta listada, contagem exata, status permitido, nenhum áudio/fonte), **bloqueio de termos de terceiros** nos textos, scripts com no máximo 300 linhas |
+| Dados / política | `tests/data/` | `project.godot` (1280x720, `canvas_items`, `expand`, renderer, autoloads, GDScript tipado), **ledger de assets** (pastas e contagens conferidas, statuses autorizados), preservação de nomes/conteúdo autoral, catálogo de 136 conquistas e arte correspondente, perfil local e garantias da interface PC (sprites de lutadores e ausência de HUD touch) |
 | Integração | `tests/integration/` | `SceneRouter` (troca, parâmetros, cena inexistente, arquivo que não é cena, cena corrompida, chamada concorrente, fade, ordem dos sinais), **protótipo** (todas as telas e subtelas, 5 idiomas), **redimensionamento** (16:9, 21:9, 4:3, 16:10) |
 | Manual (autor) | | aparência, FPS real, mouse/teclado/controle, fidelidade ao React (tabela por tela) |
 
-Comandos (Godot 4.7.2; substitua `godot` pelo executável):
+Comandos (use o executável Godot compatível com `config/features = 4.8`):
 
 ```
 godot --headless --import --path .                                             # 1ª vez: importa e gera o cache de classes
@@ -25,7 +25,7 @@ Observações: (1) o import precisa rodar antes dos testes (cria o cache de `cla
 
 ## 2. Resultados
 
-### Fase 1 (Godot 4.7.2-stable oficial, Linux, headless; executados de verdade)
+### Fase 1 (registro histórico da entrega anterior; não valida as alterações atuais da Fase 2)
 
 | Teste | Resultado |
 |---|---|
@@ -42,3 +42,7 @@ Não testado: aparência, FPS real, teclado/mouse/controle físicos, Windows em 
 ### Fase 0 (histórico)
 
 Importação do protótipo, `--check-only`, execução e fumaça de todas as telas: passaram (0 erros). Auditoria do original por scripts (`tools/audit/`): 422 missões, 83 NPCs, 83 itens, 136 conquistas, 17 árvores, 991 chaves x 5 idiomas.
+
+### Fase 2 — revisão atual
+
+A Godot não está instalada neste ambiente de edição. Portanto, a importação do projeto, a execução do runner e a validação visual/runtime permanecem pendentes. Foram feitas verificações estáticas locais: JSON válido, 136 IDs de conquistas únicos com 136 ícones correspondentes, presença de títulos/descrições em pt/en e traduções adicionais em es/fr/ja onde o protótipo as fornece, ausência de funções duplicadas nos scripts principais, presença dos sprites idle/portrait para os 17 lutadores, ausência de controles touch de combate e contagem de 1.348 assets (incluindo 74 áudios mantidos para revisão individual). Esses checks não substituem o parser nem a execução da engine.
