@@ -26,14 +26,14 @@ Ver `ARCHITECTURE.md` §4.
 
 ### ADR-0008 · Saves em JSON versionado com escrita atômica; settings em `ConfigFile` · Proposta
 
-### ADR-0009 · Entrega: ZIP **completo** a cada fase · **Aceita** ("se obrigatoriamente tiver que ser completo, pode ser também")
-Em Godot um ZIP parcial só funciona se for copiado por cima do projeto anterior sem nada removido/renomeado; qualquer arquivo movido ou dependência esquecida quebra o projeto sem aviso. Cada entrega é o projeto completo (sem `.godot/`, builds e caches). O relatório lista criados, modificados e removidos, então o delta continua visível.
+### ADR-0009 · Entrega: ZIP completo a cada fase · **Substituída pela ADR-0018**
+(Mantida só como histórico: a Fase 0 foi entregue como ZIP completo.)
 
-### ADR-0010 · Assets só entram com registro em `ASSETS_LEDGER.md` · Proposta
+### ADR-0010 · Assets só entram com registro em `ASSETS_LEDGER.md` · **Aceita** (reforçada pela ADR-0015)
 Ver `ASSETS_AUDIT.md` §7. Vale também para os 335 assets que o protótipo já trouxe.
 
-### ADR-0011 · Sem combos na primeira versão da luta · Proposta
-O original não tem combos nem cancelamentos (`ORIGINAL_SYSTEMS.md` §3.2). Ver P-03.
+### ADR-0011 · Sem combos na primeira versão da luta · **Substituída pela ADR-0016**
+O original não tem combos nem cancelamentos (`ORIGINAL_SYSTEMS.md` §3.2). O autor decidiu que o jogo terá combos (ADR-0016).
 
 ### ADR-0012 · O protótipo de interface recebido é a base do projeto; absorção por "estrangulamento" · Proposta
 Em vez de recomeçar do zero, mantém-se o protótipo (visual, fluxos, 991x5 textos, assets) e desmonta-se o `main.gd` tela por tela, sem nunca deixar o projeto quebrado. Fase 1 = fundação ao lado dele; Fase 2 = migrar e aprimorar as telas. Diagnóstico completo em `PROTOTYPE_BASELINE.md`.
@@ -44,25 +44,46 @@ Mantém `assets/` e `data/` onde estão (não move 335 imagens importadas nem qu
 ### ADR-0014 · Este projeto é descrito, em toda a documentação, como porte e melhoria do original · **Aceita** (pedido do autor)
 README, `ARCHITECTURE.md`, `ORIGINAL_SYSTEMS.md` e `ROADMAP.md` declaram que o jogo original está sendo reconstruído e melhorado na Godot, e não convertido linha por linha.
 
+### ADR-0015 · Política de direitos "zero terceiros" · **Aceita** (decisão do autor)
+O jogo hoje é gratuito, mas o autor pode vir a comercializá-lo; por isso nada com direitos de terceiros entra ou permanece. Só valem: arte **desenhada por código** pelo autor, arte provisória **gerada por este projeto (CC0)**, conteúdo do autor **confirmado por escrito** no ledger, e material **CC0/domínio público** verificado. **Não valem** CC BY, CC BY-NC, packs "grátis", memes, bibliotecas de som. Aplicado na Fase 1: ver `ASSETS_LEDGER.md`. Enforcement automático por `tests/data/test_assets_ledger.gd` (todo asset precisa de linha no ledger, com contagem exata) e `tests/data/test_ip_blocklist.gd` (textos do jogador sem marcas/memes). Nomes de personagens de terceiros foram trocados: Troll Face -> **Careta**, Cara Tranquilo -> **Mestre Sossego**, Sahur/Sahur God/Sahur Evil -> **Tocão/Tocão Divino/Tocão Sombrio** (o protótipo já usava "TOCÃO").
+
+### ADR-0016 · O jogo terá sistema de combos · **Aceita** (decisão do autor; responde P-03)
+Combos **não existem no original**: é conteúdo novo. Entra na Fase 5, sobre os golpes reais do original (leve, forte, ultimate). Projeto em `ARCHITECTURE.md` §6.4; todos os números são **tentativos** e serão afinados na Fase 6. Não há referência de paridade com o original para combos; os golpes isolados continuam com os números originais.
+
+### ADR-0017 · Runner de testes próprio, sem addons · **Aceita** (resolve P-08; reversível)
+O autor não indicou preferência; adotei o caminho sem dependência externa (a recomendação já dizia "runner próprio se GdUnit4/GUT não for verificado"). `tests/run_tests.gd` roda em `godot --headless`, descobre `tests/**/test_*.gd`, sai com código 1 se algo falhar **e conta script que não carrega como falha**. Se mais tarde quiser GdUnit4, os testes migram com poucas mudanças (usam só `check*`).
+
+### ADR-0018 · Entrega: ZIP **parcial** (só arquivos novos ou alterados) · **Aceita** (pedido do autor; substitui ADR-0009)
+Cada fase vem como `MemeFighter_Godot_Fase_NN.zip` com **apenas** os arquivos criados ou modificados desde a entrega anterior, na estrutura de pastas do projeto, mais:
+- `LEIAME_FASE_NN.txt`: como aplicar (copiar por cima), arquivos a **remover** (um ZIP não apaga arquivos), e o aviso de apagar a pasta `.godot/` depois de aplicar;
+- o relatório da fase.
+Aplicar = extrair por cima da pasta do projeto, apagar o que está na lista de remoção e abrir na Godot. Como o risco de um ZIP parcial é um arquivo esquecido, o relatório lista **criados, modificados e removidos**, e a entrega traz uma verificação (hash) para cada um. O `git bundle` continua completo.
+
+### ADR-0019 · Fidelidade visual ao projeto React (PC primeiro, sem botões de toque) · **Aceita** (pedido do autor)
+As interfaces (luta, escolha de item, HUD etc.) devem ficar **idênticas ou o mais próximo possível** das do original React. Método: para cada tela migrada (Fase 2) e para o HUD de luta (Fase 5), o relatório traz uma tabela de fidelidade (elemento, valor no React com arquivo, valor na Godot, status) extraída do **código** do original (posições, cores, tamanhos, textos, animações). Limite honesto: o assistente não consegue renderizar o app React aqui, então a confirmação visual final é do autor; o código do original é a especificação. Os **botões virtuais de luta/D-pad ficam fora até a Fase 12**: no PC o HUD de luta mostra barras, tempo, energia, rounds, combo, item e dicas de teclado, e os botões de toque só aparecem em dispositivo com tela sensível ao toque.
+
 ## B. Decisões já respondidas
 
 | ID | Pergunta | Resposta |
 |---|---|---|
 | **P-01** | Godot 4.7.2 ou 4.6.3? | **4.7.x** (o autor já usa 4.7; validado na 4.7.2) |
 | **P-02** | Repositório novo ou branch no original? | **Nenhuma branch no original.** O original é só rascunho de referência; o projeto Godot é independente |
+| **P-03** | Combos? | **Sim, o jogo terá combos** (ADR-0016) |
+| **P-05** (parte) | Gratuito ou vendido? | Hoje gratuito, **pode virar comercial**: vale a política "zero terceiros" (ADR-0015) |
+| **P-08** | Framework de testes | Runner próprio (ADR-0017) |
 | **P-04** (parte) | Reaproveitar os textos do original? | Para a **interface**, o autor já extraiu 991 chaves x 5 idiomas (`data/i18n.json`). Fica pendente só o **conteúdo de jogo** (missões, diálogos, NPCs, itens), em P-04b |
 
-## C. Decisões pendentes (preciso da sua resposta; nenhuma bloqueia a Fase 1)
+## C. Decisões pendentes (preciso da sua resposta)
 
 | ID | Pergunta | Recomendação | Bloqueia |
 |---|---|---|---|
-| **P-03** | O original **não tem combos/cancelamentos**. Reproduzir o sistema real (leve, forte, ultimate, escudo, dash, carga) ou **acrescentar** combos como conteúdo novo? | Reproduzir o real; combos só depois da Fase 6, se quiser | Fase 5 |
 | **P-04b** | Posso **exportar por script os dados de conteúdo** do original (missões, itens, NPCs, diálogos) para JSON e usá-los na Godot? É só dado, não arquitetura (já provei que os módulos de dados rodam no Node: 422 missões lidas). | Sim, a cada fase que usa o dado | Fases 7, 9 |
-| **P-05** | **Direitos:** você confirma que as folhas de sprites (`tools/art_src/sheets` do original) e as imagens já usadas no protótipo (avatares, ícones, itens, cenários, arenas) são de sua autoria ou licenciadas? Memes (Troll Face, Sahur, Sigma Boy...) ficam? O jogo será gratuito ou vendido? | você responde | Fase 4 (sprites), antes de áudio |
+| **P-05** | Memes (Troll Face, Sahur, Cara Tranquilo) ficam? | **Resolvido pela ADR-0015**: saíram (renomeados). Ver P-11 e P-12 para o que ainda precisa de você | Fase 4 |
 | **P-06** | Cutscenes: posso converter os roteiros por código (`CodeBeat`) para JSON automaticamente? | Sim, sob revisão sua | Fase 9 |
 | **P-07** | Saves do original (AsyncStorage no celular) **não** serão importados. De acordo? | Sim | Fase 3 |
-| **P-08** | Framework de testes: **GdUnit4**, **GUT** ou runner próprio em GDScript? Verifico compatibilidade com 4.7 na Fase 1. | GdUnit4 se compatível; senão runner próprio | Fase 1 |
 | **P-09** | Conteúdo opcional (cassino, Torre real, rival/elites, conquistas/platina, mergulho/mar) depois da Fase 9 como **fases extras** com aprovação própria? | Sim | Fase 9 |
+| **P-11** | **Quais folhas de sprites são suas?** Os assets de personagens/animações **não foram importados** (política ADR-0015). Para a Fase 4 preciso que você **confirme por escrito, por personagem**, quais sprites você mesmo criou (excluindo os que vieram de pacotes como EvilDog/TankDog, imagens avulsas ou memes). Os confirmados entram no ledger como `propria-confirmada`; os demais ganham personagens provisórios gerados por código | Fase 4 |
+| **P-12** | O nome **Dogge** (protagonista) lembra o meme "Doge". O personagem é desenho seu? Se quiser máxima segurança comercial, trocamos o nome | qualquer momento |
 | **P-10** | **Tela de créditos** (omitida no protótipo): posso recriá-la na Fase 2, lendo do `ASSETS_LEDGER`? Ela é necessária para cumprir atribuições (ex.: CC BY). | Sim | Fase 2 |
 
 ## D. Divergências entre o prompt do projeto e a realidade que precisei interpretar

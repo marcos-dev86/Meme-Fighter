@@ -15,6 +15,9 @@ Cada decisão relevante tem um registro em `DECISIONS.md`. Itens marcados **[ten
 6. **Reaproveitar o que a Godot já faz:** `AnimationPlayer`, `Tween`, `TileMapLayer`, `InputMap`, `TranslationServer`, `ResourceLoader`, `ConfigFile`, `FileAccess`.
 7. **Porte com melhoria:** o original é a referência de **o quê** (sistemas, números, conteúdo), nunca de **como** (a arquitetura React Native não é copiada). Onde o original era rascunho, a versão Godot corrige.
 8. **Migração sem quebrar:** o protótipo continua abrindo durante todo o processo; o monólito `main.gd` é desmontado tela a tela (ver `PROTOTYPE_BASELINE.md` §5).
+9. **Fidelidade ao original na interface (ADR-0019):** telas de luta, escolha de item, HUD etc. devem ficar idênticas ou o mais próximo possível das do projeto React; a especificação é o código do original, conferida por tabela de fidelidade em cada relatório.
+10. **Zero direitos de terceiros (ADR-0015):** só entra o que for do autor, gerado por este projeto ou CC0, sempre registrado em `ASSETS_LEDGER.md` e verificado por teste.
+11. **PC primeiro:** o HUD de luta não mostra botões virtuais nem D-pad até a Fase 12; no PC mostra dicas de teclado/controle.
 
 ## 2. Versão, linguagem e configuração base
 
@@ -63,12 +66,18 @@ Meme_Fighter_Godot/            (raiz do projeto Godot)
                                futuramente audio/, fonts/, sprites/
 ```
 
-### 3.2 Estrutura atual (protótipo recebido, tal como entregue)
+### 3.2 Estrutura atual (fim da Fase 1)
 
 ```
 Meme_Fighter_Godot/
-├── project.godot   Main.tscn   scripts/main.gd (1316 linhas)   data/i18n.json
-└── assets/  avatars(58)  icons(199)  items(28)  scenes(13)  stages(35)  images(2)
+├── project.godot   export_presets.cfg   Main.tscn (protótipo)   scripts/main.gd (protótipo, 1316 linhas)
+├── autoload/   settings.gd  audio_bus.gd  scene_router.gd  perf_overlay.gd
+├── core/       game_constants.gd  input_actions.gd
+├── data/       i18n.json (991 chaves x 5 idiomas)
+├── assets/     avatars  icons  items  scenes  stages  images   (ver ASSETS_LEDGER.md)
+├── tests/      run_tests.gd  test_case.gd  unit/  integration/  data/  fixtures/
+├── tools/      audit/  art_gen/  placeholders/  dev/
+└── docs/
 ```
 
 ### 3.3 Mapa de migração
@@ -93,16 +102,16 @@ core     ──►  (nada)
 
 ## 5. Autoloads (mínimo necessário; cada um nasce na fase que o usa)
 
-| Autoload | Responsabilidade | Fase |
+| Autoload | Responsabilidade | Fase (✔ = feito) |
 |---|---|---|
-| `SceneRouter` | troca de cena, fade, carregamento em *thread* (`ResourceLoader.load_threaded_request`), parâmetros entre cenas, tratamento de falha | 1 |
-| `AudioBus` | volumes por barramento (Master/Música/SFX/Ambiente), música com cross-fade, pool de players de SFX | 1 |
-| `Settings` | `ConfigFile` em `user://settings.cfg`: vídeo, áudio, idioma, controles, acessibilidade | 1 |
+| ✔ `SceneRouter` | troca de cena, fade, carregamento em *thread* (`ResourceLoader.load_threaded_request`), parâmetros entre cenas, tratamento de falha | 1 |
+| ✔ `AudioBus` | volumes por barramento (Master/Música/SFX/Ambiente), música com cross-fade, pool de players de SFX | 1 |
+| ✔ `Settings` | `ConfigFile` em `user://settings.cfg`: vídeo, áudio, idioma, controles, acessibilidade | 1 |
 | `SaveService` | slots em `user://saves/`, versão do formato, migração, escrita atômica | 3 |
 | `Session` | estado do jogo em memória (slot atual, personagem da campanha, bandeiras) | 3/7 |
 | `Account` | perfil global, conquistas, diamantes, cosméticos | 7+ |
 
-Fora de autoload: IA, hitboxes, missões etc. são nós/recursos instanciados pelas cenas que os usam.
+Também existe `PerfOverlay` (medidor F3, Fase 1). Fora de autoload: IA, hitboxes, missões etc. são nós/recursos instanciados pelas cenas que os usam.
 
 ## 6. Luta (fundação para as Fases 4 a 6)
 
@@ -125,6 +134,21 @@ Os números de combate do original foram afinados à mão ("port fiel" de um jog
 
 ### 6.3 Hitbox e hurtbox
 Hitbox ativa só na janela `active` do golpe, posicionada a partir da borda da hurtbox (como no original). Um acerto por golpe (`has_hit`). Hitboxes visíveis em modo de depuração.
+
+### 6.4 Sistema de combos (novo; ADR-0016. Números tentativos, afinados na Fase 6)
+
+O original não tem combos; este sistema é **acréscimo**. Golpes isolados mantêm os números originais. Tudo é dado, nada fixo em script.
+
+- **Golpes encadeáveis.** `AttackDef` ganha `cancel_windows: Array[CancelWindow]`. Cada janela: início e fim em ms (dentro de `active`+`recovery`), `requires_hit` (só encadeia se acertou), e `allows` (ids dos golpes permitidos em seguida).
+- **Rotas por personagem.** `ComboDef` (Resource por lutador) lista rotas de `ComboStep` (entrada + golpe). Rotas mínimas por personagem: **leve > leve > forte** e **leve > forte > especial**. Cada personagem pode ter rotas próprias (afina identidade).
+- **Buffer de entrada.** O `InputRouter` (Fase 3) guarda pressionamentos por uma janela curta (padrão **120 ms**, tentativo) para o encadeamento não exigir timing de quadro.
+- **Estado do combo.** Componente `ComboState` por atacante: `hits`, `total_damage`, `ends_at`. Sinais `combo_updated(hits, damage)` e `combo_ended`. O combo termina quando o alvo sai do atordoamento, o ataque falha, ou o atacante é atingido.
+- **Escala de dano.** Multiplicador por acerto sucessivo: `[1.0, 0.9, 0.8, 0.7, 0.6]`, piso `0.5` (tentativo). Crítico e status (queimar, envenenar...) continuam valendo por acerto.
+- **Sem combo infinito.** O atordoamento diminui a cada acerto (`hitstun_decay`) e há teto de acertos (`max_hits`, padrão 8); depois disso o alvo ganha invulnerabilidade curta.
+- **Especial no fim do combo.** Segue a regra original: exige energia cheia. Energia por acerto segue o original (+8 leve, +14 forte), reduzida se necessário na Fase 6.
+- **Contador na tela.** Reaproveita o desenho do original (`juicy/comboManager`, 12 estilos), em fidelidade com o React (ADR-0019).
+- **CPU.** `CpuBrain.combo_skill` (0 a 1 por dificuldade) define se e quanto a CPU encadeia.
+- **Critérios de aceitação (Fase 5, marco 5.C2):** teste determinístico: entradas L,L,F acertam 3 golpes com a escala de dano esperada; entrada atrasada derruba o combo; janela de cancelamento respeitada; contador sobe; nenhum combo passa de `max_hits`; golpe isolado causa exatamente o dano original.
 
 ## 7. Animação de personagem
 
@@ -163,7 +187,11 @@ Teclado padrão (**proposta**, editável em Opções; Jogador 2 só em Versus lo
 Controle (gamepad): padrão do SDL (X/A/B/Y, gatilhos). Toque (Fase 12): `TouchScreenButton` emitindo as **mesmas** ações; layout configurável como no original (escala, posição, cor, ocultar).
 `InputRouter` (em `systems/input`) traduz entrada bruta em um *snapshot* por quadro (ações pressionadas/solta/buffer), de modo que a luta funciona igual para jogador, CPU e replay.
 
-## 10. Interface adaptável
+## 10. Interface: fidelidade ao React e adaptação
+
+**Fidelidade (ADR-0019):** a referência é o código do React (posições, cores, tamanhos, textos, animações). Cada tela migrada traz uma tabela de fidelidade no relatório. **PC primeiro:** sem botões virtuais de luta até a Fase 12; o HUD de luta mostra barras de vida e energia, tempo, rounds, contador de combo, item e dicas de teclado/controle.
+
+**Adaptação:**
 
 `Control` + `Container` + âncoras; nenhuma posição absoluta em pixels para texto/botões. Um `Theme` único. Margens de área segura (`DisplayServer.get_display_safe_area`) aplicadas por um nó de cabeçalho comum. Testar em 16:9, 16:10, 21:9 e 4:3 desde a Fase 2.
 

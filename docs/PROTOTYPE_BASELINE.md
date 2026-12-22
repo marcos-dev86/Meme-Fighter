@@ -1,7 +1,7 @@
 # Protótipo de interface recebido: diagnóstico (Fase 0)
 
 O autor enviou `Meme_Fighter_Godot.zip`: um primeiro protótipo da **camada de interface** do porte para a Godot, feito até a metade.
-Ele passa a ser a **base de partida** do projeto (ADR-0012). Esta entrega **não altera nenhum arquivo do protótipo** (verificado por hash:
+Ele passa a ser a **base de partida** do projeto (ADR-0012). A Fase 0 **não alterou nenhum arquivo do protótipo** (verificado por hash:
 `main.gd`, `project.godot`, `Main.tscn`, `i18n.json` idênticos ao upload; os 670 arquivos de `assets/` também).
 
 ## 1. O que existe
@@ -93,3 +93,14 @@ Mapa de migração (função do protótipo -> destino):
 - **Fase 1** deixa de ser "criar o projeto" (já existe) e passa a ser **"fundação sobre o protótipo"**.
 - **Fase 2** deixa de ser "criar telas" e passa a ser **"migrar e aprimorar as telas existentes"** (menos trabalho visual, mais arquitetura, foco e animação).
 - **Fases 3 a 12** continuam como planejado.
+
+## 7. O que a Fase 1 alterou no protótipo (única fase que mexeu nele até agora)
+
+| Arquivo | Alteração | Motivo |
+|---|---|---|
+| `project.godot` | `stretch/aspect = expand`; 4 autoloads; 27 ações de entrada; regras de aviso do GDScript (declaração sem tipo é erro, exceto em `res://scripts`); nome do projeto | B7, B4; fundação |
+| `scripts/main.gd` | **4 nomes exibidos** de lutadores trocados (CARETA, MESTRE SOSSEGO, TOCÃO DIVINO, TOCÃO SOMBRIO). Nenhuma lógica foi tocada | ADR-0015 |
+| `data/i18n.json` | Nomes de memes de terceiros trocados em 5 idiomas (20 a 22 textos por idioma); **mesmas 991 chaves** em cada idioma | ADR-0015 |
+| `assets/` | 58 avatares, 28 itens, 13 cenários, 2 logos, 3 arenas e 39 ícones substituídos por arte provisória gerada por código (**mesmos nomes**, então `main.gd` funciona sem mudança) | ADR-0015 / B11 |
+
+Itens do diagnóstico: **B7 resolvido** (`expand`); **B4 parcial** (ações existem; foco por teclado nas telas é Fase 2); **B11 resolvido** (ledger e testes); **B5 parcial** (nomes de terceiros saíram do texto; nomes fixos no script seguem para a Fase 3); **B10** (créditos) segue para a Fase 2.

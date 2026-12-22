@@ -41,8 +41,8 @@ const FIGHTER_NAMES := {
 	"dogge": "DOGGE", "gadigago": "GADIGAGO", "orc": "ORC", "soldier": "SOLDADO",
 	"dogking": "REI DOS CÃES", "tank": "TANK", "ninja": "SOMBRA", "poseidon": "KUROSHIO",
 	"mystic": "ENCAPUZADO", "green_dragon": "DRAGÃO DA FLORESTA", "ice_dragon": "DRAGÃO DO GELO",
-	"shadow_dragon": "DRAGÃO SOMBRIO", "troll_face": "TROLL FACE", "cara_tranquilo": "CARA TRANQUILO",
-	"sahur": "TOCÃO", "sahur_god": "SAHUR GOD", "sahur_evil": "SAHUR EVIL"
+	"shadow_dragon": "DRAGÃO SOMBRIO", "troll_face": "CARETA", "cara_tranquilo": "MESTRE SOSSEGO",
+	"sahur": "TOCÃO", "sahur_god": "TOCÃO DIVINO", "sahur_evil": "TOCÃO SOMBRIO"
 }
 const STAGE_COUNT := 13
 const STAGE_NAMES := ["Montanhas", "Vila", "Rio Outonal", "Vulcão", "Neve", "Trevas", "Ilha Misteriosa", "Cassino", "Floresta", "Acampamento", "Praia", "Caverna", "Mar Aberto"]

@@ -3,18 +3,22 @@
 > **Aviso:** isto é uma triagem técnica, não parecer jurídico. Nada aqui substitui confirmar os termos com cada autor.
 > **Regra proposta para o projeto:** nenhum asset entra no projeto Godot sem estar registrado em `docs/ASSETS_LEDGER.md` (a criar na Fase 1) com origem, autor, licença e exigência de crédito.
 
-## 0. Assets que o protótipo Godot já usa (335 imagens, vindas do original)
+## 0. ATUALIZAÇÃO (Fase 1): política "zero terceiros" aplicada
 
-| Pasta | Qtde | Conteúdo | Classe |
+O autor decidiu (ADR-0015) que nada com direitos de terceiros fica no jogo, já que ele pode vir a ser comercializado. **A fonte de verdade agora é `ASSETS_LEDGER.md`**; as seções abaixo são a auditoria da Fase 0 (do projeto original) e valem como histórico.
+
+Resultado da limpeza dos 335 assets que o protótipo trouxe do original (rastreados pelos scripts e pelo `AUDIT.md` do próprio original):
+
+| Grupo | Antes | Procedência encontrada | Ação |
 |---|---|---|---|
-| `assets/avatars/` | 58 | retratos dos 17 lutadores + avatares de perfil | **B** |
-| `assets/icons/` | 199 | habilidades (`ab_`, 132), itens (`it_`, 44), armaduras (`ar_`, 28), chapéus, capas, clima | **B** |
-| `assets/items/` | 28 | ícones de itens | **B** |
-| `assets/scenes/` | 13 | fundos de tela (webp) | **B** |
-| `assets/stages/` | 35 | arenas de luta | **B** |
-| `assets/images/` | 2 | logotipo do jogo | **B** |
+| `icons/` | 199 | 160 desenhados por código do autor; **39 não**: 17 "recortados das imagens do usuário", 20 de um pacote de armadura de terceiros, 2 derivados | 39 substituídos por arte própria provisória |
+| `stages/` | 35 | 32 por código (`make_legacy_art.py`, `make_stages.py`); `stage13` (3) sem autor nem licença | 3 substituídos |
+| `avatars/` | 58 | recortes de sprites vindos de pacotes de terceiros (EvilDog, TankDog), imagens avulsas e imagens de memes | 58 substituídos |
+| `items/` | 28 | sem gerador; tamanhos de pacote pronto | 28 substituídos |
+| `scenes/` | 13 | imagens enviadas, sem gerador | 13 substituídos |
+| `images/` | 2 | logotipo sem origem registrada | 2 substituídos |
 
-Todos vieram do projeto original e **não têm origem registrada**; a autoria precisa ser confirmada (P-05) e cada pasta entrar no `ASSETS_LEDGER.md` (Fase 1). O protótipo **não traz áudio nem fontes**, então não há, hoje, pendência de atribuição de música. A **tela de créditos foi omitida** no protótipo: deve voltar antes de qualquer áudio de terceiros (P-10).
+Correção importante: a primeira estimativa da Fase 0 dizia que os 199 ícones eram "feitos por código". A leitura de `make_icons.py` mostrou que **39 não eram**. Por isso a verificação virou teste automático.
 
 ## 1. Licença do código original
 

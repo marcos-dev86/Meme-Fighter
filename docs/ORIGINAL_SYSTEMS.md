@@ -2,7 +2,7 @@
 
 > **Contexto:** o Meme Fighter RPG original (React Native/Expo/TypeScript) está sendo **portado e melhorado para a Godot Engine**.
 > Este documento lista **o que existe no original** e, portanto, **o que será reconstruído** (não copiado linha por linha).
-> O repositório original é só referência e **não é modificado**. A coluna "Na Godot hoje" (§16) mostra o que o protótipo já cobre.
+> O repositório original é só referência e **não é modificado**. Os **assets** dele não são importados automaticamente: vale a política "zero terceiros" (`ASSETS_LEDGER.md`). A coluna "Na Godot hoje" (§16) mostra o que o protótipo já cobre.
 
 Fonte: https://github.com/marcos-dev86/Meme-Fighter-Game (branch `main`, commit `f31d987`, clonado em dezembro de 2026).
 Os números abaixo vêm do código real: ou foram lidos no fonte, ou obtidos executando os módulos de dados do original no Node
@@ -61,6 +61,8 @@ Estilos de fundo: RAIL (conteúdo à esquerda, arte à direita) e DIM (conteúdo
 - Efeitos de "game feel" já existentes: flash de dano (130 ms), recuo visual (170 ms), hit-stop proporcional ao dano, câmera de nocaute que inclina, partículas por tipo de golpe, variação de tom nos sons, música reativa (commit mais recente).
 
 ### 3.2 O que o original NÃO tem (importante para a leitura do prompt do projeto)
+> **Decisão do autor (ADR-0016): o jogo na Godot TERÁ combos.** É conteúdo novo, projetado em `ARCHITECTURE.md` §6.4.
+
 O prompt da recriação menciona combos, cancelamentos e janelas de combo. O motor original **não tem sistema de combos nem cancelamentos**: tem ataque leve, forte, ultimate, escudo, dash e carga. "Combo" aparece só como **contador visual** (`juicy/comboManager.ts`, 12 estilos) e como habilidade suprema ("Troféu da Revanche", acertos seguidos). Ver decisão pendente **P-03** em `DECISIONS.md`.
 
 ### 3.3 IA da CPU (`CpuController.ts`, `state/difficulty.ts`)

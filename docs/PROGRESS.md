@@ -6,35 +6,38 @@ Projeto: **porte e melhoria do Meme Fighter RPG (React Native/Expo) para a Godot
 
 | Fase | Situação | Evidência |
 |---|---|---|
-| 0. Auditoria e planejamento | **Entregue, aguardando aprovação** | `docs/reports/FASE_00.md`, `MemeFighter_Godot_Fase_00.zip` |
-| 1. Fundação sobre o protótipo | Não iniciada | |
+| 0. Auditoria e planejamento | **Aprovada** (tag `fase-00`) | `reports/FASE_00.md` |
+| 1. Fundação sobre o protótipo | **Entregue, aguardando aprovação** | `reports/FASE_01.md`, `MemeFighter_Godot_Fase_01.zip` |
 | 2 a 12 | Não iniciadas | |
 
-## Funcionalidades implementadas (código)
+## Funcionalidades implementadas (Fase 1)
 
-Nenhuma nesta entrega: o código é o **protótipo de interface recebido, sem alterações**.
-Já existe no protótipo (UI, dados temporários, validado por teste de fumaça na Fase 0): 21 rotas de interface, seletor de 5 idiomas com 991 chaves, fundos/retratos/ícones/itens/arenas.
+- `Settings`: ConfigFile em `user://settings.cfg`, validação, padrões, sinal `changed`.
+- `AudioBus`: barramentos Master/Music/SFX/Ambient, volumes ligados às configurações, música com cross-fade, pool de 8 SFX.
+- `SceneRouter`: fade, carregamento em thread, parâmetros, falhas sem travar.
+- `PerfOverlay`: F3 mostra FPS, tempo de quadro, pior quadro, nós e memória.
+- `InputMap` com 27 ações (2 jogadores: teclado e controle; compartilhadas: interact, pause, debug_perf).
+- `project.godot`: `expand`, GDScript tipado obrigatório (exceto o protótipo), autoloads.
+- Exportação Windows e Linux (`export_presets.cfg`), excluindo `tools/ tests/ docs/`.
+- Runner de testes próprio e 46 testes.
+- **Política de direitos "zero terceiros"** (pedido do autor): limpeza de assets e textos, `ASSETS_LEDGER.md`, testes que a impõem.
 
-## Telas e dados TEMPORÁRIOS do protótipo (a substituir)
+## Provisório (a substituir)
 
 | Item | Situação | Substituído em |
 |---|---|---|
-| Slots, ranking, perfil, inventário, progresso, opções (estado em variáveis de `main.gd`) | temporário, não persiste | Fase 3 |
-| Mundo (HUD demonstrativo) | demo | Fase 8 |
-| Batalha (HUD demonstrativo), pausa de batalha | demo | Fase 5 |
-| Final e cutscene (prévias) | demo | Fase 9 |
-| Listas fixas: `FIGHTERS`, `STAGE_NAMES`, `SAMPLE_ITEMS`, nomes em português no script | temporário | Fases 2/3/4 |
+| 58 avatares, 28 itens, 13 cenários, 2 logos, 3 arenas, 39 ícones: **arte provisória gerada por código (CC0)** | provisório | arte própria confirmada pelo autor (P-11) |
+| Slots, ranking, perfil, inventário, progresso, opções (variáveis de `main.gd`) | temporário | Fase 3 |
+| Mundo, batalha, final, cutscene (HUD/prévias) | demo | Fases 8, 5, 9 |
+| Listas fixas em `main.gd`; ids internos legados (`troll_face`, `sahur*`, `cara_tranquilo`, `npc_seis_sete`) | dívida | Fases 2 a 4 |
 
 ## Problemas conhecidos
 
-Ver `PROTOTYPE_BASELINE.md` §4 (B1 a B14). Principais: script monolítico, UI reconstruída a cada clique, sem teclado/controle, sem `stretch/aspect = expand`, créditos omitidos, assets sem registro de origem.
-Do original: 9 músicas possivelmente CC BY-NC-ND e sem crédito; origem desconhecida de SFX e arte do mar (`ASSETS_AUDIT.md`).
-
-## Testes realizados
-
-Ver `TESTING.md` §2.
+- `PROTOTYPE_BASELINE.md` §4 (B1 a B14); B7 e B11 resolvidos, B4 e B5 parciais.
+- Sem áudio, sem sprites de lutadores e sem a tela de créditos (a política de direitos tirou o que não era comprovadamente do autor).
+- Windows e macOS não executados; aparência e FPS reais dependem do autor.
 
 ## Próximas atividades (após aprovação)
 
-1. Autor responde P-08 (e, se quiser, P-03, P-04b, P-05 a P-10).
-2. **Fase 1**: fundação sobre o protótipo (ver `ROADMAP.md`).
+1. **Fase 2:** migrar e aprimorar as telas com fidelidade ao React (tabela por tela), sem botões de toque; recriar créditos (P-10).
+2. Autor responde P-11 (quais sprites são dele), P-12 (nome Dogge), P-04b, P-06, P-07, P-09, P-10.

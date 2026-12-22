@@ -17,9 +17,11 @@ O repositório original **não é modificado**: serve só de referência.
 |---|---|
 | Engine | Godot **4.7.x** (validado com 4.7.2-stable) |
 | Linguagem | GDScript tipado |
-| Fase | **Fase 0 (auditoria e planejamento) entregue, aguardando aprovação** |
-| Código | protótipo de interface recebido (21 rotas, só visual, estado temporário), **ainda sem alterações** |
-| Próxima fase | Fase 1 (fundação), só após aprovação |
+| Fase | **Fase 1 (fundação) entregue, aguardando aprovação** (Fase 0 aprovada) |
+| Código | protótipo de interface (21 rotas, só visual) + fundação da Fase 1: configurações, áudio, cenas, entrada, testes, exportação |
+| Direitos | política **zero terceiros**: só arte própria por código ou CC0 (`docs/ASSETS_LEDGER.md`) |
+| Combos | o jogo terá sistema de combos (Fase 5) |
+| Próxima fase | Fase 2 (telas com fidelidade ao React), só após aprovação |
 
 Detalhes em `docs/PROGRESS.md`.
 
@@ -28,7 +30,8 @@ Detalhes em `docs/PROGRESS.md`.
 1. Instale a **Godot 4.7.x** (a mesma versão ou mais nova da série 4.7; o projeto foi salvo pela 4.7).
 2. Extraia o ZIP, abra o Project Manager da Godot, **Import** e escolha `project.godot`.
 3. Na primeira abertura a Godot importa as ~335 imagens (alguns segundos) e cria a pasta `.godot/` (não faz parte da entrega).
-4. Pressione **F5** (cena principal: `Main.tscn`).
+4. Pressione **F5** (cena principal: `Main.tscn`). **F3** liga o medidor de desempenho.
+5. Testes: `godot --headless --import --path .` e depois `godot --headless --path . --script res://tests/run_tests.gd` (ver `docs/TESTING.md`).
 
 Importante: a versão 4.3 citada no README do protótipo não é suficiente na prática (o projeto usa arquivos `.uid`, da 4.4+, e foi salvo pela 4.7).
 
@@ -43,6 +46,7 @@ Importante: a versão 4.3 citada no README do protótipo não é suficiente na p
 | `docs/DECISIONS.md` | Decisões tomadas e perguntas pendentes |
 | `docs/ASSETS_AUDIT.md` | Recursos reutilizáveis e direitos de uso |
 | `docs/TESTING.md` | Estratégia e resultados de testes |
+| `docs/ASSETS_LEDGER.md` | **Origem e licença de todo asset** (verificado por teste) |
 | `docs/PROGRESS.md` | Progresso, problemas conhecidos, próximos passos |
 | `docs/reports/FASE_00.md` | Relatório da Fase 0 |
 | `tools/` | Scripts offline (auditoria do original, teste de fumaça do protótipo) |
@@ -50,4 +54,4 @@ Importante: a versão 4.3 citada no README do protótipo não é suficiente na p
 ## Regras do projeto
 
 Desenvolvimento **incremental**: uma fase por vez, cada uma testada e documentada, sem avançar sem aprovação.
-Cada entrega é um ZIP completo (`MemeFighter_Godot_Fase_NN.zip`) que abre direto na Godot.
+Cada entrega é um ZIP **parcial** (`MemeFighter_Godot_Fase_NN.zip`) com só os arquivos novos ou alterados, mais `LEIAME_FASE_NN.txt` (como aplicar e o que remover).

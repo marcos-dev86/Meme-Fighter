@@ -1,39 +1,44 @@
 # Testes
 
-## 1. Estratégia (a partir da Fase 1)
+## 1. Estratégia
 
-| Camada | O que cobre | Como |
+Runner próprio (ADR-0017), sem addons: `tests/run_tests.gd` descobre `tests/{unit,data,integration}/test_*.gd`, executa cada método `test_*` (pode usar `await`), imprime o resultado e **sai com código 1 se algo falhar ou se um script de teste não carregar**.
+
+| Camada | Pasta | O que cobre |
 |---|---|---|
-| Unidade (lógica pura) | dano, dificuldade, fórmula de crítico, grafo de missões, save/migração, remapeamento de input | GDScript sem cena; framework definido em P-08 (GdUnit4/GUT ou runner próprio) |
-| Dados | ids únicos, referências existentes, `requires` sem ciclo, final alcançável, tradução completa (5 idiomas x todas as chaves) | validador em `tests/data/` |
-| Integração / fumaça | cada cena carrega e roda alguns quadros sem erro; todas as telas abrem | `godot --headless` (como `tools/smoke/`) |
-| Camadas | nenhum arquivo importa uma camada acima da sua (`ARCHITECTURE.md` §4) | script de verificação |
-| Paridade com o original | valores numéricos de golpes, tempos e faixas de dano batem com o original | valores de referência extraídos do original (`ORIGINAL_SYSTEMS.md` §3) |
-| Manual (autor) | aparência, game feel, 60 FPS reais, toque, teclado, controle | checklist por fase |
+| Unidade | `tests/unit/` | `Settings` (valores, validação, persistência, arquivo corrompido), `InputMap` (27 ações, sem teclas disputadas entre jogadores, controle por jogador), `AudioBus`, `PerfOverlay` |
+| Dados / política | `tests/data/` | `project.godot` (1280x720, `canvas_items`, `expand`, renderer, autoloads, GDScript tipado), **ledger de assets** (toda pasta listada, contagem exata, status permitido, nenhum áudio/fonte), **bloqueio de termos de terceiros** nos textos, scripts com no máximo 300 linhas |
+| Integração | `tests/integration/` | `SceneRouter` (troca, parâmetros, cena inexistente, arquivo que não é cena, cena corrompida, chamada concorrente, fade, ordem dos sinais), **protótipo** (todas as telas e subtelas, 5 idiomas), **redimensionamento** (16:9, 21:9, 4:3, 16:10) |
+| Manual (autor) | | aparência, FPS real, mouse/teclado/controle, fidelidade ao React (tabela por tela) |
 
-Comandos (Godot 4.7.2, Linux; ajuste o caminho do executável):
+Comandos (Godot 4.7.2; substitua `godot` pelo executável):
 
 ```
-godot --headless --import --path .                       # importa e valida assets
-godot --headless --path . --check-only --script res://scripts/main.gd
-godot --headless --path . --script res://tools/smoke/smoke_prototipo.gd   # fumaça do protótipo
+godot --headless --import --path .                                             # 1ª vez: importa e gera o cache de classes
+godot --headless --path . --script res://tests/run_tests.gd                    # toda a suíte
+godot --headless --path . --script res://tests/run_tests.gd -- --only=settings # um arquivo
+godot --headless --path . --script res://tests/run_tests.gd -- --only=audio_bus::test_play_sfx   # um método
+godot --headless --path . --export-debug "Linux" builds/linux/MemeFighterRPG.x86_64              # exporta
 ```
 
-Limite conhecido: o modo headless usa renderizador "dummy": **não valida aparência nem FPS real**.
+Observações: (1) o import precisa rodar antes dos testes (cria o cache de `class_name`); (2) `test_scene_router::test_broken_scene...` provoca de propósito um erro de parse da engine no log (cena corrompida criada em `user://`): é esperado; (3) o modo headless não renderiza: **aparência e FPS reais não são validados aqui**.
 
 ## 2. Resultados
 
-### Fase 0 (executados de verdade, Godot 4.7.2-stable oficial, Linux, headless)
+### Fase 1 (Godot 4.7.2-stable oficial, Linux, headless; executados de verdade)
 
 | Teste | Resultado |
 |---|---|
-| Importar o protótipo sem cache (335 imagens) | passou, 0 erros/avisos |
-| `--check-only` em `main.gd` | passou |
-| Executar `Main.tscn` por 90 quadros | passou |
-| Fumaça: 20 páginas + 5 opções + 4 status + 5 etapas do Versus + 4 trocas de idioma | passou, 0 erros/avisos |
-| Auditoria do original: dados lidos por script (`tools/audit/audit_counts.cjs`): 422 missões, 83 NPCs, 83 itens, 136 conquistas, 17 árvores, 5 x 991 chaves | executado |
-| Auditoria de assets ausentes do original (`audit_missing_assets.py`): 1343 referências, 64 ausentes | executado |
-| Testes de unidade do original (Node): 39 dos 66 arquivos rodaram antes do limite de tempo, todos passaram (1142 verificações); 3 falharam só por falta de `npm install` | parcial (suíte completa não terminou neste ambiente) |
-| Integridade do protótipo: hashes de `main.gd`, `project.godot`, `Main.tscn`, `i18n.json` e contagem de `assets/` iguais ao upload | passou |
+| Importar o projeto sem cache | passou, 0 erros/avisos |
+| Suíte completa | **46 testes, 349 verificações, 0 falhas**, sem objetos vazados |
+| Teste de mutação da política (áudio fora do ledger; arquivo extra numa pasta; "Troll Face" num texto; GDScript sem tipo) | os 4 **falharam como deveriam**; o estado limpo voltou a passar |
+| Export de debug Linux (executável de 78 MB) | gerado; **abriu e rodou 150 quadros sem erros** |
+| Export de debug Windows (`.exe` de 106 MB) | gerado; **não executado** (sem Windows aqui) |
+| Conteúdo do pacote exportado (`.pck` aberto pela engine) | `i18n.json` presente (991 chaves pt), avatar carrega; **`tests/`, `tools/`, `docs/` ausentes** |
+| Entrega parcial aplicada sobre a entrega da Fase 0 (simulação do que você fará) | ver `reports/FASE_01.md` |
 
-Não testado: aparência, desempenho real, mouse/toque/teclado, export.
+Não testado: aparência, FPS real, teclado/mouse/controle físicos, Windows em execução, macOS.
+
+### Fase 0 (histórico)
+
+Importação do protótipo, `--check-only`, execução e fumaça de todas as telas: passaram (0 erros). Auditoria do original por scripts (`tools/audit/`): 422 missões, 83 NPCs, 83 itens, 136 conquistas, 17 árvores, 991 chaves x 5 idiomas.
