@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FighterDef" format=3]
+
+[ext_resource type="Script" path="res://data/combat/fighter_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"ice_dragon"
+display_name = "Dragão do Gelo"
+draw_width = 250.0
+speed = 4.0
+dash_speed = 14.0
+flash_damage = 13.0
+strong_damage = 24.0
+ultimate_damage = 40.0
+max_health = 160.0
+has_phases = true
+status_duration_mult = 0.5
+status_immunities = Array[StringName]([&"freeze"])
+status_procs = Array[Dictionary]([{"chance": 0.35, "kind": &"freeze", "on": [&"strong"], "time": 2.8}, {"chance": 1.0, "kind": &"freeze", "on": [&"ultimate"], "time": 3.2}])
+ult_effect_ratio = 0.9
+charge_style = &"shake"

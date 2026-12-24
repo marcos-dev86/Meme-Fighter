@@ -48,6 +48,7 @@ const FIGHTER_NAMES := {
 }
 const STAGE_COUNT := 13
 const STAGE_NAMES := ["Montanhas", "Vila", "Rio Outonal", "Vulcão", "Neve", "Trevas", "Ilha Misteriosa", "Cassino", "Floresta", "Acampamento", "Praia", "Caverna", "Mar Aberto"]
+const BATTLE_SCENE: PackedScene = preload("res://screens/battle/battle_screen.tscn")
 const SAMPLE_ITEMS := ["w_sword", "banana", "pot_r_m", "w_shield", "mushroom", "w_hammer", "cherries", "w_dagger"]
 const PROFILE_AVATAR_PRICES := {
 	"dogge": 0, "gadigago": 0, "orc": 25, "soldier": 25, "dogking": 30, "tank": 25,
@@ -115,7 +116,12 @@ var extra_slots := 0
 var new_world_mode := false
 var new_world_name := "Meu Mundo"
 var world_pause := false
-var battle_pause := false
+## Luta pedida pela tela atual (nula: Versus com as escolhas atuais) e a tela em andamento.
+var pending_setup: BattleSetup = null
+var battle_screen: BattleScreen = null
+var versus_offer: Array[StringName] = []
+var versus_picks: Array[StringName] = []
+var versus_rerolled := false
 var tutorial_step := 0
 var ending_step := 0
 var cutscene_step := 0
@@ -130,7 +136,6 @@ var versus_armed := false
 var versus_locked_p1 := "dogge"
 var selected_inventory := "w_sword"
 var selected_skill := 0
-var chosen_items := [true, true, false, false]
 var options_values := {
 	"master": 1.0, "music": 0.8, "ambient": 0.7, "sfx": 0.9,
 	"fullscreen": false, "vsync": true,
@@ -159,9 +164,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key := key_event.keycode
 	if key == KEY_ESCAPE:
 		if page == "battle":
-			_toggle_pause(true)
+			return # A própria tela de luta cuida da pausa.
 		elif page == "world":
-			_toggle_pause(false)
+			_toggle_pause()
 		elif page != "home":
 			_go_back()
 		else:
@@ -225,6 +230,10 @@ func _t(key: String, replacements: Dictionary = {}) -> String:
 	return value
 
 func _render() -> void:
+	# A luta continua viva quando a janela muda de tamanho.
+	if page == "battle" and battle_screen != null and battle_screen.get_parent() == self:
+		return
+	battle_screen = null
 	for child: Node in get_children():
 		remove_child(child)
 		child.queue_free()
@@ -233,8 +242,7 @@ func _render() -> void:
 		call_deferred("_focus_first_control")
 		return
 	if page == "battle":
-		_draw_battle()
-		call_deferred("_focus_first_control")
+		_open_battle()
 		return
 	if page == "ending":
 		_draw_ending()
@@ -473,53 +481,41 @@ func _refresh_button_feedback(button: Button) -> void:
 		return
 	button.set_meta("mf_feedback_active", is_active)
 
-	var loop_tween := button.get_meta("mf_feedback_tween", null) as Tween
+	var loop_tween := (button.get_meta("mf_feedback_tween") if button.has_meta("mf_feedback_tween") else null) as Tween
 	if loop_tween != null and loop_tween.is_running():
 		loop_tween.kill()
 	button.remove_meta("mf_feedback_tween")
 
-	var settle_tween := button.get_meta("mf_feedback_settle_tween", null) as Tween
+	var settle_tween := (button.get_meta("mf_feedback_settle_tween") if button.has_meta("mf_feedback_settle_tween") else null) as Tween
 	if settle_tween != null and settle_tween.is_running():
 		settle_tween.kill()
 	button.remove_meta("mf_feedback_settle_tween")
 
+	# offset_transform só move o desenho: o container continua dono da posição do botão.
+	# (Guardar "position" antes do layout assentar jogava o botão focado para fora da tela.)
+	button.offset_transform_enabled = true
+	button.offset_transform_pivot_ratio = Vector2(0.5, 0.5)
 	if is_active:
-		var base_position: Vector2
-		if button.has_meta("mf_feedback_base_position"):
-			base_position = button.get_meta("mf_feedback_base_position")
-		else:
-			base_position = button.position
-			button.set_meta("mf_feedback_base_position", base_position)
-		button.pivot_offset = button.size * 0.5
-
 		var tween := button.create_tween()
 		tween.set_loops()
 		tween.set_parallel(true)
-		tween.tween_property(button, "position", base_position + Vector2(0.0, -7.0), 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		tween.tween_property(button, "scale", Vector2(1.045, 1.045), 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween.tween_property(button, "offset_transform_position", Vector2(0.0, -7.0), 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween.tween_property(button, "offset_transform_scale", Vector2(1.045, 1.045), 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		tween.set_parallel(false)
-		tween.tween_property(button, "position", base_position + Vector2(0.0, -10.0), 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tween.tween_property(button, "offset_transform_position", Vector2(0.0, -10.0), 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		tween.set_parallel(true)
-		tween.tween_property(button, "scale", Vector2(1.06, 1.06), 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tween.tween_property(button, "offset_transform_scale", Vector2(1.06, 1.06), 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		tween.set_parallel(false)
-		tween.tween_property(button, "position", base_position + Vector2(0.0, -7.0), 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tween.tween_property(button, "offset_transform_position", Vector2(0.0, -7.0), 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		tween.set_parallel(true)
-		tween.tween_property(button, "scale", Vector2(1.045, 1.045), 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tween.tween_property(button, "offset_transform_scale", Vector2(1.045, 1.045), 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		button.set_meta("mf_feedback_tween", tween)
 	else:
-		if not button.has_meta("mf_feedback_base_position"):
-			return
-		var base_position: Vector2 = button.get_meta("mf_feedback_base_position")
 		var tween := button.create_tween()
 		tween.set_parallel(true)
-		tween.tween_property(button, "position", base_position, 0.14).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-		tween.tween_property(button, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tween.tween_property(button, "offset_transform_position", Vector2.ZERO, 0.14).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tween.tween_property(button, "offset_transform_scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		button.set_meta("mf_feedback_settle_tween", tween)
-		tween.finished.connect(func() -> void:
-			if is_instance_valid(button) and not bool(button.get_meta("mf_feedback_active", false)):
-				button.remove_meta("mf_feedback_base_position")
-				button.remove_meta("mf_feedback_settle_tween")
-		)
 
 func _hbox(parent: Control, gap: int = 10) -> HBoxContainer:
 	var row := HBoxContainer.new()
@@ -620,7 +616,6 @@ func _go_back() -> void:
 	elif not navigation_stack.is_empty():
 		page = navigation_stack.pop_back()
 		world_pause = false
-		battle_pause = false
 	else:
 		page = "home"
 	_render()
@@ -632,7 +627,6 @@ func _goto(target: String) -> void:
 		navigation_stack.append(page)
 	page = target
 	world_pause = false
-	battle_pause = false
 	if target == "options": option_page = "hub"
 	if target == "status": status_page = "hub"
 	if target == "versus":
@@ -736,13 +730,28 @@ func _prepare_versus_cursor() -> void:
 	if not available.has(versus_cursor):
 		versus_cursor = available[0]
 
-func _toggle_item(index: int) -> void:
-	chosen_items[index] = not chosen_items[index]
+func _toggle_item(id: StringName) -> void:
+	if versus_picks.has(id):
+		versus_picks.erase(id)
+	elif versus_picks.size() < ItemTable.PICK_COUNT:
+		versus_picks.append(id)
 	_render()
 
-func _clear_items() -> void:
-	chosen_items = [false, false, false, false]
+func _draw_item_offer() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	versus_offer = BattleItems.draw_offer(rng)
+	versus_picks.clear()
+
+func _reroll_items() -> void:
+	versus_rerolled = true
+	_draw_item_offer()
 	_render()
+
+func _open_item_step() -> void:
+	versus_rerolled = false
+	_draw_item_offer()
+	_set_and_render("versus_step", "items")
 
 func _tutorial_previous() -> void:
 	tutorial_step = max(0, tutorial_step - 1)
@@ -755,20 +764,12 @@ func _tutorial_next() -> void:
 		tutorial_step += 1
 		_render()
 
-func _toggle_pause(is_battle: bool) -> void:
-	if is_battle:
-		if not battle_pause:
-			ProfileData.add_stat("pauses", 1)
-		battle_pause = not battle_pause
-	else:
-		world_pause = not world_pause
+func _toggle_pause() -> void:
+	world_pause = not world_pause
 	_render()
 
-func _pause_resume(is_battle: bool) -> void:
-	if is_battle:
-		battle_pause = false
-	else:
-		world_pause = false
+func _pause_resume() -> void:
+	world_pause = false
 	_render()
 
 func _advance_ending() -> void:
@@ -857,23 +858,16 @@ func _draw_options(parent: VBoxContainer) -> void:
 				_add_toggle(content, _t(entry[0]), entry[1])
 			var combo := _hbox(content, 8)
 			_label(combo, _t("opt_combo_fx"), 11, GOLD_LIGHT)
-			var preset := int(options_values.get("combo_preset", 1))
-			_button(combo, ["OFF", "1", "2", "3"][clampi(preset, 0, 3)], func(): _set_option_and_render("combo_preset", (preset + 1) % 4), "ghost", 72, 32)
+			var preset := int(options_values.get("combo_preset", ComboManager.DEFAULT_PRESET))
+			var preset_name := _t("combo_preset_%d" % preset) if preset > ComboManager.OFF else "OFF"
+			_button(combo, preset_name, func(): _set_option_and_render("combo_preset", ComboManager.next_preset(preset)), "ghost", 250, 32)
 		"video":
 			_label(content, _t("opt_video_note"), 10, Color(0.82, 0.85, 0.92))
 			_add_toggle(content, _t("opt_fullscreen"), "fullscreen")
 			_add_toggle(content, _t("opt_vsync"), "vsync")
 			_add_toggle(content, _t("opt_perf_meter"), "show_fps")
 		"controls":
-			_label(content, "JOGADOR 1 · TECLADO", 12, GOLD)
-			_label(content, "Movimento: A / D   ·   Pulo: W ou ESPAÇO", 11, Color.WHITE)
-			_label(content, "Ataque leve: J   ·   Forte: K   ·   Especial: L", 11, Color.WHITE)
-			_label(content, "Bloqueio: U   ·   Carga: I   ·   Dash: SHIFT   ·   Item: O", 11, Color.WHITE)
-			_label(content, "JOGADOR 2 · TECLADO", 12, GOLD)
-			_label(content, "Movimento: SETAS   ·   Pulo: ↑", 11, Color.WHITE)
-			_label(content, "Ataque leve / forte / especial: NUM 1 / 2 / 3", 11, Color.WHITE)
-			_label(content, "Bloqueio / carga / dash / item: NUM 4 / 5 / 6 / 7", 11, Color.WHITE)
-			_label(content, "Interagir: E   ·   Pausar: ESC   ·   Desempenho: F3", 11, GOLD_LIGHT)
+			_draw_key_map(content)
 		"language":
 			var grid := GridContainer.new()
 			grid.columns = 2
@@ -1007,7 +1001,7 @@ func _draw_versus(parent: VBoxContainer) -> void:
 		"difficulty":
 			_title(parent, _t("difficulty_title"))
 			var choices := _hbox(parent, 8)
-			for difficulty: String in ["easy", "medium", "hard", "hardcore"]:
+			for difficulty: String in ["beginner", "easy", "medium", "hard", "hardcore"]:
 				_button(choices, _t("difficulty_" + difficulty), func(): _set_option_and_render("difficulty", difficulty), "primary" if options_values.get("difficulty", "medium") == difficulty else "ghost", 145, 42)
 			_button(parent, _t("versus_next_diff"), func(): _set_and_render("versus_step", "characters"))
 		"characters":
@@ -1027,24 +1021,25 @@ func _draw_versus(parent: VBoxContainer) -> void:
 				var cell := _make_mini_card(grid, 175, 115)
 				_image(cell, "res://assets/legacy-art/stages/stage%d.webp" % idx, 155, 76)
 				_button(cell, _t("stage_name_%d" % idx) if _has_key("stage_name_%d" % idx) else STAGE_NAMES[idx - 1], func(): _set_and_render("selected_stage", idx), "primary" if idx == selected_stage else "ghost", 155, 31)
-			_button(parent, _t("versus_next"), func(): _set_and_render("versus_step", "items"))
+			_button(parent, _t("versus_next"), func(): _open_item_step())
 		"items":
-			_title(parent, _t("versus_items_title"), 19)
-			_label(parent, _t("versus_items_note"), 11, Color(0.82, 0.86, 1.0), true)
-			var grid := GridContainer.new()
-			grid.columns = 4
-			grid.add_theme_constant_override("h_separation", 10)
-			parent.add_child(grid)
-			for idx in range(SAMPLE_ITEMS.size()):
-				var row := _make_mini_card(grid, 135, 108)
-				var item: String = str(SAMPLE_ITEMS[idx])
-				var icon_path := "res://assets/items/%s.png" % item
-				if not ResourceLoader.exists(icon_path): icon_path = "res://assets/icons/%s.png" % item
-				_image(row, icon_path, 48, 48)
-				_button(row, item.to_upper(), func(): _toggle_item(idx % chosen_items.size()), "primary" if chosen_items[idx % chosen_items.size()] else "ghost", 118, 30)
-			var actions := _hbox(parent, 12)
-			_button(actions, _t("versus_items_none"), func(): _clear_items(), "ghost", 190, 38)
-			_button(actions, _t("versus_start"), func(): _goto("battle"), "primary", 190, 42)
+			_draw_versus_items(parent)
+
+func _draw_versus_items(parent: VBoxContainer) -> void:
+	if versus_offer.is_empty():
+		_draw_item_offer()
+	_title(parent, _t("versus_items_title"), 19)
+	_label(parent, _t("versus_items_note"), 11, Color(0.82, 0.86, 1.0), true)
+	var row := _hbox(parent, 10)
+	for id: StringName in versus_offer:
+		var card := _make_mini_card(row, 170, 120)
+		_image(card, ItemTable.icon_path(id), 48, 48)
+		_button(card, ItemTable.display_name(id, lang), func(): _toggle_item(id), "primary" if versus_picks.has(id) else "ghost", 160, 34)
+	var actions := _hbox(parent, 12)
+	if not versus_rerolled:
+		_button(actions, _t("versus_items_reroll"), func(): _reroll_items(), "ghost", 190, 38)
+	_button(actions, _t("versus_items_none"), func(): _start_versus(false), "ghost", 190, 38)
+	_button(actions, _t("versus_start"), func(): _start_versus(true), "primary", 190, 42)
 
 func _draw_fighter_select(parent: VBoxContainer) -> void:
 	var title_text := _t("vs_pick_p1") if versus_pick_side == 1 else (_t("vs_pick_cpu") if versus_mode == "cpu" else _t("vs_pick_p2"))
@@ -1212,9 +1207,27 @@ func _draw_inventory(parent: VBoxContainer) -> void:
 
 func _draw_missions(parent: VBoxContainer) -> void:
 	_title(parent, _t("missions_title"), 21)
-	var panel := _make_panel(parent, PANEL, Color(1, 0.843, 0, 0.4), 14)
-	_image(panel, "res://assets/icons/scroll.png", 52, 52)
-	_label(panel, _t("prototype_pending"), 12, Color(0.88, 0.90, 0.96), true)
+	var rival := _hbox(parent, 10)
+	_image(rival, _fighter_asset_path("gadigago", "portrait"), 48, 56)
+	_button(rival, _t("rival_challenge_button"), func(): _start_rival(), "primary", 260, 42)
+	var scroll := ScrollContainer.new()
+	scroll.follow_focus = true
+	scroll.custom_minimum_size = Vector2(0, 340)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(scroll)
+	var grid := GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 9)
+	grid.add_theme_constant_override("v_separation", 9)
+	scroll.add_child(grid)
+	var beaten: Array = (ProfileData.get_value("sets") as Dictionary).get("bosses", [])
+	for boss: Dictionary in BossTable.BOSSES:
+		var id := str(boss["id"])
+		var cell := _make_mini_card(grid, 172, 138)
+		_image(cell, _fighter_asset_path(str(boss["fighter"]), "portrait"), 64, 72)
+		_label(cell, ("✔ " if beaten.has(id) else "") + str(boss["name"]), 10, GOLD_LIGHT, true)
+		_button(cell, _t("boss_challenge"), func(): _start_boss(id), "ghost", 156, 30)
 
 
 func _draw_progress(parent: VBoxContainer) -> void:
@@ -1288,7 +1301,10 @@ func _draw_tower(parent: VBoxContainer) -> void:
 	_title(panel, "%s: %d" % [_t("tower_best"), ProfileData.get_stat("tower_best")], 15, GOLD)
 	if ProfileData.get_stat("tower_best") <= 0:
 		_label(panel, _t("tower_no_runs"), 10, Color(0.82, 0.85, 0.92), true)
-	_label(panel, _t("prototype_pending"), 10, Color(0.82, 0.85, 0.92), true)
+	_button(panel, "%s 1" % _t("tower_start"), func(): _start_tower(1), "primary", 280, 44)
+	var checkpoint := ProfileData.get_stat("tower_best") / 10 * 10 + 1
+	if checkpoint > 1:
+		_button(panel, "%s %d" % [_t("tower_checkpoint"), checkpoint], func(): _start_tower(checkpoint), "ghost", 280, 40)
 
 
 func _draw_profile(parent: VBoxContainer) -> void:
@@ -1879,8 +1895,12 @@ func _draw_controls(parent: VBoxContainer) -> void:
 	var panel := _make_panel(parent, Color(0.04, 0.04, 0.09, 0.82), Color(1, 0.843, 0, 0.6), 22)
 	_title(panel, _t("controls_title"), 19)
 	_label(panel, _t("controls_world"), 14, Color.WHITE)
-	_label(panel, _t("controls_battle"), 14, Color.WHITE)
-	_label(panel, _t("controls_shield"), 14, Color.WHITE)
+	_draw_key_map(panel)
+
+func _draw_key_map(parent: Control) -> void:
+	for section: String in ["solo", "p1", "p2", "pad"]:
+		_label(parent, _t("keys_%s_title" % section), 12, GOLD)
+		_label(parent, _t("keys_%s" % section), 11, Color.WHITE)
 
 func _draw_tutorial(parent: VBoxContainer) -> void:
 	var total := 10
@@ -1922,10 +1942,10 @@ func _draw_world() -> void:
 	_draw_stage_background(2)
 	_add_world_hud()
 	_image(self, "res://assets/avatars/%s.png" % selected_character, 130, 130).position = Vector2(get_viewport_rect().size.x * 0.43, get_viewport_rect().size.y * 0.58)
-	var pause := _button(self, "Ⅱ", func(): _toggle_pause(false), "ghost", 64, 48)
+	var pause := _button(self, "Ⅱ", func(): _toggle_pause(), "ghost", 64, 48)
 	pause.position = Vector2(get_viewport_rect().size.x - 92, 20)
 	if world_pause:
-		_draw_pause_overlay(false)
+		_draw_pause_overlay()
 
 func _add_world_hud() -> void:
 	var size := get_viewport_rect().size
@@ -1974,7 +1994,7 @@ func _draw_stage_background(index: int) -> void:
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dim)
 
-func _draw_pause_overlay(from_battle: bool) -> void:
+func _draw_pause_overlay() -> void:
 	var size := get_viewport_rect().size
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.58)
@@ -2001,52 +2021,98 @@ func _draw_pause_overlay(from_battle: bool) -> void:
 	col.add_theme_constant_override("separation", 8)
 	panel.add_child(col)
 	_title(col, _t("pause_title"), 20)
-	_button(col, _t("pause_resume"), func(): _pause_resume(from_battle))
+	_button(col, _t("pause_resume"), func(): _pause_resume())
 	_button(col, _t("pause_options"), func(): _goto("options"), "ghost")
 	_button(col, _t("pause_inventory"), func(): _goto("inventory"), "ghost")
 	_button(col, _t("pause_missions"), func(): _goto("missions"), "ghost")
 	_button(col, _t("pause_save"), func(): _goto("slots"), "ghost")
 	_button(col, _t("pause_save_exit"), func(): _goto("home"), "danger")
 
-func _draw_battle() -> void:
-	_draw_stage_background(selected_stage)
-	var size := get_viewport_rect().size
-	var top := PanelContainer.new()
-	top.anchor_left = 0.07
-	top.anchor_right = 0.93
-	top.anchor_top = 0.025
-	top.anchor_bottom = 0.22
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.015, 0.02, 0.06, 0.82)
-	sb.border_color = Color(1, 0.843, 0, 0.42)
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(12)
-	top.add_theme_stylebox_override("panel", sb)
-	add_child(top)
-	var row := _hbox(top, 22)
-	_battle_side(row, selected_character, "JOGADOR 1", 0.72)
-	var center := VBoxContainer.new()
-	center.alignment = BoxContainer.ALIGNMENT_CENTER
-	center.custom_minimum_size = Vector2(150, 0)
-	row.add_child(center)
-	_title(center, _t("battle_round") + " 1", 17)
-	_label(center, "VS", 18, GOLD, true)
-	_battle_side(row, rival_character, "CPU" if versus_mode == "cpu" else "JOGADOR 2", 0.66)
-	_image(self, _fighter_asset_path(selected_character, "idle"), 220, 250).position = Vector2(size.x * 0.21, size.y * 0.43)
-	_image(self, _fighter_asset_path(rival_character, "idle"), 220, 250).position = Vector2(size.x * 0.62, size.y * 0.43)
-	var pause := _button(self, "Ⅱ", func(): _toggle_pause(true), "ghost", 60, 44)
-	pause.position = Vector2(size.x - 82, 20)
-	if battle_pause:
-		_draw_pause_overlay(true)
+func _start_versus(with_items: bool) -> void:
+	var difficulty := StringName(str(options_values.get("difficulty", "medium")))
+	var setup := BattleModes.versus(StringName(selected_character), StringName(rival_character), selected_stage, training_mode or versus_mode == "cpu", difficulty)
+	setup.training = training_mode
+	if with_items and not versus_picks.is_empty():
+		var rng := RandomNumberGenerator.new()
+		rng.randomize()
+		setup.player_items = versus_picks.duplicate()
+		setup.opponent_items = BattleItems.draw_offer(rng, ItemTable.PICK_COUNT)
+	_start_battle(setup)
 
-func _battle_side(parent: Control, fighter: String, title: String, health: float) -> void:
-	var side := VBoxContainer.new()
-	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	side.add_theme_constant_override("separation", 4)
-	parent.add_child(side)
-	_label(side, title + " · " + FIGHTER_NAMES.get(fighter, fighter.to_upper()), 13, GOLD, true)
-	_progress(side, "HP", health, Color(0.93, 0.20, 0.18))
-	_progress(side, "ENERGIA", 0.45, GOLD)
+func _start_battle(setup: BattleSetup) -> void:
+	if setup == null:
+		return
+	pending_setup = setup
+	battle_screen = null
+	_goto("battle")
+
+func _open_battle() -> void:
+	if pending_setup == null:
+		var cpu := training_mode or versus_mode == "cpu"
+		pending_setup = BattleModes.versus(StringName(selected_character), StringName(rival_character), selected_stage, cpu, StringName(str(options_values.get("difficulty", "medium"))))
+		pending_setup.training = training_mode
+	var setup := pending_setup
+	var names: Array[String] = [
+		str(FIGHTER_NAMES.get(String(setup.player_id), CombatLibrary.fighter(setup.player_id).display_name)),
+		str(FIGHTER_NAMES.get(String(setup.opponent_id), CombatLibrary.fighter(setup.opponent_id).display_name)),
+	]
+	battle_screen = BATTLE_SCENE.instantiate() as BattleScreen
+	battle_screen.configure(setup, _t, lang, names)
+	battle_screen.paused.connect(_on_battle_paused)
+	battle_screen.finished.connect(_on_battle_finished, CONNECT_DEFERRED)
+	add_child(battle_screen)
+
+func _on_battle_paused() -> void:
+	ProfileData.add_stat("pauses", 1)
+
+func _on_battle_finished(action: StringName) -> void:
+	if battle_screen == null:
+		return
+	var setup := pending_setup
+	if action == &"rematch":
+		_replace_battle(setup)
+		return
+	if action == &"next_floor":
+		var health := minf(1.0, maxf(0.35, battle_screen.player_health_ratio() + 0.35))
+		var next := BattleModes.tower(setup.player_id, setup.floor_number + 1, ProfileData.get_stat("level"), ProfileData.get_stat("rival_wins"))
+		next.player_hp_ratio = health
+		_replace_battle(next)
+		return
+	var destination := "versus"
+	if setup.kind == BattleSetup.TOWER:
+		destination = "tower"
+	elif setup.kind == BattleSetup.BOSS or setup.kind == BattleSetup.RIVAL:
+		destination = "missions"
+	_leave_battle(destination)
+
+func _replace_battle(setup: BattleSetup) -> void:
+	pending_setup = setup
+	battle_screen = null
+	_render()
+
+## Volta sem deixar a luta no histórico do botão "voltar".
+func _leave_battle(destination: String) -> void:
+	pending_setup = null
+	battle_screen = null
+	if not navigation_stack.is_empty() and navigation_stack.back() == destination:
+		navigation_stack.pop_back()
+	page = destination
+	if destination == "versus":
+		versus_step = "characters" if training_mode else "mode"
+		versus_pick_side = 1
+		versus_cursor = selected_character
+		versus_armed = false
+		_prepare_versus_cursor()
+	_render()
+
+func _start_tower(floor_number: int) -> void:
+	_start_battle(BattleModes.tower(StringName(selected_character), floor_number, ProfileData.get_stat("level"), ProfileData.get_stat("rival_wins")))
+
+func _start_boss(boss_id: String) -> void:
+	_start_battle(BattleModes.boss(StringName(selected_character), boss_id))
+
+func _start_rival() -> void:
+	_start_battle(BattleModes.rival(StringName(selected_character), ProfileData.get_stat("level"), ProfileData.get_stat("rival_wins")))
 
 func _draw_ending() -> void:
 	_draw_stage_background(1 if ending_step % 2 == 0 else 2)

@@ -9,7 +9,7 @@ const ALLOWED_STATUS: Array[String] = ["autoral-confirmado", "audio-a-revisar", 
 func test_every_asset_folder_is_in_the_ledger() -> void:
 	var rows: Dictionary = _parse_ledger()
 	check(not rows.is_empty(), "ledger tem linhas de tabela")
-	for folder in DirAccess.get_directories_at(ASSETS_ROOT):
+	for folder: String in DirAccess.get_directories_at(ASSETS_ROOT):
 		check(rows.has(folder), "pasta assets/%s está no ledger" % folder)
 	check(DirAccess.get_files_at(ASSETS_ROOT).is_empty(), "nenhum arquivo solto em assets/")
 
@@ -31,7 +31,7 @@ func test_asset_statuses_are_allowed() -> void:
 
 func _parse_ledger() -> Dictionary:
 	var rows: Dictionary = {}
-	for line in FileAccess.get_file_as_string(LEDGER_PATH).split("\n"):
+	for line: String in FileAccess.get_file_as_string(LEDGER_PATH).split("\n"):
 		if not line.begins_with("| `assets/"):
 			continue
 		var cells: PackedStringArray = line.split("|")
@@ -43,9 +43,9 @@ func _parse_ledger() -> Dictionary:
 
 func _count_assets(path: String) -> int:
 	var total := 0
-	for file_name in DirAccess.get_files_at(path):
+	for file_name: String in DirAccess.get_files_at(path):
 		if not file_name.ends_with(".import"):
 			total += 1
-	for sub in DirAccess.get_directories_at(path):
+	for sub: String in DirAccess.get_directories_at(path):
 		total += _count_assets("%s/%s" % [path, sub])
 	return total

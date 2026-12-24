@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FighterDef" format=3]
+
+[ext_resource type="Script" path="res://data/combat/fighter_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"sahur_evil"
+display_name = "Sahur Evil"
+draw_width = 161.0
+speed = 5.2
+dash_speed = 19.0
+flash_damage = 12.0
+strong_damage = 22.0
+ultimate_damage = 40.0
+max_health = 105.0
+has_phases = true
+status_duration_mult = 0.6
+status_immunities = Array[StringName]([&"burn"])
+status_procs = Array[Dictionary]([{"chance": 0.3, "kind": &"poison", "on": [&"flash"], "time": 6.0}, {"chance": 0.3, "kind": &"burn", "on": [&"strong"], "time": 4.0}, {"chance": 1.0, "kind": &"burn", "on": [&"ultimate"], "time": 6.0}])
+ult_effect_ratio = 1.4
+charge_style = &"crouch"

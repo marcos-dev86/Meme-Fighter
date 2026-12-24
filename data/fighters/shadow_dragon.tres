@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FighterDef" format=3]
+
+[ext_resource type="Script" path="res://data/combat/fighter_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"shadow_dragon"
+display_name = "Dragão Sombrio"
+draw_width = 400.0
+speed = 3.8
+dash_speed = 13.0
+flash_damage = 15.0
+strong_damage = 27.0
+ultimate_damage = 46.0
+max_health = 190.0
+has_phases = true
+status_duration_mult = 0.4
+status_immunities = Array[StringName]([&"burn"])
+status_procs = Array[Dictionary]([{"chance": 0.3, "kind": &"burn", "on": [&"flash"], "time": 4.5}, {"chance": 0.22, "kind": &"stun", "on": [&"strong"], "time": 1.0}, {"chance": 1.0, "kind": &"burn", "on": [&"ultimate"], "time": 6.0}])
+ult_effect_ratio = 0.5
+charge_style = &"crouch"

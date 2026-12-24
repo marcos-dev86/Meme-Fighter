@@ -2,6 +2,7 @@ extends TestCase
 ## Garantias da entrega PC: sprites reais de lutadores e ausência de HUDs virtuais.
 
 const MAIN_PATH := "res://scripts/main.gd"
+const SPRITES_PATH := "res://fighting/view/fighter_sprites.gd"
 const FIGHTERS := [
 	"dogge", "gadigago", "orc", "soldier", "dogking", "tank", "ninja", "poseidon",
 	"mystic", "green_dragon", "ice_dragon", "shadow_dragon", "troll_face", "cara_tranquilo",
@@ -29,12 +30,13 @@ func test_game_screens_do_not_create_virtual_combat_buttons() -> void:
 	check(not source.contains("_add_virtual_controls"), "sem gerador de controles virtuais")
 	check(not source.contains("TouchScreenButton"), "sem TouchScreenButton no HUD PC")
 	check(not source.contains("func _draw_controls_edit"), "editor de D-pad touch não faz parte da versão PC")
-	check(source.contains('_fighter_asset_path(selected_character, "idle")'), "combate usa sprite idle real do lutador")
+	check(FileAccess.get_file_as_string(SPRITES_PATH).contains('texture(id, "idle")'), "combate usa sprite idle real do lutador")
 
 func test_character_selection_uses_supplied_portrait_art() -> void:
 	var source := FileAccess.get_file_as_string(MAIN_PATH)
 	check(source.contains('_fighter_asset_path(versus_cursor, "portrait")'), "prévia usa retrato autoral do lutador")
-	check(source.contains('_fighter_asset_path(selected_character, "idle")'), "combate usa animação/pose original do personagem")
+	check(source.contains('battle_screen.tscn'), "o menu abre a arena de combate")
+	check(FileAccess.get_file_as_string(SPRITES_PATH).contains('const ROOT := "res://assets/sprites-v2"'), "combate usa animação/pose original do personagem")
 	check(source.contains("achievement_catalog.size()"), "perfil usa o catálogo de metadados para o total de conquistas")
 
 func test_pc_menus_use_animated_focus_without_white_outline() -> void:

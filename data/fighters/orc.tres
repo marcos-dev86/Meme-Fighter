@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FighterDef" format=3]
+
+[ext_resource type="Script" path="res://data/combat/fighter_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"orc"
+display_name = "Orc"
+draw_width = 170.0
+speed = 3.2
+dash_speed = 11.0
+flash_damage = 7.0
+strong_damage = 13.0
+ultimate_damage = 24.0
+max_health = 85.0
+has_phases = false
+status_duration_mult = 1.0
+ult_effect_ratio = 0.85
+charge_style = &"expand"

@@ -35,9 +35,21 @@ O teste `tests/data/test_assets_ledger.gd` confere que todas as pastas de assets
 | `assets/sea/` | 52 | autoral-confirmado | Conteúdo visual/sonoro de interface informado pelo desenvolvedor como criado por ele manualmente ou por scripts e enviado no pacote assets.zip. |
 | `assets/skins-v2/` | 104 | autoral-confirmado | Conteúdo visual/sonoro de interface informado pelo desenvolvedor como criado por ele manualmente ou por scripts e enviado no pacote assets.zip. |
 | `assets/sprites-v2/` | 385 | autoral-confirmado | Conteúdo visual/sonoro de interface informado pelo desenvolvedor como criado por ele manualmente ou por scripts e enviado no pacote assets.zip. |
+| `assets/stages/` | 35 | autoral-confirmado | Cenários das arenas (com variações de entardecer e noite), mesmos arquivos do protótipo, gerados por script do autor. Usados pelo combate. |
 | `assets/textures/` | 23 | autoral-confirmado | Conteúdo visual/sonoro de interface informado pelo desenvolvedor como criado por ele manualmente ou por scripts e enviado no pacote assets.zip. |
 | `assets/ui/` | 9 | autoral-confirmado | Conteúdo visual/sonoro de interface informado pelo desenvolvedor como criado por ele manualmente ou por scripts e enviado no pacote assets.zip. |
 
 ## Observação sobre áudio
 
 O pacote contém 74 arquivos em `assets/audio/`. Eles foram mantidos nesta etapa, pois não há evidência suficiente neste ambiente para determinar individualmente quais têm licença autorizada ou não. A revisão e eventual remoção devem considerar cada arquivo, sua fonte e os termos de uso aplicáveis.
+
+### Verificação de metadados (fase do combate, dez/2026)
+
+Nenhum áudio foi removido nem substituído.
+
+- **Kevin MacLeod** (breaktime, comic_hero, goblin_king, move_forward, retrofuture, spy_glass, trapalhoes): os metadados indicam licença Creative Commons Attribution; o crédito já aparece na tela de Créditos.
+- **Tabletop Audio** (forest_day, forest_night, frozen_wastes, ice_cavern, medieval_library, mountain_pass, open_ocean, secret_garden, winter_woods): o site publica as faixas sob CC BY-NC-ND 4.0 (https://tabletopaudio.com/about.html). Permite apenas uso não comercial, com crédito e sem obras derivadas. **Sinalizado para decisão do autor**: hoje não há crédito na tela de Créditos.
+- **Efeitos sonoros** (`assets/audio/sfx/`): sem metadados de origem. **Procedência a confirmar.**
+- **Ambientes** (`assets/audio/ambient/`): o protótipo documenta que foram sintetizados por script próprio (`tools/make_ambient.py`).
+
+O combate usa somente os efeitos sonoros do pacote e, como música, as faixas de Kevin MacLeod.

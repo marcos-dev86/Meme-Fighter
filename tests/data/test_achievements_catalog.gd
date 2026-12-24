@@ -12,7 +12,7 @@ func test_catalog_has_136_complete_unique_definitions() -> void:
 	var entries: Array = parsed.get("achievements", [])
 	check_eq(entries.size(), 136, "catálogo contém 136 conquistas")
 	var ids: Dictionary = {}
-	for entry in entries:
+	for entry: Variant in entries:
 		if not entry is Dictionary:
 			check(false, "cada conquista é um objeto")
 			continue

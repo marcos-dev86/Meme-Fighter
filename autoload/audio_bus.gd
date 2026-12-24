@@ -18,9 +18,9 @@ var _sfx_players: Array[AudioStreamPlayer] = []
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	ensure_buses()
-	for i in 2:
+	for i: int in 2:
 		_music_players.append(_make_player(GameConstants.BUS_MUSIC))
-	for i in SFX_POOL_SIZE:
+	for i: int in SFX_POOL_SIZE:
 		_sfx_players.append(_make_player(GameConstants.BUS_SFX))
 	Settings.changed.connect(_on_setting_changed)
 	Settings.loaded.connect(apply_settings)
@@ -68,7 +68,7 @@ func play_sfx(stream: AudioStream, volume_db: float = 0.0, pitch_scale: float = 
 
 
 func stop_all_sfx() -> void:
-	for player in _sfx_players:
+	for player: AudioStreamPlayer in _sfx_players:
 		player.stop()
 		player.stream = null
 
@@ -88,7 +88,7 @@ func play_music(stream: AudioStream, fade: float = 0.8) -> void:
 func stop_music(fade: float = 0.8) -> void:
 	_cross_fade(_music_players[_active_music], null, fade)
 	if fade <= 0.0:
-		for player in _music_players:
+		for player: AudioStreamPlayer in _music_players:
 			player.stream = null
 
 
@@ -113,7 +113,7 @@ func _cross_fade(from: AudioStreamPlayer, to: AudioStreamPlayer, fade: float) ->
 
 
 func _free_sfx_player() -> AudioStreamPlayer:
-	for player in _sfx_players:
+	for player: AudioStreamPlayer in _sfx_players:
 		if not player.playing:
 			return player
 	return _sfx_players[0]

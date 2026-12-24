@@ -64,13 +64,13 @@ static func format_stats(fps: float, avg_ms: float, worst_ms: float, nodes: int,
 
 func _average_ms() -> float:
 	var total: float = 0.0
-	for value in _frame_ms:
+	for value: float in _frame_ms:
 		total += value
 	return total / float(HISTORY_SIZE)
 
 
 func _worst_ms() -> float:
 	var worst: float = 0.0
-	for value in _frame_ms:
+	for value: float in _frame_ms:
 		worst = maxf(worst, value)
 	return worst

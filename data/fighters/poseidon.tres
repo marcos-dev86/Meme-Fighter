@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FighterDef" format=3]
+
+[ext_resource type="Script" path="res://data/combat/fighter_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"poseidon"
+display_name = "Kuroshio"
+draw_width = 160.0
+speed = 4.6
+dash_speed = 18.0
+flash_damage = 12.0
+strong_damage = 21.0
+ultimate_damage = 38.0
+max_health = 150.0
+has_phases = true
+status_duration_mult = 0.5
+status_immunities = Array[StringName]([&"freeze"])
+status_procs = Array[Dictionary]([{"chance": 0.2, "kind": &"stun", "on": [&"strong"], "time": 0.9}, {"chance": 0.5, "kind": &"stun", "on": [&"ultimate"], "time": 1.2}])
+ult_effect_ratio = 1.5
+charge_style = &"rise"

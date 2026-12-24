@@ -1019,7 +1019,18 @@
       "opt_video_note": "Ajustes de exibição para PC. As alterações de tela cheia e V-Sync são aplicadas imediatamente.",
       "profile_achievement_highlights": "CONQUISTAS EM DESTAQUE",
       "profile_achievement_all": "VER TODAS",
-      "profile_achievement_empty": "Desbloqueie conquistas para exibir seus destaques aqui."
+      "profile_achievement_empty": "Desbloqueie conquistas para exibir seus destaques aqui.",
+      "rival_challenge_button": "REVANCHE DO RIVAL",
+      "keys_solo_title": "1 JOGADOR (VS CPU, TORRE, CHEFES)",
+      "keys_solo": "Andar: A/D ou ←/→ · Pular: W, ↑ ou ESPAÇO · Defender: S ou ↓\nFLASH: J · FORTE: K · SUPER: L · AURA: segurar U · Item: E · Dash: SHIFT ou toque duplo · Pausa: ESC",
+      "keys_p1_title": "2 JOGADORES · JOGADOR 1",
+      "keys_p1": "Andar: A/D · Pular: W ou ESPAÇO · Defender: S\nFLASH: F · FORTE: G · SUPER: H · AURA: segurar T · Item: R · Dash: SHIFT esquerdo ou toque duplo",
+      "keys_p2_title": "2 JOGADORES · JOGADOR 2",
+      "keys_p2": "Andar: ←/→ · Pular: ↑ · Defender: ↓\nFLASH: K ou Num1 · FORTE: L ou Num2 · SUPER: ; (Ç) ou Num3 · AURA: segurar O ou Num5 · Item: P ou Num6 · Dash: SHIFT direito, Num0 ou toque duplo",
+      "keys_pad_title": "CONTROLE (GAMEPAD)",
+      "keys_pad": "A: pular · X: FLASH · Y: FORTE · RB: SUPER · LB: defender · B: AURA · R3: item · RT: dash · START: pausa",
+      "ability_segundo_folego": "Segundo Fôlego",
+      "ability_mente_aberta": "Mente Aberta"
     },
     "en": {
       "quest_rival_offer": "Gadigago wants to fight you right now. Accept the challenge?",
@@ -2033,7 +2044,18 @@
       "opt_video_note": "PC display settings. Fullscreen and V-Sync changes are applied immediately.",
       "profile_achievement_highlights": "ACHIEVEMENT HIGHLIGHTS",
       "profile_achievement_all": "VIEW ALL",
-      "profile_achievement_empty": "Unlock achievements to show your highlights here."
+      "profile_achievement_empty": "Unlock achievements to show your highlights here.",
+      "rival_challenge_button": "RIVAL REMATCH",
+      "keys_solo_title": "1 PLAYER (VS CPU, TOWER, BOSSES)",
+      "keys_solo": "Move: A/D or ←/→ · Jump: W, ↑ or SPACE · Block: S or ↓\nFLASH: J · HEAVY: K · SUPER: L · AURA: hold U · Item: E · Dash: SHIFT or double tap · Pause: ESC",
+      "keys_p1_title": "2 PLAYERS · PLAYER 1",
+      "keys_p1": "Move: A/D · Jump: W or SPACE · Block: S\nFLASH: F · HEAVY: G · SUPER: H · AURA: hold T · Item: R · Dash: left SHIFT or double tap",
+      "keys_p2_title": "2 PLAYERS · PLAYER 2",
+      "keys_p2": "Move: ←/→ · Jump: ↑ · Block: ↓\nFLASH: K or Num1 · HEAVY: L or Num2 · SUPER: ; or Num3 · AURA: hold O or Num5 · Item: P or Num6 · Dash: right SHIFT, Num0 or double tap",
+      "keys_pad_title": "GAMEPAD",
+      "keys_pad": "A: jump · X: FLASH · Y: HEAVY · RB: SUPER · LB: block · B: AURA · R3: item · RT: dash · START: pause",
+      "ability_segundo_folego": "Second Wind",
+      "ability_mente_aberta": "Open Mind"
     },
     "es": {
       "quest_rival_offer": "Gadigago quiere pelear contigo ahora. Aceptas el desafio?",
@@ -3047,7 +3069,18 @@
       "opt_video_note": "Ajustes de pantalla para PC. Los cambios de pantalla completa y V-Sync se aplican inmediatamente.",
       "profile_achievement_highlights": "LOGROS DESTACADOS",
       "profile_achievement_all": "VER TODOS",
-      "profile_achievement_empty": "Desbloquea logros para mostrar tus destacados aquí."
+      "profile_achievement_empty": "Desbloquea logros para mostrar tus destacados aquí.",
+      "rival_challenge_button": "REVANCHA DEL RIVAL",
+      "keys_solo_title": "1 JUGADOR (VS CPU, TORRE, JEFES)",
+      "keys_solo": "Mover: A/D o ←/→ · Saltar: W, ↑ o ESPACIO · Defender: S o ↓\nFLASH: J · FUERTE: K · SÚPER: L · AURA: mantener U · Objeto: E · Dash: SHIFT o doble toque · Pausa: ESC",
+      "keys_p1_title": "2 JUGADORES · JUGADOR 1",
+      "keys_p1": "Mover: A/D · Saltar: W o ESPACIO · Defender: S\nFLASH: F · FUERTE: G · SÚPER: H · AURA: mantener T · Objeto: R · Dash: SHIFT izquierdo o doble toque",
+      "keys_p2_title": "2 JUGADORES · JUGADOR 2",
+      "keys_p2": "Mover: ←/→ · Saltar: ↑ · Defender: ↓\nFLASH: K o Num1 · FUERTE: L o Num2 · SÚPER: ; (Ñ) o Num3 · AURA: mantener O o Num5 · Objeto: P o Num6 · Dash: SHIFT derecho, Num0 o doble toque",
+      "keys_pad_title": "MANDO",
+      "keys_pad": "A: saltar · X: FLASH · Y: FUERTE · RB: SÚPER · LB: defender · B: AURA · R3: objeto · RT: dash · START: pausa",
+      "ability_segundo_folego": "Segundo Aliento",
+      "ability_mente_aberta": "Mente Abierta"
     },
     "fr": {
       "quest_rival_offer": "Gadigago veut se battre avec vous maintenant. Accepter le defi ?",
@@ -4061,7 +4094,18 @@
       "opt_video_note": "Paramètres d’affichage PC. Le plein écran et la V-Sync sont appliqués immédiatement.",
       "profile_achievement_highlights": "SUCCÈS À LA UNE",
       "profile_achievement_all": "TOUT VOIR",
-      "profile_achievement_empty": "Débloquez des succès pour afficher vos récompenses ici."
+      "profile_achievement_empty": "Débloquez des succès pour afficher vos récompenses ici.",
+      "rival_challenge_button": "REVANCHE DU RIVAL",
+      "keys_solo_title": "1 JOUEUR (VS CPU, TOUR, BOSS)",
+      "keys_solo": "Marcher : A/D ou ←/→ · Sauter : W, ↑ ou ESPACE · Garde : S ou ↓\nFLASH : J · FORT : K · SUPER : L · AURA : maintenir U · Objet : E · Dash : SHIFT ou double appui · Pause : ÉCHAP",
+      "keys_p1_title": "2 JOUEURS · JOUEUR 1",
+      "keys_p1": "Marcher : A/D · Sauter : W ou ESPACE · Garde : S\nFLASH : F · FORT : G · SUPER : H · AURA : maintenir T · Objet : R · Dash : SHIFT gauche ou double appui",
+      "keys_p2_title": "2 JOUEURS · JOUEUR 2",
+      "keys_p2": "Marcher : ←/→ · Sauter : ↑ · Garde : ↓\nFLASH : K ou Num1 · FORT : L ou Num2 · SUPER : ; ou Num3 · AURA : maintenir O ou Num5 · Objet : P ou Num6 · Dash : SHIFT droit, Num0 ou double appui",
+      "keys_pad_title": "MANETTE",
+      "keys_pad": "A : sauter · X : FLASH · Y : FORT · RB : SUPER · LB : garde · B : AURA · R3 : objet · RT : dash · START : pause",
+      "ability_segundo_folego": "Second Souffle",
+      "ability_mente_aberta": "Esprit Ouvert"
     },
     "ja": {
       "quest_rival_offer": "ガディガゴが今すぐ戦いたいそうです。挑戦を受けますか？",
@@ -5075,7 +5119,18 @@
       "opt_video_note": "PC向けの表示設定です。フルスクリーンと垂直同期の変更はすぐに適用されます。",
       "profile_achievement_highlights": "注目の実績",
       "profile_achievement_all": "すべて見る",
-      "profile_achievement_empty": "実績を解除するとここに表示されます。"
+      "profile_achievement_empty": "実績を解除するとここに表示されます。",
+      "rival_challenge_button": "ライバル再戦",
+      "keys_solo_title": "1人プレイ（VS CPU・塔・ボス）",
+      "keys_solo": "移動: A/D・←/→ ／ ジャンプ: W・↑・スペース ／ ガード: S・↓\nFLASH: J ／ 強攻撃: K ／ SUPER: L ／ AURA: U長押し ／ アイテム: E ／ ダッシュ: SHIFTか2回押し ／ ポーズ: ESC",
+      "keys_p1_title": "2人プレイ・1P",
+      "keys_p1": "移動: A/D ／ ジャンプ: W・スペース ／ ガード: S\nFLASH: F ／ 強攻撃: G ／ SUPER: H ／ AURA: T長押し ／ アイテム: R ／ ダッシュ: 左SHIFTか2回押し",
+      "keys_p2_title": "2人プレイ・2P",
+      "keys_p2": "移動: ←/→ ／ ジャンプ: ↑ ／ ガード: ↓\nFLASH: K・テンキー1 ／ 強攻撃: L・テンキー2 ／ SUPER: ;・テンキー3 ／ AURA: O・テンキー5長押し ／ アイテム: P・テンキー6 ／ ダッシュ: 右SHIFT・テンキー0・2回押し",
+      "keys_pad_title": "ゲームパッド",
+      "keys_pad": "A: ジャンプ ／ X: FLASH ／ Y: 強攻撃 ／ RB: SUPER ／ LB: ガード ／ B: AURA ／ R3: アイテム ／ RT: ダッシュ ／ START: ポーズ",
+      "ability_segundo_folego": "底力",
+      "ability_mente_aberta": "開かれた心"
     }
   }
 }

@@ -22,8 +22,8 @@ func _run() -> void:
 	var only: String = only_parts[0]
 	_method_filter = only_parts[1] if only_parts.size() > 1 else ""
 	var started: int = Time.get_ticks_msec()
-	for directory in TEST_DIRS:
-		for file_name in DirAccess.get_files_at(directory):
+	for directory: String in TEST_DIRS:
+		for file_name: String in DirAccess.get_files_at(directory):
 			if file_name.begins_with("test_") and file_name.ends_with(".gd") and (only.is_empty() or only in file_name):
 				await _run_file("%s/%s" % [directory, file_name])
 	var seconds: float = (Time.get_ticks_msec() - started) / 1000.0
@@ -31,7 +31,7 @@ func _run() -> void:
 	print("RESULTADO: %d testes, %d verificações, %d falha(s), %.1f s" % [
 		_test_count, _total_checks, _failed_tests.size(), seconds,
 	])
-	for entry in _failed_tests:
+	for entry: String in _failed_tests:
 		print("  FALHOU: ", entry)
 	print("TESTES_OK" if _failed_tests.is_empty() else "TESTES_FALHARAM")
 	quit(0 if _failed_tests.is_empty() else 1)
@@ -43,7 +43,7 @@ func _run_file(path: String) -> void:
 		_failed_tests.append("%s: não carregou (erro de script)" % path)
 		return
 	var methods: Array[String] = []
-	for info in script.get_script_method_list():
+	for info: Dictionary in script.get_script_method_list():
 		var method_name: String = info["name"]
 		if method_name.begins_with("test_"):
 			methods.append(method_name)
@@ -52,7 +52,7 @@ func _run_file(path: String) -> void:
 		_failed_tests.append("%s: script com erro ou sem nenhum teste (test_*)" % path)
 		print("  FALHA ", path.get_file(), ": não carregou ou não tem testes")
 		return
-	for method_name in methods:
+	for method_name: String in methods:
 		if not _method_filter.is_empty() and not method_name.contains(_method_filter):
 			continue
 		var instance: TestCase = script.new() as TestCase
@@ -67,13 +67,13 @@ func _run_file(path: String) -> void:
 			print("  ok    ", label, " (", instance.checks, ")")
 		else:
 			print("  FALHA ", label)
-			for failure in instance.failures:
+			for failure: String in instance.failures:
 				print("        - ", failure)
 				_failed_tests.append("%s: %s" % [label, failure])
 
 
 func _only_filter() -> String:
-	for argument in OS.get_cmdline_user_args():
+	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--only="):
 			return argument.substr(7)
 	return ""

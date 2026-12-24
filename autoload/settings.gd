@@ -14,7 +14,7 @@ const DEFAULTS: Dictionary = {
 		"language": "pt", "autosave": true, "tips": true, "light_mode": false,
 		"reduce_fx": false, "fight_tutorial": true, "weather": true,
 		"waves": true, "night": true, "cutscenes": false, "haptics": true,
-		"autosave_interval": 30, "combo_preset": 1,
+		"autosave_interval": 30, "combo_preset": 12,
 	},
 }
 
@@ -116,7 +116,7 @@ func _sanitize(section: String, key: String, value: Variant) -> Variant:
 			if key == "autosave_interval":
 				return value if value in [15, 30, 60] else null
 			if key == "combo_preset":
-				return clampi(value, 0, 3)
+				return clampi(value, 0, 12)
 			return value
 		TYPE_STRING:
 			if typeof(value) != TYPE_STRING:

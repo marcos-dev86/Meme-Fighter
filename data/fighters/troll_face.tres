@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FighterDef" format=3]
+
+[ext_resource type="Script" path="res://data/combat/fighter_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"troll_face"
+display_name = "Troll Face"
+draw_width = 108.0
+speed = 5.6
+dash_speed = 21.0
+flash_damage = 10.0
+strong_damage = 16.0
+ultimate_damage = 32.0
+max_health = 100.0
+has_phases = true
+status_duration_mult = 0.6
+status_procs = Array[Dictionary]([{"chance": 0.2, "kind": &"stun", "on": [&"flash"], "time": 0.7}, {"chance": 0.25, "kind": &"stun", "on": [&"strong"], "time": 1.0}])
+ult_effect_ratio = 1.5
+charge_style = &"shake"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AttackDef" format=3]
+
+[ext_resource type="Script" path="res://data/combat/attack_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"strong"
+startup = 0.21
+active = 0.14
+recovery = 0.38
+reach = 95.0
+energy_gain = 14.0
+damage_spread = 0.1

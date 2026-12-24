@@ -13,9 +13,9 @@ func test_profile_shop_uses_original_avatar_assets_and_price_catalog() -> void:
 
 func test_profile_shop_includes_background_effects_and_frame_variants() -> void:
 	var source := FileAccess.get_file_as_string(MAIN_PATH)
-	for id in ["fx_sunset", "fx_ocean", "fx_stars", "fx_matrix", "fx_aurora", "fx_pulse", "fx_rainbow"]:
+	for id: String in ["fx_sunset", "fx_ocean", "fx_stars", "fx_matrix", "fx_aurora", "fx_pulse", "fx_rainbow"]:
 		check(source.contains('"id": "%s"' % id), "fundo original %s está no catálogo" % id)
-	for id in ["frame_default", "frame_silver", "frame_gold", "frame_double", "frame_pixel", "frame_neon", "frame_fire", "frame_rainbow"]:
+	for id: String in ["frame_default", "frame_silver", "frame_gold", "frame_double", "frame_pixel", "frame_neon", "frame_fire", "frame_rainbow"]:
 		check(source.contains('"id": "%s"' % id), "moldura %s está no catálogo" % id)
 
 func test_profile_look_does_not_equip_unpurchased_items_directly() -> void:
@@ -37,7 +37,7 @@ func test_achievement_catalog_has_a_condition_for_every_original_id() -> void:
 		return
 	var definitions: Array = parsed.get("achievements", [])
 	check_eq(definitions.size(), 136, "catálogo mantém as 136 conquistas do protótipo")
-	for definition in definitions:
+	for definition: Variant in definitions:
 		check(definition is Dictionary and definition.get("condition", {}) is Dictionary, "cada conquista tem condição declarativa")
 		if definition is Dictionary:
 			var condition: Dictionary = definition.get("condition", {})
@@ -45,7 +45,7 @@ func test_achievement_catalog_has_a_condition_for_every_original_id() -> void:
 
 func test_profile_background_effect_uses_original_effect_kinds() -> void:
 	var source := FileAccess.get_file_as_string("res://scripts/profile_background_effect.gd")
-	for effect in ["gradient", "stars", "rain", "aurora", "pulse", "rainbow"]:
+	for effect: String in ["gradient", "stars", "rain", "aurora", "pulse", "rainbow"]:
 		check(source.contains('"%s"' % effect), "efeito original %s foi portado para o perfil" % effect)
 
 func test_profile_frame_effects_cover_glow_and_rainbow_frames() -> void:

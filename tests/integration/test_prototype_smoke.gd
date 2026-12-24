@@ -24,7 +24,7 @@ func after_each() -> void:
 
 
 func test_all_pages_render() -> void:
-	for page in PAGES:
+	for page: String in PAGES:
 		_main.set("page", page)
 		_main.call("_render")
 		await tree.process_frame
@@ -32,20 +32,20 @@ func test_all_pages_render() -> void:
 
 
 func test_subpages_render() -> void:
-	for option in OPTION_PAGES:
+	for option: String in OPTION_PAGES:
 		_open("options", "option_page", option)
 		check(_main.get_child_count() > 0, "opções/%s" % option)
-	for status in STATUS_PAGES:
+	for status: String in STATUS_PAGES:
 		_open("status", "status_page", status)
 		check(_main.get_child_count() > 0, "status/%s" % status)
-	for step in VERSUS_STEPS:
+	for step: String in VERSUS_STEPS:
 		_open("versus", "versus_step", step)
 		check(_main.get_child_count() > 0, "versus/%s" % step)
 	await tree.process_frame
 
 
 func test_language_switch_keeps_working() -> void:
-	for language in GameConstants.SUPPORTED_LANGUAGES:
+	for language: String in GameConstants.SUPPORTED_LANGUAGES:
 		_main.call("_change_language", language)
 		await tree.process_frame
 		check(_main.get_child_count() > 0, "idioma %s" % language)

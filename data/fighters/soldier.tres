@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FighterDef" format=3]
+
+[ext_resource type="Script" path="res://data/combat/fighter_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"soldier"
+display_name = "Soldier"
+draw_width = 165.0
+speed = 4.6
+dash_speed = 17.0
+flash_damage = 12.0
+strong_damage = 19.0
+ultimate_damage = 33.0
+max_health = 105.0
+has_phases = true
+status_duration_mult = 0.7
+status_procs = Array[Dictionary]([{"chance": 0.15, "kind": &"stun", "on": [&"strong"], "time": 0.8}])
+ult_effect_ratio = 0.85
+charge_style = &"crouch"

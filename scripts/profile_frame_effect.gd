@@ -7,7 +7,7 @@ var elapsed := 0.0
 func configure(kind: String, colors: Array) -> void:
 	effect_kind = kind
 	palette.clear()
-	for value in colors:
+	for value: Variant in colors:
 		if value is Color:
 			palette.append(value)
 	if palette.is_empty():

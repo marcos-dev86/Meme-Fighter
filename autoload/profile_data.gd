@@ -81,7 +81,7 @@ func load_profile() -> void:
 		_migrate_profile_values()
 		_evaluate_achievements()
 		return
-	for key in DEFAULTS:
+	for key: String in DEFAULTS:
 		var loaded: Variant = config.get_value("profile", key, DEFAULTS[key])
 		if key in ["stats", "achievements", "sets"]:
 			if loaded is Dictionary:
@@ -91,13 +91,13 @@ func load_profile() -> void:
 				data[key] = loaded.duplicate(true)
 		elif typeof(loaded) == typeof(DEFAULTS[key]):
 			data[key] = loaded
-	for stat_key in DEFAULTS.stats:
+	for stat_key: String in DEFAULTS.stats:
 		if not data.stats.has(stat_key):
 			data.stats[stat_key] = DEFAULTS.stats[stat_key]
 	if not (data.get("sets", {}) is Dictionary):
 		data["sets"] = DEFAULTS.sets.duplicate(true)
 	else:
-		for set_key in DEFAULTS.sets:
+		for set_key: String in DEFAULTS.sets:
 			if not (data.sets.get(set_key, []) is Array):
 				data.sets[set_key] = DEFAULTS.sets[set_key].duplicate(true)
 	_migrate_profile_values()
@@ -107,7 +107,7 @@ func load_profile() -> void:
 
 func save() -> Error:
 	var config := ConfigFile.new()
-	for key in data:
+	for key: String in data:
 		config.set_value("profile", key, data[key])
 	return config.save(config_path)
 
@@ -221,7 +221,7 @@ func get_achievement_progress(id: String) -> Dictionary:
 			values = _collection_values(str(condition.get("set", "")))
 			ids = condition.get("ids", [])
 			target = maxi(1, ids.size())
-			for required_id in ids:
+			for required_id: Variant in ids:
 				if values.has(required_id):
 					current += 1
 	return {"current": current, "target": target}
@@ -251,7 +251,7 @@ func unlock_achievement(id: String) -> bool:
 
 func unlocked_count() -> int:
 	var total := 0
-	for value in data.get("achievements", {}).values():
+	for value: Variant in data.get("achievements", {}).values():
 		if bool(value):
 			total += 1
 	return total
@@ -367,7 +367,7 @@ func _load_achievement_catalog() -> void:
 	var parsed: Variant = JSON.parse_string(file.get_as_text())
 	if not parsed is Dictionary:
 		return
-	for definition in parsed.get("achievements", []):
+	for definition: Variant in parsed.get("achievements", []):
 		if not definition is Dictionary:
 			continue
 		var achievement_id := str(definition.get("id", ""))
@@ -401,7 +401,7 @@ func _condition_is_met(condition: Dictionary) -> bool:
 			ids = condition.get("ids", [])
 			if ids.is_empty():
 				return false
-			for required_id in ids:
+			for required_id: Variant in ids:
 				if not values.has(required_id):
 					return false
 			return true
@@ -417,7 +417,7 @@ func _evaluate_achievements() -> void:
 	var found_new := true
 	while found_new:
 		found_new = false
-		for achievement_id in _achievement_conditions:
+		for achievement_id: Variant in _achievement_conditions:
 			if is_achievement_unlocked(str(achievement_id)):
 				continue
 			var condition: Dictionary = _achievement_conditions[achievement_id]
@@ -438,14 +438,14 @@ func _migrate_profile_values() -> void:
 		"#4DA6FF": "frame_pixel", "#37E2FF": "frame_neon", "#FF6A1A": "frame_fire",
 		"#FF4D4D": "frame_rainbow", "#B05CFF": "frame_rainbow"
 	}
-	for key in ["avatars_owned", "backgrounds_owned", "frames_owned", "fighters_unlocked"]:
+	for key: String in ["avatars_owned", "backgrounds_owned", "frames_owned", "fighters_unlocked"]:
 		if not (data.get(key, []) is Array):
 			data[key] = DEFAULTS[key].duplicate(true)
 	# Converte tanto o item equipado quanto itens guardados em arrays de versões anteriores.
-	for key in ["backgrounds_owned", "frames_owned"]:
+	for key: String in ["backgrounds_owned", "frames_owned"]:
 		var mapping: Dictionary = old_backgrounds if key == "backgrounds_owned" else old_frames
 		var normalized: Array = []
-		for item_id in data.get(key, []):
+		for item_id: Variant in data.get(key, []):
 			var mapped_id := str(mapping.get(str(item_id), str(item_id)))
 			if not normalized.has(mapped_id):
 				normalized.append(mapped_id)
@@ -456,7 +456,7 @@ func _migrate_profile_values() -> void:
 	data["frame"] = str(old_frames.get(frame, frame))
 	# Itens que já estavam equipados em versões anteriores continuam pertencendo à conta.
 	var equipped_items := {"avatar": "avatars_owned", "background": "backgrounds_owned", "frame": "frames_owned"}
-	for field in equipped_items:
+	for field: String in equipped_items:
 		var value := str(data.get(field, ""))
 		var owned_key := str(equipped_items[field])
 		var owned: Array = data.get(owned_key, []).duplicate(true)
@@ -464,7 +464,7 @@ func _migrate_profile_values() -> void:
 			owned.append(value)
 			data[owned_key] = owned
 	var sets: Dictionary = data.get("sets", DEFAULTS.sets).duplicate(true)
-	for set_name in ["avatars", "backgrounds", "frames", "fighters"]:
+	for set_name: String in ["avatars", "backgrounds", "frames", "fighters"]:
 		var current: Array = sets.get(set_name, []).duplicate(true)
 		# Normaliza entradas antigas que também existiam no índice genérico.
 		var mapping: Dictionary = {}
@@ -473,13 +473,13 @@ func _migrate_profile_values() -> void:
 		elif set_name == "frames":
 			mapping = old_frames
 		var normalized_set: Array = []
-		for item_id in current:
+		for item_id: Variant in current:
 			var mapped_id := str(mapping.get(str(item_id), str(item_id)))
 			if not normalized_set.has(mapped_id):
 				normalized_set.append(mapped_id)
 		var owned_key := _owned_key_for_set(set_name)
 		if not owned_key.is_empty():
-			for item_id in data.get(owned_key, []):
+			for item_id: Variant in data.get(owned_key, []):
 				if not normalized_set.has(item_id):
 					normalized_set.append(item_id)
 		sets[set_name] = normalized_set

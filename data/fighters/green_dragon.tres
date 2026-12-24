@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FighterDef" format=3]
+
+[ext_resource type="Script" path="res://data/combat/fighter_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"green_dragon"
+display_name = "Dragão da Floresta"
+draw_width = 240.0
+speed = 4.4
+dash_speed = 15.0
+flash_damage = 12.0
+strong_damage = 22.0
+ultimate_damage = 38.0
+max_health = 150.0
+has_phases = true
+status_duration_mult = 0.5
+status_immunities = Array[StringName]([&"poison"])
+status_procs = Array[Dictionary]([{"chance": 0.35, "kind": &"poison", "on": [&"flash", &"strong"], "time": 7.0}, {"chance": 1.0, "kind": &"poison", "on": [&"ultimate"], "time": 9.0}])
+ult_effect_ratio = 0.9
+charge_style = &"expand"

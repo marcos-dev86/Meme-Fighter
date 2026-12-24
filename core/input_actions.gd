@@ -19,6 +19,8 @@ const DEBUG_PERF := &"debug_perf"
 const SHARED: Array[StringName] = [INTERACT, PAUSE, DEBUG_PERF]
 
 const MAX_PLAYERS := 2
+## Luta de um jogador só: WASD e setas juntos, FLASH J, FORTE K, SUPER L, AURA U, ITEM E.
+const SOLO_PREFIX := &"solo"
 
 
 static func action(player: int, base: StringName) -> StringName:
@@ -26,10 +28,16 @@ static func action(player: int, base: StringName) -> StringName:
 	return StringName("p%d_%s" % [player, base])
 
 
+static func solo_action(base: StringName) -> StringName:
+	return StringName("%s_%s" % [SOLO_PREFIX, base])
+
+
 static func all_actions() -> Array[StringName]:
 	var result: Array[StringName] = []
 	for player in range(1, MAX_PLAYERS + 1):
 		for base in PLAYER_BASES:
 			result.append(action(player, base))
+	for base in PLAYER_BASES:
+		result.append(solo_action(base))
 	result.append_array(SHARED)
 	return result

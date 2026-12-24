@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AttackDef" format=3]
+
+[ext_resource type="Script" path="res://data/combat/attack_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"flash"
+startup = 0.09
+active = 0.11
+recovery = 0.17
+reach = 75.0
+energy_gain = 8.0
+damage_spread = 0.15

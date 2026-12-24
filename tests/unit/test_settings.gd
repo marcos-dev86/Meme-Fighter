@@ -93,7 +93,9 @@ func test_new_game_options_validate_integer_values() -> void:
 	check_eq(_settings.get_value("game", "autosave_interval"), 60, "guarda intervalo")
 	check(not _settings.set_value("game", "autosave_interval", 45), "rejeita intervalo não listado")
 	check(_settings.set_value("game", "combo_preset", 5), "aceita preset numérico")
-	check_eq(_settings.get_value("game", "combo_preset"), 3, "limita preset ao intervalo permitido")
+	check_eq(_settings.get_value("game", "combo_preset"), 5, "guarda um dos 12 presets")
+	_settings.set_value("game", "combo_preset", 40)
+	check_eq(_settings.get_value("game", "combo_preset"), 12, "limita preset ao intervalo permitido")
 
 func test_reset_defaults() -> void:
 	_settings.set_value("game", "language", "fr")
