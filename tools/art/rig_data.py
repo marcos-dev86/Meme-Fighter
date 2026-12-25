@@ -68,16 +68,70 @@ GADIGAGO = {
 }
 
 
+ORC = {
+    "base": (140, 198),
+    "hip": (140, 140),
+    "parts": {
+        "rear_arm": part("torso", (112, 96), [
+            (94, 95), (116, 92), (122, 104), (118, 114), (112, 120), (118, 130), (125, 140), (124, 150), (114, 156),
+            (102, 154), (96, 150), (94, 156), (80, 156), (80, 122), (86, 114), (88, 102)], joint=12),
+        "front_arm": part("torso", (168, 118), [
+            (160, 118), (176, 118), (185, 122), (199, 126), (199, 150), (180, 154), (170, 141), (159, 131)], joint=8),
+        "leg_back": part("hips", (125, 146), [
+            (110, 148), (134, 150), (130, 165), (116, 179), (96, 176), (95, 166), (104, 157)],
+            exclusive=False, cut_outline=False),
+        "foot_back": part("leg_back", (106, 172), [
+            (88, 166), (114, 169), (118, 184), (116, 200), (80, 200), (82, 186)], exclusive=False, cut_outline=False),
+        "leg_front": part("hips", (162, 150), [
+            (158, 148), (176, 150), (184, 162), (180, 177), (162, 177), (158, 164)],
+            exclusive=False, cut_outline=False),
+        "foot_front": part("leg_front", (170, 174), [
+            (148, 173), (178, 172), (192, 188), (192, 200), (148, 200)], exclusive=False, cut_outline=False),
+    },
+    "legs_below": 156,
+    "crotch": [(130, 150), (162, 150), (166, 179), (132, 179)],
+    "fill": [[(158, 118), (170, 118), (168, 138), (158, 136)]],
+    "order": ["leg_back", "foot_back", "leg_front", "foot_front", "torso", "front_arm", "rear_arm"],
+}
+
+SOLDIER = {
+    "base": (75, 193),
+    "hip": (85, 108),
+    "shadow_from": 193,
+    "parts": {
+        "rear_arm": part("torso", (60, 70), [
+            (44, 60), (64, 56), (76, 66), (74, 76), (60, 83), (58, 92), (61, 106), (67, 115), (67, 128), (48, 131),
+            (37, 123), (33, 108), (29, 95), (33, 86), (40, 78)], joint=12),
+        "front_arm": part("torso", (110, 82), [
+            (107, 80), (118, 88), (123, 98), (134, 106), (134, 123), (117, 124), (110, 112), (108, 98), (105, 87)], joint=8),
+        "leg_back": part("hips", (90, 112), [
+            (82, 105), (99, 108), (93, 130), (80, 146), (66, 158), (54, 175), (29, 171), (33, 157), (44, 144),
+            (58, 135), (72, 121)], joint=16, cut_outline=False),
+        "foot_back": part("leg_back", (40, 172), [
+            (26, 168), (57, 170), (57, 196), (18, 196), (18, 182)], exclusive=False, cut_outline=False),
+        "leg_front": part("hips", (105, 140), [
+            (94, 144), (124, 143), (125, 160), (117, 173), (95, 173), (93, 158)], exclusive=False, cut_outline=False),
+        "foot_front": part("leg_front", (105, 171), [
+            (89, 168), (119, 169), (133, 182), (133, 196), (89, 196)], exclusive=False, cut_outline=False),
+    },
+    "legs_below": 150,
+    "fill": [[(70, 112), (100, 106), (98, 138), (80, 147), (62, 140)]],
+    # A coxa de perto passa por cima da saia.
+    "order": ["leg_front", "foot_front", "torso", "leg_back", "foot_back", "front_arm", "rear_arm"],
+}
+
+
+def limbs(torso, rear, front, back_leg, front_leg, **extra):
+    """Poses para quem tem perna + pé (Gadigago, Orc, Soldado)."""
+    return {"torso": torso, "rear_arm": rear, "front_arm": front,
+            "leg_back": (back_leg[0], 0, 0), "foot_back": (back_leg[1], 0, 0),
+            "leg_front": (front_leg[0], 0, 0), "foot_front": (front_leg[1], 0, 0), **extra}
+
+
 def dogge(torso, rear, front, back_leg, front_leg, **extra):
     return {"torso": torso, "rear_arm": rear, "front_arm": front,
             "thigh_back": (back_leg[0], 0, 0), "shin_back": (back_leg[1], 0, 0),
             "thigh_front": (front_leg[0], 0, 0), "shin_front": (front_leg[1], 0, 0), **extra}
-
-
-def gadigago(torso, rear, front, back_leg, front_leg, **extra):
-    return {"torso": torso, "rear_arm": rear, "front_arm": front,
-            "leg_back": (back_leg[0], 0, 0), "foot_back": (back_leg[1], 0, 0),
-            "leg_front": (front_leg[0], 0, 0), "foot_front": (front_leg[1], 0, 0), **extra}
 
 
 # jump1 agacha, jump2 decola, jump3 topo, jump4 cai, jump5 aterrissa.
@@ -91,16 +145,32 @@ FRAMES = {
         "flash_a": dogge((-5, -4, 0), (0, 0, 0), (30, -14, -2), (-10, 18), (-8, 12)),
     },
     "gadigago": {
-        "jump1": gadigago((6, 0, 10), (24, 0, 0), (20, 0, 0), (24, -26), (-24, 28), squash=(1.05, 0.94)),
-        "jump2": gadigago((-3, 0, -5), (-20, 0, -2), (-26, 3, -1), (4, 14), (-8, -8), squash=(0.96, 1.05), airborne=True),
-        "jump3": gadigago((5, 0, -2), (40, 0, -3), (-22, 3, -1), (-28, 38), (-32, 34), airborne=True),
-        "jump4": gadigago((-2, 0, 0), (62, 0, -4), (-30, 4, -2), (10, 12), (-20, 20), airborne=True),
-        "jump5": gadigago((8, 0, 13), (-12, 0, -1), (32, 0, 1), (32, -38), (-32, 40), squash=(1.08, 0.91)),
-        "flash_a": gadigago((-6, -3, 1), (-8, 0, 0), (25, -12, -1), (0, 0), (0, 0)),
+        "jump1": limbs((6, 0, 10), (24, 0, 0), (20, 0, 0), (24, -26), (-24, 28), squash=(1.05, 0.94)),
+        "jump2": limbs((-3, 0, -5), (-20, 0, -2), (-26, 3, -1), (4, 14), (-8, -8), squash=(0.96, 1.05), airborne=True),
+        "jump3": limbs((5, 0, -2), (40, 0, -3), (-22, 3, -1), (-28, 38), (-32, 34), airborne=True),
+        "jump4": limbs((-2, 0, 0), (62, 0, -4), (-30, 4, -2), (10, 12), (-20, 20), airborne=True),
+        "jump5": limbs((8, 0, 13), (-12, 0, -1), (32, 0, 1), (32, -38), (-32, 40), squash=(1.08, 0.91)),
+        "flash_a": limbs((-6, -3, 1), (-8, 0, 0), (25, -12, -1), (0, 0), (0, 0)),
+    },
+    "orc": {
+        "jump1": limbs((6, 0, 9), (20, 0, 0), (20, 0, 0), (26, -28), (-24, 28), squash=(1.05, 0.94)),
+        "jump2": limbs((-3, 0, -5), (-22, 0, -2), (-30, 1, -1), (6, 12), (-8, -8), squash=(0.96, 1.05), airborne=True),
+        "jump3": limbs((5, 0, -2), (28, 0, -3), (-34, 1, -1), (30, 36), (-52, 58), airborne=True),
+        "jump4": limbs((-2, 0, 0), (40, 0, -4), (-44, 2, -2), (4, 22), (-30, 28), airborne=True),
+        "jump5": limbs((8, 0, 11), (-10, 0, -1), (30, 0, 1), (32, -38), (-30, 38), squash=(1.07, 0.92)),
+        "flash_a": limbs((-6, -3, 1), (30, -4, 0), (-20, 0, 0), (0, 0), (0, 0)),
+    },
+    "soldier": {
+        "jump1": limbs((6, 0, 10), (22, 0, 0), (20, 0, 0), (16, -22), (-20, 24), squash=(1.04, 0.94)),
+        "jump2": limbs((-3, 0, -5), (-20, 0, -2), (-30, 0, -1), (-8, 8), (-10, -6), squash=(0.97, 1.04), airborne=True),
+        "jump3": limbs((5, 0, -2), (32, 0, -3), (-35, 0, -1), (26, 38), (-52, 56), airborne=True),
+        "jump4": limbs((-2, 0, 0), (48, 0, -4), (-46, 0, -2), (4, 22), (-30, 28), airborne=True),
+        "jump5": limbs((8, 0, 12), (-10, 0, -1), (30, 0, 1), (22, -30), (-26, 34), squash=(1.06, 0.92)),
+        "flash_a": limbs((-6, -4, 1), (34, -4, 0), (-18, 0, 0), (0, 0), (0, 0)),
     },
 }
 
-RIGS = {"dogge": DOGGE, "gadigago": GADIGAGO}
+RIGS = {"dogge": DOGGE, "gadigago": GADIGAGO, "orc": ORC, "soldier": SOLDIER}
 
 # ---------------------------------------------------------------- Gancho (golpe forte)
 # Recortado do strong.png: o braço do soco gira de baixo para cima.
@@ -130,6 +200,34 @@ UPPERCUTS = {
         "fill": [[(150, 100), (167, 104), (165, 134), (150, 140)]],
         "order": ["torso", "arm"],
     },
+    # Orc e Soldado: corpo parado do idle com o braço esticado do soco do strong.
+    "orc": {
+        "source": "idle",
+        "base": (140, 198),
+        "hip": (140, 140),
+        "parts": {
+            "arm": part("torso", (152, 112), [
+                (128, 96), (150, 92), (165, 100), (197, 101), (205, 103), (216, 108), (216, 124), (205, 130),
+                (190, 126), (163, 124), (140, 122), (128, 112)], graft=("strong", 12, 4)),
+        },
+        "legs_below": 200,
+        "erase": [[(160, 118), (176, 118), (185, 122), (199, 126), (199, 152), (180, 155), (170, 141), (159, 131)]],
+        "order": ["torso", "arm"],
+    },
+    "soldier": {
+        "source": "idle",
+        "base": (75, 193),
+        "hip": (85, 108),
+        "shadow_from": 193,
+        "parts": {
+            "arm": part("torso", (106, 82), [
+                (80, 80), (100, 79), (120, 80), (126, 73), (142, 73), (152, 82), (150, 92), (140, 99), (122, 101),
+                (100, 101), (80, 99)], graft=("strong", 26, -7)),
+        },
+        "legs_below": 200,
+        "erase": [[(108, 82), (118, 88), (123, 98), (134, 106), (134, 123), (117, 124), (110, 112), (108, 98)]],
+        "order": ["torso", "arm"],
+    },
 }
 
 
@@ -156,5 +254,19 @@ UPPERCUT_FRAMES = {
         upper((-7, 2, -3), (-55, 4, 0), (0.93, 1.1), behind=True),
         upper((-10, 0, -4), (-66, 6, -4), (0.95, 1.07), behind=True),
         upper((-2, 0, 0), (-24, 0, -2), behind=True),
+    ],
+    "orc": [
+        upper((10, -3, 4), (62, -4, 4), (1.07, 0.89)),
+        upper((4, 0, 2), (28, 0, 2), (1.02, 0.96)),
+        upper((-7, 2, -3), (-52, 14, -2), (0.94, 1.09), behind=True),
+        upper((-10, 0, -4), (-68, 16, -6), (0.96, 1.06), behind=True),
+        upper((-2, 0, 0), (-18, 4, -2)),
+    ],
+    "soldier": [
+        upper((5, -2, 4), (62, -4, 4), (1.05, 0.92)),
+        upper((2, 0, 2), (28, 0, 2), (1.02, 0.97)),
+        upper((-4, 2, -2), (-58, 4, -2), (0.96, 1.06)),
+        upper((-6, 0, -3), (-74, 6, -6), (0.97, 1.04)),
+        upper((-1, 0, 0), (-20, 2, -2)),
     ],
 }

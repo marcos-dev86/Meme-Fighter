@@ -21,6 +21,11 @@ const EXTENDED: Dictionary[StringName, Array] = {
 	&"intro": ["exp1", "exp1_a", "exp1_b", "exp2", "exp3", "exp3_a", "exp3_b", "exp4"],
 	&"victory": ["exp1", "exp1_a", "exp1_b", "exp2", "exp3", "exp3_a", "exp3_b", "exp4", "front", "back"],
 }
+## Ciclo de andar refeito (as duas pernas se mexem); substitui o walk de quem tiver.
+const STRIDE_POSES: Array[String] = [
+	"stride_0", "stride_1", "stride_2", "stride_3", "stride_4",
+	"stride_5", "stride_6", "stride_7", "stride_8", "stride_9",
+]
 const JUMP_POSES: Array[String] = ["jump1", "jump2", "jump3", "jump4", "jump5"]
 const EXPRESSIONS: Array[String] = ["exp1", "exp2", "exp3", "exp4"]
 ## Faixa de baixo da imagem usada para achar o centro dos pés.
@@ -140,7 +145,10 @@ func _effect_frames(into: Array[Texture2D], first: Texture2D, pose: String) -> v
 func _add(animation: StringName, poses: Array[String], center_on_body: bool = false) -> void:
 	var sequence: Array[String] = poses
 	# A volta do SUPER só troca quando ela é a própria pose de cast.
-	if _has_extras(animation) and (animation != &"recover" or poses[0] == "cast"):
+	if animation == &"walk" and texture(id, STRIDE_POSES[0]) != null:
+		sequence = STRIDE_POSES
+		extended[animation] = true
+	elif _has_extras(animation) and (animation != &"recover" or poses[0] == "cast"):
 		sequence.assign(EXTENDED[animation])
 		extended[animation] = true
 	var textures: Array[Texture2D] = []
@@ -184,6 +192,8 @@ func _anchor_pose(pose: String) -> String:
 		return "idle"
 	if pose.begins_with("strong_"):
 		return "strong"
+	if pose.begins_with("stride_"):
+		return "walk2"
 	if pose.begins_with("walk"):
 		return pose
 	return pose.trim_suffix("_a").trim_suffix("_b")

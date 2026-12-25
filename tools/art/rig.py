@@ -65,8 +65,17 @@ def _underpaint(torso, polygon_mask):
     torso[hole & binary_dilation(~filled, iterations=3)] = OUTLINE
 
 
+def _graft(shape, other, polygon, dx, dy):
+    """Recorta uma peça de outra pose e a leva para o lugar (dx, dy) no boneco."""
+    other = np.pad(other, ((PAD_TOP, SLACK), (PAD_SIDE, PAD_SIDE), (0, 0)))
+    piece = _cut(other, _mask(other.shape, polygon) & (other[..., 3] > 0))
+    canvas = Image.new("RGBA", (shape[1], shape[0]))
+    canvas.paste(Image.fromarray(piece, "RGBA"), (dx, dy))
+    return np.array(canvas)
+
+
 class Rig:
-    def __init__(self, source, spec):
+    def __init__(self, source, spec, grafts=None):
         img = np.pad(source, ((PAD_TOP, SLACK), (PAD_SIDE, PAD_SIDE), (0, 0)))
         self.spec = spec
         self.shadow = np.zeros_like(img)
@@ -80,6 +89,10 @@ class Rig:
         self.parts = {}
         taken = np.zeros(img.shape[:2], bool)
         for name, part in spec["parts"].items():
+            if "graft" in part:
+                pose, dx, dy = part["graft"]
+                self.parts[name] = _graft(img.shape, grafts[pose], part["poly"], dx, dy)
+                continue
             mask = _mask(img.shape, part["poly"]) & (img[..., 3] > 0)
             layer = _cut(img, mask)
             if part.get("cut_outline", True):

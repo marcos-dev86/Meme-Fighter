@@ -41,6 +41,9 @@ func test_every_fighter_builds_its_animations() -> void:
 		for extra: String in ["walk1_a", "walk2_a", "walk3_a", "walk4_a", "walk5_a"]:
 			if FighterSprites.texture(id, extra) != null:
 				walk += 1
+		# O andar refeito (stride) substitui o ciclo inteiro.
+		if FighterSprites.texture(id, "stride_0") != null:
+			walk = FighterSprites.STRIDE_POSES.size()
 		check_eq(sprites.frame_count(&"walk"), walk, "%s usa todos os passos" % id)
 
 

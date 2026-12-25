@@ -1,21 +1,35 @@
 extends TestCase
-## Teste de quadros extras (Dogge e Gadigago): carga, ordem do pulo e quem ficou de fora.
+## Quadros extras (Dogge, Gadigago, Orc, Soldado): carga, andar refeito, pulo e quem ficou de fora.
 
-const TRIAL: Array[StringName] = [&"dogge", &"gadigago"]
+const TRIAL: Array[StringName] = [&"dogge", &"gadigago", &"orc", &"soldier"]
+## Quem tem o andar refeito, com as duas pernas se mexendo.
+const STRIDING: Array[StringName] = [&"dogge", &"soldier"]
 
 
 func test_trial_fighters_load_every_extra_frame() -> void:
 	for id in TRIAL:
 		var sprites := FighterSprites.load_for(id)
 		check_eq(sprites.frame_count(&"jump"), 5, "%s tem o pulo" % id)
-		for animation: StringName in [&"flash", &"guard", &"hurt", &"cast", &"ko", &"dash"]:
+		for animation: StringName in [&"flash", &"guard", &"hurt", &"cast", &"ko"]:
 			check_eq(sprites.frame_count(animation), 3, "%s: %s com 3 quadros" % [id, animation])
+		# O Orc é o único do lote com um segundo quadro original de investida.
+		check_eq(sprites.frame_count(&"dash"), 4 if id == &"orc" else 3, "%s: investida" % id)
 		check_eq(sprites.frame_count(&"idle"), 8, "%s: respiração em 8 passos" % id)
 		check_eq(sprites.frame_count(&"walk"), 10, "%s: caminhada em 10 passos" % id)
 		check_eq(sprites.frame_count(&"charge"), 5, "%s: aura em 5 quadros" % id)
 		check_eq(sprites.frame_count(&"strong"), 5, "%s: gancho em 5 quadros" % id)
 		check_eq(sprites.ult_frames.size(), 3, "%s: efeito do SUPER" % id)
 		check_eq(sprites.orb_frames.size(), 3, "%s: orbe" % id)
+
+
+func test_striding_fighters_use_the_new_walk_cycle() -> void:
+	for id in STRIDING:
+		var sprites := FighterSprites.load_for(id)
+		for i in 10:
+			var path := sprites.frames.get_frame_texture(&"walk", i).resource_path
+			check(path.ends_with("%s/stride_%d.png" % [id, i]), "%s passo %d: %s" % [id, i, path])
+			# Apoio fixo: o corpo não treme de um passo para o outro.
+			check_eq(sprites.anchor(&"walk", i), sprites.anchor(&"walk", 0), "%s apoio %d" % [id, i])
 
 
 func test_padded_frames_keep_the_feet_on_the_floor() -> void:
@@ -27,7 +41,7 @@ func test_padded_frames_keep_the_feet_on_the_floor() -> void:
 
 
 func test_other_fighters_are_unchanged() -> void:
-	var sprites := FighterSprites.load_for(&"orc")
+	var sprites := FighterSprites.load_for(&"ninja")
 	check_eq(sprites.frame_count(&"jump"), 0, "sem pulo novo")
 	check_eq(sprites.frame_count(&"idle"), 1, "parado como antes")
 	check(sprites.extended.is_empty(), "nenhuma animação trocada")
