@@ -60,11 +60,11 @@ func _init(fighter_def: FighterDef, aspect: float = 1.0, hp_mult: float = 1.0, d
 
 ## Vazio (tamanho zero) fora da fase ativa.
 func hitbox() -> Rect2:
-	if attack == null or attack.phase != AttackState.ACTIVE:
+	if attack == null or attack.phase != AttackState.ACTIVE or attack.def.projectile:
 		return Rect2()
 	var hurt := hurtbox()
 	var x: float = hurt.end.x if facing == 1 else hurt.position.x - attack.def.reach
-	return Rect2(x, hurt.position.y, attack.def.reach, hurt.size.y)
+	return Rect2(x, hurt.position.y - attack.def.rise, attack.def.reach, hurt.size.y + attack.def.rise)
 
 
 func attack_id() -> StringName:

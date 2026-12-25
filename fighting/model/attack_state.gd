@@ -10,6 +10,8 @@ var def: AttackDef
 var phase: StringName = STARTUP
 var time := 0.0
 var has_hit := false
+## O projétil deste golpe já saiu.
+var launched := false
 
 
 func _init(attack_def: AttackDef) -> void:

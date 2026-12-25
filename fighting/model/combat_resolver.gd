@@ -6,15 +6,27 @@ extends RefCounted
 
 ## Devolve null quando não houve contato. Cada golpe acerta no máximo uma vez.
 static func resolve(attacker: FighterModel, defender: FighterModel, rng: RandomNumberGenerator) -> HitResult:
-	if attacker.attack == null or attacker.attack.has_hit or defender.is_ko:
+	if attacker.attack == null or attacker.attack.has_hit or not _touches(attacker.hitbox(), defender):
 		return null
-	var box := attacker.hitbox()
+	attacker.attack.has_hit = true
+	return _land(attacker, defender, attacker.attack.def, attacker.hitbox(), attacker.facing, rng)
+
+
+## Mesmo golpe, mas vindo de um projétil que já saiu da mão.
+static func resolve_shot(shot: Projectile, attacker: FighterModel, defender: FighterModel, rng: RandomNumberGenerator) -> HitResult:
+	if shot.has_hit or not _touches(shot.hitbox(), defender):
+		return null
+	shot.has_hit = true
+	return _land(attacker, defender, shot.def, shot.hitbox(), shot.direction, rng)
+
+
+static func _touches(box: Rect2, defender: FighterModel) -> bool:
+	return (not defender.is_ko and box.size != Vector2.ZERO and box.intersects(defender.hurtbox())
+		and defender.invulnerable <= 0.0)
+
+
+static func _land(attacker: FighterModel, defender: FighterModel, def: AttackDef, box: Rect2, direction: int, rng: RandomNumberGenerator) -> HitResult:
 	var hurt := defender.hurtbox()
-	if box.size == Vector2.ZERO or not box.intersects(hurt):
-		return null
-	if defender.invulnerable > 0.0:
-		return null
-	var def: AttackDef = attacker.attack.def
 	var base := attacker.attack_damage(def.id) * attacker.damage_dealt_mult
 	if def.id == &"ultimate":
 		base *= defender.perks.ult_taken_mult
@@ -24,13 +36,12 @@ static func resolve(attacker: FighterModel, defender: FighterModel, rng: RandomN
 	var result := HitResult.new()
 	result.attack_id = def.id
 	result.blocked = defender.would_block()
-	result.direction = attacker.facing
+	result.direction = direction
 	result.defender_max_health = defender.max_health
 	result.point = Vector2(box.get_center().x, hurt.get_center().y - 40.0)
 	result.number_point = Vector2(hurt.get_center().x, maxf(110.0, hurt.position.y - 8.0))
 	result.kind = _kind_of(result.blocked, def.id, bool(rolled["crit"]))
 
-	attacker.attack.has_hit = true
 	attacker.gain_energy(def.energy_gain * attacker.perks.energy_gain_mult)
 	result.dealt = defender.take_hit(float(rolled["damage"]))
 	if defender.perks.dodged:
@@ -38,7 +49,7 @@ static func resolve(attacker: FighterModel, defender: FighterModel, rng: RandomN
 		return result
 	if not attacker.is_ko:
 		attacker.health = minf(attacker.max_health, attacker.health + result.dealt * attacker.perks.lifesteal)
-	defender.react(HitTuning.react_power(result.kind), attacker.facing)
+	defender.react(HitTuning.react_power(result.kind), direction)
 	if not result.blocked and not defender.is_ko:
 		_roll_status(attacker, defender, def.id, result, rng)
 	return result

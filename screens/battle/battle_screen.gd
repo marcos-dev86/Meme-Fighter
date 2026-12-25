@@ -24,6 +24,7 @@ var _world := Node2D.new()
 var _presenter := BattlePresenter.new()
 var _hud := BattleHud.new()
 var _combo_views: Array[ComboView] = []
+var _shots := ProjectileView.new()
 var _inputs: Array[PlayerInput] = []
 var _menu: BattleMenu
 var _paused := false
@@ -82,6 +83,8 @@ func _build_match() -> void:
 		view.light = light
 		_world.add_child(view)
 		_presenter.views.append(view)
+	_shots.views = _presenter.views
+	_world.add_child(_shots)
 	_presenter.effects = Node2D.new()
 	_presenter.particles = ParticleField.new()
 	_presenter.particles.light = light
@@ -103,6 +106,7 @@ func _build_match() -> void:
 	_presenter.light = light
 
 	_build_hud(reduce, light)
+	_shots.sim = sim
 	_presenter.bind(sim)
 	sim.match_ended.connect(_on_match_ended)
 	for index in 2:
@@ -183,6 +187,7 @@ func advance(real_delta: float) -> void:
 	_presenter.tick(scaled, real_delta)
 	for view in _presenter.views:
 		view.sync(scaled, real_delta)
+	_shots.queue_redraw()
 	_world.transform = _presenter.camera.world_transform()
 	_hud.step(real_delta)
 	for view in _combo_views:

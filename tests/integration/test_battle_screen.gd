@@ -38,6 +38,9 @@ func test_every_fighter_builds_its_animations() -> void:
 		for i in range(1, 6):
 			if FighterSprites.texture(id, "walk%d" % i) != null:
 				walk += 1
+		for extra: String in ["walk1_a", "walk2_a", "walk3_a", "walk4_a", "walk5_a"]:
+			if FighterSprites.texture(id, extra) != null:
+				walk += 1
 		check_eq(sprites.frame_count(&"walk"), walk, "%s usa todos os passos" % id)
 
 

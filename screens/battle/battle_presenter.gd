@@ -44,6 +44,7 @@ func bind(battle: BattleSim) -> void:
 	sim.landed.connect(_on_landed)
 	sim.dashed.connect(_on_dashed)
 	sim.hit_landed.connect(_on_hit)
+	sim.projectiles.launched.connect(_on_launched)
 	sim.phase_two.connect(_on_phase_two)
 	sim.item_used.connect(_on_item_used)
 	sim.ability_triggered.connect(_on_ability)
@@ -129,6 +130,12 @@ func _on_attack_started(index: int, attack_id: StringName) -> void:
 		particles.burst(sim.fighters[index].center(), 12, 3.0, 0.3, Color(1.0, 0.8, 0.3))
 	else:
 		audio.play(&"swing", 0.35)
+
+
+func _on_launched(shot: Projectile) -> void:
+	particles.burst(shot.position, 10, 4.0, 0.3, Color(1.0, 0.75, 0.25))
+	audio.play(&"earth", 0.6)
+	camera.shake(3.0)
 
 
 func _on_landed(index: int) -> void:

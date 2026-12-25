@@ -33,3 +33,15 @@ var opponent_items: Array[StringName] = []
 
 func is_versus_humans() -> bool:
 	return kind == FREE and not opponent_is_cpu
+
+
+## Vida e força do adversário controlado pela CPU, conforme o modo e a dificuldade.
+func scale_opponent(opponent: FighterModel) -> void:
+	var level: Dictionary = DifficultyTable.params(difficulty)
+	opponent.max_health = roundf(roundf(opponent.max_health * hp_mult) * float(level["health"]))
+	opponent.health = opponent.max_health
+	var damage := dmg_mult * float(level["damage"])
+	opponent.flash_damage *= damage
+	opponent.strong_damage *= damage
+	opponent.ultimate_damage *= damage
+	opponent.status_procs.append_array(extra_procs.duplicate(true))

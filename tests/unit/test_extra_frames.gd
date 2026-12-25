@@ -1,0 +1,57 @@
+extends TestCase
+## Teste de quadros extras (Dogge e Gadigago): carga, ordem do pulo e quem ficou de fora.
+
+const TRIAL: Array[StringName] = [&"dogge", &"gadigago"]
+
+
+func test_trial_fighters_load_every_extra_frame() -> void:
+	for id in TRIAL:
+		var sprites := FighterSprites.load_for(id)
+		check_eq(sprites.frame_count(&"jump"), 5, "%s tem o pulo" % id)
+		for animation: StringName in [&"flash", &"guard", &"hurt", &"cast", &"ko", &"dash"]:
+			check_eq(sprites.frame_count(animation), 3, "%s: %s com 3 quadros" % [id, animation])
+		check_eq(sprites.frame_count(&"idle"), 8, "%s: respiração em 8 passos" % id)
+		check_eq(sprites.frame_count(&"walk"), 10, "%s: caminhada em 10 passos" % id)
+		check_eq(sprites.frame_count(&"charge"), 5, "%s: aura em 5 quadros" % id)
+		check_eq(sprites.frame_count(&"strong"), 5, "%s: gancho em 5 quadros" % id)
+		check_eq(sprites.ult_frames.size(), 3, "%s: efeito do SUPER" % id)
+		check_eq(sprites.orb_frames.size(), 3, "%s: orbe" % id)
+
+
+func test_padded_frames_keep_the_feet_on_the_floor() -> void:
+	for id in TRIAL:
+		var sprites := FighterSprites.load_for(id)
+		for i in 5:
+			var tex := sprites.frames.get_frame_texture(&"jump", i)
+			check_eq(sprites.lift(&"jump", i), (sprites.frame_height - tex.get_height()) * 0.5, "%s jump%d" % [id, i + 1])
+
+
+func test_other_fighters_are_unchanged() -> void:
+	var sprites := FighterSprites.load_for(&"orc")
+	check_eq(sprites.frame_count(&"jump"), 0, "sem pulo novo")
+	check_eq(sprites.frame_count(&"idle"), 1, "parado como antes")
+	check(sprites.extended.is_empty(), "nenhuma animação trocada")
+
+
+func test_jump_frames_follow_the_arc() -> void:
+	var setup := BattleModes.versus(&"dogge", &"gadigago", 1, false, &"medium")
+	var sim := BattleSim.new(setup, Vector2(0.75, 0.75), RandomNumberGenerator.new())
+	var model := sim.fighters[0]
+	var sprites := FighterSprites.load_for(&"dogge")
+	var motion := FighterMotion.new()
+	model.grounded = false
+	motion.track(model, 0.02)
+	check_eq(motion.frame(&"jump", model, sprites, 0.0), 0, "decolagem")
+	motion.track(model, 0.2)
+	model.velocity_y = -10.0
+	check_eq(motion.frame(&"jump", model, sprites, 0.0), 1, "subida")
+	model.velocity_y = 0.0
+	check_eq(motion.frame(&"jump", model, sprites, 0.0), 2, "topo")
+	model.velocity_y = 9.0
+	check_eq(motion.frame(&"jump", model, sprites, 0.0), 3, "queda")
+	model.grounded = true
+	motion.track(model, 0.02)
+	check(motion.is_jumping(model), "ainda aterrissando")
+	check_eq(motion.frame(&"jump", model, sprites, 0.0), 4, "aterrissagem")
+	motion.track(model, 0.2)
+	check(not motion.is_jumping(model), "voltou ao chão")

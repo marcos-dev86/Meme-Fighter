@@ -3,6 +3,25 @@ extends RefCounted
 ## Quadros e texturas de um personagem, carregados de assets/sprites-v2 sem alterar os arquivos.
 
 const ROOT := "res://assets/sprites-v2"
+## Teste de quadros extras: apagar esta pasta devolve o jogo às animações originais.
+const ROOT_EXTRA := "res://assets/sprites-v2-extra"
+## Sequências usadas por quem tem quadros extras.
+const EXTENDED: Dictionary[StringName, Array] = {
+	&"idle": ["idle", "idle_c", "idle_a", "idle_c", "idle", "idle_d", "idle_b", "idle_d"],
+	&"walk": ["walk1", "walk1_a", "walk2", "walk2_a", "walk3", "walk3_a", "walk4", "walk4_a", "walk5", "walk5_a"],
+	&"dash": ["dash_a", "dash", "dash2", "dash_b"],
+	&"flash": ["flash_a", "flash", "flash_b"],
+	&"strong": ["strong_1", "strong_2", "strong_3", "strong_4", "strong_5"],
+	&"guard": ["guard_a", "guard", "guard_b"],
+	&"hurt": ["hurt_a", "hurt", "hurt_b"],
+	&"charge": ["charge", "charge_a", "charge_c", "charge_b", "charge_d"],
+	&"cast": ["cast_a", "cast", "cast_b"],
+	&"ko": ["ko_a", "ko", "ko_b"],
+	&"recover": ["cast_b"],
+	&"intro": ["exp1", "exp1_a", "exp1_b", "exp2", "exp3", "exp3_a", "exp3_b", "exp4"],
+	&"victory": ["exp1", "exp1_a", "exp1_b", "exp2", "exp3", "exp3_a", "exp3_b", "exp4", "front", "back"],
+}
+const JUMP_POSES: Array[String] = ["jump1", "jump2", "jump3", "jump4", "jump5"]
 const EXPRESSIONS: Array[String] = ["exp1", "exp2", "exp3", "exp4"]
 ## Faixa de baixo da imagem usada para achar o centro dos pés.
 const FEET_BAND := 0.14
@@ -11,6 +30,12 @@ var id: StringName
 var frames := SpriteFrames.new()
 ## Deslocamento horizontal (em px da textura) do apoio do personagem, por animação e quadro.
 var anchors: Dictionary[StringName, PackedFloat32Array] = {}
+## Correção vertical dos quadros com folga em cima (o pé continua no chão).
+var lifts: Dictionary[StringName, PackedFloat32Array] = {}
+## Animações que receberam quadros extras.
+var extended: Dictionary[StringName, bool] = {}
+var ult_frames: Array[Texture2D] = []
+var orb_frames: Array[Texture2D] = []
 var frame_height := 200.0
 var portrait: Texture2D
 var ult_effect: Texture2D
@@ -27,7 +52,10 @@ static func load_for(fighter_id: StringName) -> FighterSprites:
 
 
 static func pose_path(fighter_id: StringName, pose: String) -> String:
-	return "%s/%s/%s.png" % [ROOT, fighter_id, pose]
+	var path := "%s/%s/%s.png" % [ROOT, fighter_id, pose]
+	if ResourceLoader.exists(path):
+		return path
+	return "%s/%s/%s.png" % [ROOT_EXTRA, fighter_id, pose]
 
 
 static func texture(fighter_id: StringName, pose: String) -> Texture2D:
@@ -49,6 +77,11 @@ func frame_count(animation: StringName) -> int:
 
 func anchor(animation: StringName, frame: int) -> float:
 	var list: PackedFloat32Array = anchors.get(animation, PackedFloat32Array())
+	return list[frame] if frame >= 0 and frame < list.size() else 0.0
+
+
+func lift(animation: StringName, frame: int) -> float:
+	var list: PackedFloat32Array = lifts.get(animation, PackedFloat32Array())
 	return list[frame] if frame >= 0 and frame < list.size() else 0.0
 
 
@@ -83,30 +116,77 @@ func _load(fighter_id: StringName) -> void:
 	var victory := EXPRESSIONS.duplicate()
 	victory.append_array(["front", "back"])
 	_add(&"victory", victory)
+	if texture(id, JUMP_POSES[0]) != null:
+		_add(&"jump", JUMP_POSES)
+	_effect_frames(ult_frames, ult_effect, "ult")
+	_effect_frames(orb_frames, orb, "orb")
 	for face: String in ["face1", "face2", "face3", "face4"]:
 		var found := texture(id, face)
 		if found != null:
 			faces.append(found)
 
 
+func _effect_frames(into: Array[Texture2D], first: Texture2D, pose: String) -> void:
+	if first == null:
+		return
+	into.append(first)
+	for suffix: String in ["_a", "_b"]:
+		var found := texture(id, pose + suffix)
+		if found != null:
+			into.append(found)
+
+
 ## Só entram as poses que existem; animação sem nenhuma cai na pose parada.
 func _add(animation: StringName, poses: Array[String], center_on_body: bool = false) -> void:
+	var sequence: Array[String] = poses
+	# A volta do SUPER só troca quando ela é a própria pose de cast.
+	if _has_extras(animation) and (animation != &"recover" or poses[0] == "cast"):
+		sequence.assign(EXTENDED[animation])
+		extended[animation] = true
 	var textures: Array[Texture2D] = []
-	for pose in poses:
+	var names: Array[String] = []
+	for pose in sequence:
 		var found := texture(id, pose)
 		if found != null:
 			textures.append(found)
+			names.append(pose)
 	if textures.is_empty():
 		var fallback := texture(id, "idle")
 		if fallback == null:
 			return
 		textures.append(fallback)
+		names.append("idle")
 	frames.add_animation(animation)
 	var offsets := PackedFloat32Array()
-	for tex in textures:
-		frames.add_frame(animation, tex)
-		offsets.append(_support_offset(tex, center_on_body))
+	var raised := PackedFloat32Array()
+	for i in textures.size():
+		frames.add_frame(animation, textures[i])
+		var source := texture(id, _anchor_pose(names[i]))
+		offsets.append(_support_offset(source if source != null else textures[i], center_on_body))
+		var extra := pose_path(id, names[i]).begins_with(ROOT_EXTRA)
+		raised.append((frame_height - textures[i].get_height()) * 0.5 if extra else 0.0)
 	anchors[animation] = offsets
+	lifts[animation] = raised
+
+
+func _has_extras(animation: StringName) -> bool:
+	if not EXTENDED.has(animation):
+		return false
+	for pose: String in EXTENDED[animation]:
+		if pose_path(id, pose).begins_with(ROOT_EXTRA) and texture(id, pose) != null:
+			return true
+	return false
+
+
+## Quadro extra usa o apoio do original de onde saiu, para não tremer.
+func _anchor_pose(pose: String) -> String:
+	if pose.begins_with("jump") or pose == "flash_a":
+		return "idle"
+	if pose.begins_with("strong_"):
+		return "strong"
+	if pose.begins_with("walk"):
+		return pose
+	return pose.trim_suffix("_a").trim_suffix("_b")
 
 
 ## Os PNGs têm margens diferentes; alinhar pelo apoio evita o personagem tremer entre poses.

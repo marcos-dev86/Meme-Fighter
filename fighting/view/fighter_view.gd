@@ -4,9 +4,6 @@ extends Node2D
 ## O quadro é escolhido pelo tempo da luta, então hit-stop congela e o golpe fica alinhado à hitbox.
 
 const SHADER: Shader = preload("res://fighting/view/shaders/fighter.gdshader")
-const INTRO_FRAME_TIME := 0.3
-const VICTORY_FRAME_TIME := 0.22
-const DASH_FRAME_SPAN := CombatConfig.DASH_DURATION
 const STATUS_TINTS: Dictionary[StringName, Color] = {
 	&"burn": Color(1.0, 0.55, 0.15), &"freeze": Color(0.45, 0.75, 1.0),
 	&"poison": Color(0.55, 1.0, 0.35), &"stun": Color(1.0, 0.95, 0.35),
@@ -24,6 +21,7 @@ var _sprite := AnimatedSprite2D.new()
 var _overlay := Node2D.new()
 var _material := ShaderMaterial.new()
 var _clock := 0.0
+var _motion := FighterMotion.new()
 var _mood_clock := 0.0
 
 
@@ -57,8 +55,9 @@ func sync(delta: float, real_delta: float) -> void:
 	_clock += real_delta
 	_mood_clock += delta
 	position = model.feet()
+	_motion.track(model, delta)
 	var animation := _animation()
-	var frame := _frame(animation)
+	var frame := _motion.frame(animation, model, sprites, _mood_clock)
 	if _sprite.animation != animation:
 		_sprite.animation = animation
 	_sprite.frame = frame
@@ -67,7 +66,7 @@ func sync(delta: float, real_delta: float) -> void:
 	_sprite.flip_h = model.facing < 0
 	_sprite.position = Vector2(0, -reference_height() * 0.5)
 	var anchor := sprites.anchor(animation, frame)
-	_sprite.offset = Vector2(anchor if _sprite.flip_h else -anchor, 0)
+	_sprite.offset = Vector2(anchor if _sprite.flip_h else -anchor, sprites.lift(animation, frame))
 	_apply_pose(animation)
 	_apply_colors()
 	queue_redraw()
@@ -89,6 +88,8 @@ func _animation() -> StringName:
 		return &"release" if model.attack.phase == AttackState.ACTIVE else &"recover"
 	if model.dash_time > 0.0:
 		return &"dash"
+	if _motion.is_jumping(model) and model.state in [&"idle", &"walk"] and sprites.frame_count(FighterMotion.JUMP) > 0:
+		return FighterMotion.JUMP
 	match model.state:
 		&"walk":
 			return &"walk" if model.grounded else &"idle"
@@ -99,22 +100,6 @@ func _animation() -> StringName:
 		&"hurt":
 			return &"hurt"
 	return &"idle"
-
-
-func _frame(animation: StringName) -> int:
-	var count := sprites.frame_count(animation)
-	if count <= 1:
-		return 0
-	if animation == &"walk":
-		return int(model.state_time / CombatConfig.WALK_FRAME_TIME) % count
-	if animation == &"dash":
-		var progress := 1.0 - model.dash_time / DASH_FRAME_SPAN
-		return clampi(int(progress * count), 0, count - 1)
-	if animation == &"intro":
-		return int(_mood_clock / INTRO_FRAME_TIME) % count
-	if animation == &"victory":
-		return int(_mood_clock / VICTORY_FRAME_TIME) % count
-	return int(model.state_time / CombatConfig.WALK_FRAME_TIME) % count
 
 
 ## Recuo ao apanhar e a pose de concentração do SUPER (só aparência).
@@ -134,6 +119,13 @@ func _apply_pose(animation: StringName) -> void:
 			&"shake":
 				scale_to = Vector2(1.0 + 0.03 * k, 1.0 - 0.03 * k)
 				shift.x = sin(_clock * 110.0) * 3.5 * k
+	# Quem ainda não tem os quadros do gancho: o corpo agacha e sobe.
+	if not reduce and animation == &"strong" and model.attack != null and not sprites.extended.has(animation):
+		if model.attack.phase == AttackState.STARTUP:
+			scale_to = Vector2(1.06, 0.9)
+		elif model.attack.phase == AttackState.ACTIVE:
+			scale_to = Vector2(0.95, 1.09)
+			shift.y = -10.0
 	if not reduce and model.react_time > 0.0:
 		var r := model.react_time / CombatConfig.HIT_REACT_TIME
 		shift.x += model.react_direction * model.react_power * 14.0 * r
@@ -191,6 +183,8 @@ func _draw_overlay() -> void:
 		_overlay.draw_circle(Vector2.ZERO, 1.0, Color(color, 0.16 + pulse))
 		_overlay.draw_arc(Vector2.ZERO, 1.0, 0.0, TAU, 48, Color(color, 0.8), 0.025)
 		_overlay.draw_set_transform(Vector2.ZERO)
+	if model.attack != null and model.attack.def.id == &"strong" and model.attack.phase == AttackState.ACTIVE:
+		_draw_uppercut_trail(w, h, side)
 	if model.attack != null and model.attack.def.id == &"ultimate" and not model.is_ko:
 		_draw_super_effects(w, h, side)
 	if model.status.has(&"stun"):
@@ -200,22 +194,26 @@ func _draw_overlay() -> void:
 			_star(at, 9.0, Color(1.0, 0.9, 0.25))
 
 
+## Rastro em arco, de baixo para cima, na frente de quem dá o gancho.
+func _draw_uppercut_trail(w: float, h: float, side: float) -> void:
+	var center := Vector2(side * w * 0.12, -h * 0.62)
+	var from := 0.9 if side > 0.0 else PI - 0.9
+	var to := -1.3 if side > 0.0 else PI + 1.3
+	_overlay.draw_arc(center, h * 0.42, from, to, 24, Color(1.0, 0.75, 0.25, 0.35), 16.0, true)
+	_overlay.draw_arc(center, h * 0.44, from, to, 24, Color(1.0, 0.97, 0.8, 0.85), 4.0, true)
+
+
+## O orbe cresce na mão enquanto concentra; o disparo em si é o projétil (ProjectileView).
 func _draw_super_effects(w: float, h: float, side: float) -> void:
-	var middle := -h * 0.5
-	if model.attack.phase == AttackState.STARTUP:
-		if sprites.orb != null:
-			var grow := clampf(model.attack.time / maxf(0.01, model.attack.def.startup), 0.0, 1.0)
-			var size := w * (0.15 + 0.35 * grow)
-			_texture(sprites.orb, Vector2(side * w * 0.34, middle), size, side < 0.0, 0.9)
+	if model.attack.phase != AttackState.STARTUP or sprites.orb_frames.is_empty():
 		return
-	if model.attack.phase != AttackState.ACTIVE:
-		return
-	var effect := sprites.ult_effect if sprites.ult_effect != null else sprites.blast_effect
-	if effect == null:
-		return
-	var width := w * model.def.ult_effect_ratio
-	var near := w * 0.25
-	_texture(effect, Vector2(side * (near + width * 0.5), middle), width, side < 0.0, 1.0)
+	var grow := clampf(model.attack.time / maxf(0.01, model.attack.def.startup), 0.0, 1.0)
+	var size := w * (0.15 + 0.35 * grow)
+	_texture(_cycle(sprites.orb_frames), Vector2(side * w * 0.34, -h * 0.5), size, side < 0.0, 0.9)
+
+
+func _cycle(textures: Array[Texture2D]) -> Texture2D:
+	return textures[int(_clock / FighterMotion.CHARGE_FRAME_TIME) % textures.size()]
 
 
 func _texture(tex: Texture2D, at: Vector2, width: float, flip: bool, alpha: float) -> void:

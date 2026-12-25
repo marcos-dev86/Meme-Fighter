@@ -11,3 +11,5 @@ recovery = 0.45
 reach = 130.0
 energy_gain = 0.0
 damage_spread = 0.1
+projectile = true
+projectile_speed = 14.0

@@ -8,6 +8,8 @@ const DASH_RANGE := 260.0
 const CHARGE_STOP_RANGE := 260.0
 const CHARGE_START_RANGE := 420.0
 const CHARGE_CHANCE := 0.02
+## O SUPER atravessa a arena, então pode ser lançado de longe.
+const ULT_RANGE := 700.0
 const FLASH_SHARE := 0.64
 
 var params: Dictionary = {}
@@ -30,12 +32,16 @@ func enrage() -> void:
 	params["shield"] = minf(0.8, float(params["shield"]) + 0.1)
 
 
-func tick(me: FighterModel, foe: FighterModel, delta: float) -> void:
+## incoming: há um SUPER voando na direção dela.
+func tick(me: FighterModel, foe: FighterModel, delta: float, incoming: bool = false) -> void:
 	if me.is_ko:
 		return
 	var distance := absf(me.position.x - foe.position.x)
-	var threatened := foe.attack != null and foe.attack.phase != AttackState.RECOVERY and distance < THREAT_RANGE
-	if threatened and me.can_act() and rng.randf() < float(params["shield"]):
+	var swinging := foe.attack != null and not foe.attack.def.projectile and foe.attack.phase != AttackState.RECOVERY
+	var threatened := incoming or (swinging and distance < THREAT_RANGE)
+	if incoming and me.energy < me.shield_cost and rng.randf() < float(params["shield"]):
+		me.jump()
+	elif threatened and me.can_act() and rng.randf() < float(params["shield"]):
 		me.set_shield(true)
 	elif me.shielding and not threatened:
 		me.set_shield(false)
@@ -65,7 +71,8 @@ func _farm_aura(me: FighterModel, distance: float) -> void:
 func _decide(me: FighterModel, foe: FighterModel, distance: float) -> void:
 	_decision_timer = rng.randf_range(float(params["react_min"]), float(params["react_max"]))
 	_move_direction = 0
-	if me.is_energy_full() and distance < THREAT_RANGE and me.can_act() and rng.randf() < float(params["ult"]):
+	var facing_foe := (foe.center_x() - me.center_x()) * me.facing > 0.0
+	if me.is_energy_full() and facing_foe and distance < ULT_RANGE and me.can_act() and rng.randf() < float(params["ult"]):
 		me.start_attack(CombatLibrary.attack(&"ultimate"))
 	elif distance < ATTACK_RANGE and me.can_act():
 		var roll := rng.randf()
@@ -73,7 +80,10 @@ func _decide(me: FighterModel, foe: FighterModel, distance: float) -> void:
 		if roll < aggression * FLASH_SHARE:
 			me.start_attack(CombatLibrary.attack(&"flash"))
 		elif roll < aggression:
-			me.start_attack(CombatLibrary.attack(&"strong"))
+			# O gancho é curto: de longe ele só bateria no ar.
+			var gap := absf(foe.center_x() - me.center_x()) - (me.hurtbox().size.x + foe.hurtbox().size.x) * 0.5
+			var close := gap < CombatLibrary.attack(&"strong").reach
+			me.start_attack(CombatLibrary.attack(&"strong" if close else &"flash"))
 		elif roll < aggression + (1.0 - aggression) * 0.5:
 			_move_direction = -me.facing
 	elif distance > DASH_RANGE and me.can_dash():

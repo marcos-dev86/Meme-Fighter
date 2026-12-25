@@ -29,7 +29,7 @@ func test_attack_timings_match_prototype() -> void:
 	check_eq([flash.startup, flash.active, flash.recovery], [0.09, 0.11, 0.17], "tempos do FLASH")
 	check_eq([strong.startup, strong.active, strong.recovery], [0.21, 0.14, 0.38], "tempos do FORTE")
 	check_eq([ultimate.startup, ultimate.active, ultimate.recovery], [0.3, 0.18, 0.45], "tempos do SUPER")
-	check_eq([flash.reach, strong.reach, ultimate.reach], [75.0, 95.0, 130.0], "alcances")
+	check_eq([flash.reach, strong.reach, ultimate.reach], [75.0, 55.0, 130.0], "alcances (gancho é o mais curto)")
 	check_eq([flash.energy_gain, strong.energy_gain, ultimate.energy_gain], [8.0, 14.0, 0.0], "energia por golpe")
 
 

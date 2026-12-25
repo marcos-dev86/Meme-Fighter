@@ -27,6 +27,7 @@ var fighters: Array[FighterModel] = []
 var brains: Array[CpuBrain] = [null, null]
 var items: Array[BattleItems] = []
 var tally := FightTally.new()
+var projectiles := ProjectileField.new()
 var rng: RandomNumberGenerator
 var phase: StringName = INTRO
 var phase_time := 0.0
@@ -50,7 +51,7 @@ func _init(battle_setup: BattleSetup, aspects: Vector2, random: RandomNumberGene
 	var player := FighterModel.new(CombatLibrary.fighter(setup.player_id), aspects.x)
 	var opponent := FighterModel.new(CombatLibrary.fighter(setup.opponent_id), aspects.y)
 	if setup.opponent_is_cpu:
-		_scale_opponent(opponent)
+		setup.scale_opponent(opponent)
 		brains[1] = CpuBrain.new(setup.difficulty, rng)
 	fighters = [player, opponent]
 	FighterAbilities.apply(player, rng)
@@ -113,6 +114,7 @@ func step(delta: float, real_delta: float) -> void:
 		for fighter in fighters:
 			fighter.tick_visuals(delta)
 			fighter.settle(delta)
+		projectiles.step(delta)
 		if phase == ROUND_END:
 			phase_time -= real_delta
 			if phase_time <= 0.0:
@@ -143,7 +145,7 @@ func _step_fight(delta: float) -> void:
 		if brains[index] == null:
 			_apply_held(index, delta)
 		else:
-			brains[index].tick(fighters[index], fighters[1 - index], delta)
+			brains[index].tick(fighters[index], fighters[1 - index], delta, projectiles.threatens(index, fighters[index]))
 	_step_cpu_items(delta)
 	for fighter in fighters:
 		fighter.update(delta)
@@ -152,7 +154,12 @@ func _step_fight(delta: float) -> void:
 	_check_phase_two()
 	_announce_actions()
 	for index in 2:
-		_resolve_hit(index)
+		var melee := CombatResolver.resolve(fighters[index], fighters[1 - index], rng)
+		if melee != null:
+			melee.attacker_index = index
+			_register_hit(melee)
+	for result in projectiles.update(fighters, delta, rng):
+		_register_hit(result)
 	if fighters[0].is_ko or fighters[1].is_ko:
 		_end_round(false)
 
@@ -223,14 +230,10 @@ func _announce_actions() -> void:
 		_seen_grounded[index] = fighter.grounded
 
 
-func _resolve_hit(index: int) -> void:
-	var result := CombatResolver.resolve(fighters[index], fighters[1 - index], rng)
-	if result == null:
-		return
+func _register_hit(result: HitResult) -> void:
 	if result.dodged:
 		return
-	result.attacker_index = index
-	tally.hit(index == 0, result.dealt, result.blocked, result.attack_id)
+	tally.hit(result.attacker_index == 0, result.dealt, result.blocked, result.attack_id)
 	hit_landed.emit(result)
 
 
@@ -281,15 +284,5 @@ func _start_round() -> void:
 	_seen_attacks = [null, null]
 	_seen_grounded = [true, true]
 	_seen_dash = [false, false]
+	projectiles.clear()
 	round_started.emit(round_number)
-
-
-func _scale_opponent(opponent: FighterModel) -> void:
-	var level: Dictionary = DifficultyTable.params(setup.difficulty)
-	opponent.max_health = roundf(roundf(opponent.max_health * setup.hp_mult) * float(level["health"]))
-	opponent.health = opponent.max_health
-	var damage := setup.dmg_mult * float(level["damage"])
-	opponent.flash_damage *= damage
-	opponent.strong_damage *= damage
-	opponent.ultimate_damage *= damage
-	opponent.status_procs.append_array(setup.extra_procs.duplicate(true))
