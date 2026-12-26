@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Ciclo de andar com as duas pernas se mexendo (Dogge e Soldado).
+"""Ciclo de andar com as duas pernas se mexendo (Dogge, Soldado e Gadigago).
 
-Nos quadros originais desses dois a mesma perna fica sempre na frente. Aqui o
+Nos quadros originais desses três a mesma perna fica sempre na frente. Aqui o
 tronco vem de um walk original e a perna é recortada dele e usada duas vezes:
 de perto e de longe (mais escura), meio ciclo atrasada.
 Saída: assets/sprites-v2-extra/<personagem>/stride_0..stride_9.png.
@@ -78,11 +78,11 @@ def outlined(layers, hip):
     return Image.fromarray(out, "RGBA")
 
 
-def merge_hip(canvas, leg, hip):
+def merge_hip(canvas, leg, hip, radius=27):
     """Cola a perna no tronco sem deixar riscos de contorno soltos dentro da bacia."""
     under, over = np.array(canvas), np.array(leg)
     ys, xs = np.mgrid[0:over.shape[0], 0:over.shape[1]]
-    near = (xs - hip[0]) ** 2 + (ys - hip[1]) ** 2 < 27 ** 2
+    near = (xs - hip[0]) ** 2 + (ys - hip[1]) ** 2 < radius ** 2
     stray = near & (over[..., 3] > 0) & (over[..., :3].astype(int).sum(2) < 200)
     over[stray & (under[..., 3] > 250) & (under[..., :3].astype(int).sum(2) > 200)] = 0
     canvas.alpha_composite(Image.fromarray(over, "RGBA"))
@@ -115,6 +115,25 @@ def leg_layers(cfg, parts, hip, ankle, toe_tilt):
         place(parts["thigh"], cfg["hip"], hip, a - direction(thigh)),
         place(parts["shin"], cfg["shin_knee"], knee, direction(foot_at - knee) - direction(shin)),
         place(parts["foot"], cfg["foot_ankle"], foot_at, toe_tilt),
+    ]
+
+
+def stretch(layer, pivot, end, target, target_end, width):
+    """Gira e estica a perna inteira para ligar o quadril ao tornozelo (perna curta, sem joelho)."""
+    base, wanted = np.subtract(end, pivot), np.subtract(target_end, target)
+    turn = lambda a: np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1.0]])
+    matrix = np.array([[1, 0, target[0]], [0, 1, target[1]], [0, 0, 1.0]]) @ turn(direction(wanted)) \
+        @ np.diag((np.linalg.norm(wanted) / np.linalg.norm(base), width, 1.0)) @ turn(-direction(base)) \
+        @ np.array([[1, 0, -pivot[0]], [0, 1, -pivot[1]], [0, 0, 1.0]])
+    inverse = np.linalg.inv(matrix)
+    image = Image.fromarray(layer, "RGBA")
+    return image.transform(image.size, Image.Transform.AFFINE, tuple(inverse[:2].ravel()), Image.Resampling.NEAREST)
+
+
+def stubby_layers(cfg, parts, hip, ankle, toe_tilt):
+    return [
+        stretch(parts["leg"], cfg["hip"], cfg["leg_ankle"], hip, ankle, cfg.get("thickness", 1.0)),
+        place(parts["foot"], cfg["foot_ankle"], ankle, toe_tilt),
     ]
 
 
@@ -188,7 +207,42 @@ SOLDIER = {
     "shadow": 196,
 }
 
-CHARACTERS = {"dogge": DOGGE, "soldier": SOLDIER}
+# ---------------------------------------------------------------- Gadigago (walk3.png, tênis do walk4)
+def gadigago_torso(img, phase):
+    """O nugget inteiro com os punhos, que balançam ao contrário das pernas."""
+    keep = mask_of(img.shape, [(42, 139), (94, 139), (90, 147), (81, 153), (68, 157), (58, 155), (48, 148)])
+    keep |= mask_of(img.shape, [(18, 100), (64, 100), (66, 140), (58, 147), (42, 147), (24, 141)])
+    keep |= mask_of(img.shape, [(92, 139), (124, 139), (119, 146), (97, 147)])
+    keep[:140] = True
+    swing = 5.0 * np.cos(2 * np.pi * phase)
+    return warp(cut(img, keep), [(34, 130, swing, 0), (48, 134, swing, 0), (114, 132, -swing * 0.8, 0)],
+                [(75, 50), (90, 90), (80, 125), (60, 70), (72, 148)])
+
+
+GADIGAGO = {
+    "source": "walk3",
+    "hip": (74.0, 148.0),
+    "leg_ankle": (96.0, 178.0),
+    "leg": [(62, 147), (78, 143), (91, 148), (99, 157), (103, 166), (104, 173), (100, 178), (91, 183), (85, 180),
+            (77, 168), (66, 161), (60, 153)],
+    # O tênis do walk3 está empinado; o do walk4 já vem reto.
+    "foot_from": "walk4",
+    "foot": [(160, 174), (164, 170), (171, 171), (177, 170), (180, 165), (187, 167), (191, 171), (198, 174),
+             (202, 181), (198, 186), (185, 185), (175, 183), (161, 181)],
+    "foot_ankle": (174.0, 171.0),
+    "layers": stubby_layers,
+    "thickness": 1.15, "hip_radius": 12,
+    "torso": gadigago_torso,
+    "far_hip": (-7.0, -2.0),
+    "near_tint": None,
+    "far_tint": {"leg": (0.82, 0.55, 0.45), "foot": (0.74, 0.74, 0.74)},
+    "center": -5.0, "ground": 179.0, "stride": 25.0, "lift": 13.0, "bob": 4.0, "arm_top": 0,
+    "shadow": 193, "oval_shadow": True,
+    # O quadro pronto ocupa a mesma moldura do walk2, que dá o apoio no jogo.
+    "canvas": "walk2", "shift": 78,
+}
+
+CHARACTERS = {"dogge": DOGGE, "soldier": SOLDIER, "gadigago": GADIGAGO}
 
 
 def ground_shadow(cfg, img, ankles):
@@ -202,7 +256,10 @@ def ground_shadow(cfg, img, ankles):
     draw = ImageDraw.Draw(layer)
     for ankle in ankles:
         x = int(round(ankle[0]))
-        draw.rectangle([x - 14, row, x + 26, row + 2], fill=color)
+        if cfg.get("oval_shadow"):
+            draw.ellipse([x - 18, row - 1, x + 28, row + 5], fill=color)
+        else:
+            draw.rectangle([x - 14, row, x + 26, row + 2], fill=color)
     return layer
 
 
@@ -210,7 +267,13 @@ def build(char, force):
     cfg = CHARACTERS[char]
     img = np.array(Image.open(SRC / char / f"{cfg['source']}.png").convert("RGBA"))
     colors = palette_of(img)
-    parts = {name: cut(img, mask_of(img.shape, cfg[name])) for name in ("thigh", "shin", "foot")}
+    layers = cfg.get("layers", leg_layers)
+    parts = {name: cut(img, mask_of(img.shape, cfg[name])) for name in ("thigh", "shin", "leg") if name in cfg}
+    feet = img
+    if "foot_from" in cfg:
+        feet = np.array(Image.open(SRC / char / f"{cfg['foot_from']}.png").convert("RGBA"))
+        feet = np.array(Image.fromarray(feet).crop((0, 0, img.shape[1], img.shape[0])))
+    parts["foot"] = cut(feet, mask_of(feet.shape, cfg["foot"]))
     for name in cfg.get("drop_red", ()):
         rgb = parts[name][..., :3].astype(int)
         red = (rgb[..., 0] > 80) & (rgb[..., 0] > 2 * rgb[..., 1]) & (parts[name][..., 3] > 0)
@@ -238,16 +301,24 @@ def build(char, force):
         far_ankle, far_tilt = ankle_at(cfg, (phase + 0.5) % 1.0, hip[0] + cfg["center"])
         near_ankle, near_tilt = ankle_at(cfg, phase, hip[0] + cfg["center"])
         canvas = ground_shadow(cfg, img, (far_ankle, near_ankle))
-        canvas.alpha_composite(outlined(leg_layers(cfg, far, far_hip, far_ankle, far_tilt), far_hip))
+        canvas.alpha_composite(outlined(layers(cfg, far, far_hip, far_ankle, far_tilt), far_hip))
         canvas.alpha_composite(place(upper, (0, 0), bob, 0.0))
-        merge_hip(canvas, outlined(leg_layers(cfg, near, near_hip, near_ankle, near_tilt), near_hip), near_hip)
+        merge_hip(canvas, outlined(layers(cfg, near, near_hip, near_ankle, near_tilt), near_hip), near_hip,
+                  cfg.get("hip_radius", 27))
         if cfg["arm_top"]:
             # O braço de perto continua na frente da coxa.
             arm = np.array(place(upper, (0, 0), bob, 0.0))
             arm[cfg["arm_top"]:] = 0
             arm[:, :int(hip[0])] = 0
             canvas.alpha_composite(Image.fromarray(arm, "RGBA"))
-        close_outline(canvas).save(path, optimize=True)
+        frame = close_outline(canvas)
+        if "canvas" in cfg:
+            with Image.open(SRC / char / f"{cfg['canvas']}.png") as sized:
+                moved = Image.new("RGBA", sized.size)
+            moved.alpha_composite(frame.crop((0, 0, min(frame.width, moved.width - cfg["shift"]), frame.height)),
+                                  (cfg["shift"], 0))
+            frame = moved
+        frame.save(path, optimize=True)
 
 
 if __name__ == "__main__":

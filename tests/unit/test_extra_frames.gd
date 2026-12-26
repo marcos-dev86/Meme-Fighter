@@ -3,7 +3,9 @@ extends TestCase
 
 const TRIAL: Array[StringName] = [&"dogge", &"gadigago", &"orc", &"soldier"]
 ## Quem tem o andar refeito, com as duas pernas se mexendo.
-const STRIDING: Array[StringName] = [&"dogge", &"soldier"]
+const STRIDING: Array[StringName] = [&"dogge", &"gadigago", &"soldier"]
+## Quem tem a aura de seis quadros feita a partir das artes do autor.
+const AURA: Array[StringName] = [&"orc", &"soldier"]
 
 
 func test_trial_fighters_load_every_extra_frame() -> void:
@@ -16,7 +18,7 @@ func test_trial_fighters_load_every_extra_frame() -> void:
 		check_eq(sprites.frame_count(&"dash"), 4 if id == &"orc" else 3, "%s: investida" % id)
 		check_eq(sprites.frame_count(&"idle"), 8, "%s: respiração em 8 passos" % id)
 		check_eq(sprites.frame_count(&"walk"), 10, "%s: caminhada em 10 passos" % id)
-		check_eq(sprites.frame_count(&"charge"), 5, "%s: aura em 5 quadros" % id)
+		check_eq(sprites.frame_count(&"charge"), 6 if id in AURA else 5, "%s: quadros da aura" % id)
 		check_eq(sprites.frame_count(&"strong"), 5, "%s: gancho em 5 quadros" % id)
 		check_eq(sprites.ult_frames.size(), 3, "%s: efeito do SUPER" % id)
 		check_eq(sprites.orb_frames.size(), 3, "%s: orbe" % id)
@@ -30,6 +32,22 @@ func test_striding_fighters_use_the_new_walk_cycle() -> void:
 			check(path.ends_with("%s/stride_%d.png" % [id, i]), "%s passo %d: %s" % [id, i, path])
 			# Apoio fixo: o corpo não treme de um passo para o outro.
 			check_eq(sprites.anchor(&"walk", i), sprites.anchor(&"walk", 0), "%s apoio %d" % [id, i])
+
+
+func test_new_aura_stays_centered_on_the_feet() -> void:
+	for id in AURA:
+		var sprites := FighterSprites.load_for(id)
+		for i in 6:
+			var tex := sprites.frames.get_frame_texture(&"charge", i)
+			check(tex.resource_path.ends_with("%s/%s.png" % [id, FighterSprites.AURA_POSES[i]]), "%s aura %d" % [id, i])
+			check_eq(sprites.anchor(&"charge", i), 0.0, "%s aura %d sem tremer" % [id, i])
+			check_eq(sprites.lift(&"charge", i), (sprites.frame_height - tex.get_height()) * 0.5, "%s aura %d no chão" % [id, i])
+
+
+func test_orc_is_about_as_tall_as_the_soldier() -> void:
+	var orc := CombatLibrary.fighter(&"orc").draw_width / FighterLayout.aspect(&"orc")
+	var soldier := CombatLibrary.fighter(&"soldier").draw_width / FighterLayout.aspect(&"soldier")
+	check(absf(orc - soldier) / soldier < 0.1, "Orc %.0f, Soldado %.0f" % [orc, soldier])
 
 
 func test_padded_frames_keep_the_feet_on_the_floor() -> void:

@@ -56,6 +56,18 @@ func test_versus_selection_respects_unlock_rules_by_side_and_mode() -> void:
 	check(source.contains("if requires_unlock and not ProfileData.is_fighter_unlocked(fighter_id)"), "lutadores bloqueados são filtrados conforme a regra do protótipo")
 	check(source.contains("_prepare_versus_cursor()"), "cursor migra para o primeiro lutador permitido ao trocar de jogador")
 
+func test_versus_offers_every_fighter_for_testing() -> void:
+	var menu: Control = (load(MAIN_PATH) as GDScript).new()
+	menu.set("versus_mode", "2p")
+	for side: int in [1, 2]:
+		menu.set("versus_pick_side", side)
+		var offered: Array = menu.call("_versus_pickable_fighters")
+		check_eq(offered.size(), CombatLibrary.FIGHTER_IDS.size(), "lado %d: todos os lutadores" % side)
+		for id: StringName in CombatLibrary.FIGHTER_IDS:
+			check(offered.has(String(id)), "lado %d: %s" % [side, id])
+			check(FighterSprites.texture(id, "idle") != null, "%s tem sprite" % id)
+	menu.free()
+
 func test_pc_pause_and_language_actions_record_real_achievement_events() -> void:
 	var source := FileAccess.get_file_as_string(MAIN_PATH)
 	check(source.contains('ProfileData.add_stat("pauses", 1)'), "pausar uma luta conta para a conquista correspondente")

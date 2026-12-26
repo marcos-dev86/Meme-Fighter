@@ -26,6 +26,9 @@ const STRIDE_POSES: Array[String] = [
 	"stride_0", "stride_1", "stride_2", "stride_3", "stride_4",
 	"stride_5", "stride_6", "stride_7", "stride_8", "stride_9",
 ]
+## Aura de seis quadros (arte-chave do autor). Só existe para quem tem o charge_e.
+## Ela já vem centrada nos pés, por isso não usa o apoio de outro quadro.
+const AURA_POSES: Array[String] = ["charge_a", "charge_b", "charge_c", "charge_d", "charge_e", "charge_f"]
 const JUMP_POSES: Array[String] = ["jump1", "jump2", "jump3", "jump4", "jump5"]
 const EXPRESSIONS: Array[String] = ["exp1", "exp2", "exp3", "exp4"]
 ## Faixa de baixo da imagem usada para achar o centro dos pés.
@@ -144,8 +147,12 @@ func _effect_frames(into: Array[Texture2D], first: Texture2D, pose: String) -> v
 ## Só entram as poses que existem; animação sem nenhuma cai na pose parada.
 func _add(animation: StringName, poses: Array[String], center_on_body: bool = false) -> void:
 	var sequence: Array[String] = poses
+	var aura := animation == &"charge" and texture(id, AURA_POSES[4]) != null
 	# A volta do SUPER só troca quando ela é a própria pose de cast.
-	if animation == &"walk" and texture(id, STRIDE_POSES[0]) != null:
+	if aura:
+		sequence = AURA_POSES
+		extended[animation] = true
+	elif animation == &"walk" and texture(id, STRIDE_POSES[0]) != null:
 		sequence = STRIDE_POSES
 		extended[animation] = true
 	elif _has_extras(animation) and (animation != &"recover" or poses[0] == "cast"):
@@ -170,7 +177,7 @@ func _add(animation: StringName, poses: Array[String], center_on_body: bool = fa
 	for i in textures.size():
 		frames.add_frame(animation, textures[i])
 		var source := texture(id, _anchor_pose(names[i]))
-		offsets.append(_support_offset(source if source != null else textures[i], center_on_body))
+		offsets.append(0.0 if aura else _support_offset(source if source != null else textures[i], center_on_body))
 		var extra := pose_path(id, names[i]).begins_with(ROOT_EXTRA)
 		raised.append((frame_height - textures[i].get_height()) * 0.5 if extra else 0.0)
 	anchors[animation] = offsets

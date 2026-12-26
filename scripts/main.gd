@@ -44,8 +44,14 @@ const FIGHTER_NAMES := {
 	"dogking": "REI DOS CÃES", "tank": "TANK", "ninja": "SOMBRA", "poseidon": "KUROSHIO",
 	"mystic": "ENCAPUZADO", "green_dragon": "DRAGÃO DA FLORESTA", "ice_dragon": "DRAGÃO DO GELO",
 	"shadow_dragon": "DRAGÃO SOMBRIO", "troll_face": "TROLL FACE", "cara_tranquilo": "CARA TRANQUILO",
-	"sahur": "TOCÃO", "sahur_god": "SAHUR GOD", "sahur_evil": "SAHUR EVIL"
+	"sahur": "TOCÃO", "sahur_god": "SAHUR GOD", "sahur_evil": "SAHUR EVIL", "sea_beast": "SEA BEAST"
 }
+## A pedido do autor, para testar: no Versus todos os lutadores ficam liberados, inclusive o
+## chefe Sea Beast. Campanha, Torre e loja continuam cobrando os desbloqueios.
+## Volte para false antes de publicar.
+const VERSUS_ALL_FIGHTERS := true
+const VERSUS_COLUMNS := 6
+const VERSUS_DIRECTION_KEYS: Array[Key] = [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_A, KEY_D, KEY_W, KEY_S]
 const STAGE_COUNT := 13
 const STAGE_NAMES := ["Montanhas", "Vila", "Rio Outonal", "Vulcão", "Neve", "Trevas", "Ilha Misteriosa", "Cassino", "Floresta", "Acampamento", "Praia", "Caverna", "Mar Aberto"]
 const BATTLE_SCENE: PackedScene = preload("res://screens/battle/battle_screen.tscn")
@@ -155,6 +161,13 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_render)
 	_render()
 
+## Na escolha do lutador as setas são lidas antes do foco dos botões,
+## senão elas movem só o foco e o personagem escolhido não muda.
+func _input(event: InputEvent) -> void:
+	if page == "versus" and versus_step == "characters" and event is InputEventKey:
+		if (event as InputEventKey).keycode in VERSUS_DIRECTION_KEYS:
+			_unhandled_input(event)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey):
 		return
@@ -186,16 +199,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif key in [KEY_RIGHT, KEY_D]:
 		index = posmod(index + 1, pickable.size())
 	elif key in [KEY_UP, KEY_W]:
-		index = posmod(index - 5, pickable.size())
+		index = posmod(index - VERSUS_COLUMNS, pickable.size())
 	elif key in [KEY_DOWN, KEY_S]:
-		index = posmod(index + 5, pickable.size())
+		index = posmod(index + VERSUS_COLUMNS, pickable.size())
 	elif key in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
 		_confirm_versus_character()
 		get_viewport().set_input_as_handled()
 		return
 	elif key == KEY_BACKSPACE and versus_pick_side == 2:
 		versus_pick_side = 1
-		versus_cursor = selected_character
+		versus_cursor = versus_locked_p1
 		versus_armed = true
 		_render()
 		get_viewport().set_input_as_handled()
@@ -1048,6 +1061,8 @@ func _draw_fighter_select(parent: VBoxContainer) -> void:
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var preview := _make_panel(row, Color(0.025, 0.03, 0.09, 0.84), BLUE if versus_pick_side == 1 else Color(1.0, 0.36, 0.30), 10)
 	preview.custom_minimum_size = Vector2(210, 0)
+	# Painéis laterais estreitos deixam a grade inteira visível.
+	(preview.get_parent() as Control).size_flags_horizontal = Control.SIZE_FILL
 	preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_label(preview, "P1" if versus_pick_side == 1 else ("CPU" if versus_mode == "cpu" else "P2"), 12, BLUE if versus_pick_side == 1 else Color(1.0, 0.45, 0.38), true)
 	_image(preview, _fighter_asset_path(versus_cursor, "portrait"), 150, 190)
@@ -1064,19 +1079,29 @@ func _draw_fighter_select(parent: VBoxContainer) -> void:
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	center.add_child(scroll)
 	var grid := GridContainer.new()
-	grid.columns = 5
+	grid.columns = VERSUS_COLUMNS
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 6)
 	grid.add_theme_constant_override("v_separation", 6)
-	scroll.add_child(grid)
+	# Folga para o destaque animado do quadro não ser cortado na borda.
+	var padding := MarginContainer.new()
+	padding.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for side: String in ["margin_left", "margin_top", "margin_right", "margin_bottom"]:
+		padding.add_theme_constant_override(side, 8)
+	scroll.add_child(padding)
+	padding.add_child(grid)
 	for id: String in _versus_pickable_fighters():
 		var tile := Button.new()
 		tile.name = "Fighter_" + id
 		tile.custom_minimum_size = Vector2(96, 86)
 		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tile.focus_mode = Control.FOCUS_ALL
-		tile.icon = load("res://assets/avatars/%s.png" % id) if ResourceLoader.exists("res://assets/avatars/%s.png" % id) else null
+		var avatar := "res://assets/avatars/%s.png" % id
+		tile.icon = load(avatar if ResourceLoader.exists(avatar) else _fighter_asset_path(id, "portrait"))
 		tile.add_theme_constant_override("icon_max_width", 54)
+		tile.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		tile.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		tile.expand_icon = true
 		tile.text = str(FIGHTER_NAMES.get(id, id.to_upper()))
 		tile.clip_text = true
 		tile.add_theme_font_size_override("font_size", 9)
@@ -1094,9 +1119,10 @@ func _draw_fighter_select(parent: VBoxContainer) -> void:
 		grid.add_child(tile)
 	var slot := _make_panel(row, Color(0.025, 0.03, 0.09, 0.72), BLUE, 10)
 	slot.custom_minimum_size = Vector2(160, 0)
+	(slot.get_parent() as Control).size_flags_horizontal = Control.SIZE_FILL
 	slot.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_label(slot, _t("vs_slot_p1"), 12, BLUE, true)
-	var p1_preview_id := selected_character
+	var p1_preview_id := selected_character if versus_pick_side == 1 else versus_locked_p1
 	if versus_pick_side == 1 and versus_armed:
 		p1_preview_id = versus_cursor
 	_image(slot, _fighter_asset_path(p1_preview_id, "portrait"), 112, 146)
@@ -1107,17 +1133,20 @@ func _draw_fighter_select(parent: VBoxContainer) -> void:
 		_label(slot, _t("vs_slot_waiting"), 10, Color(0.8, 0.84, 0.92), true)
 	var actions := _hbox(parent, 10)
 	if versus_pick_side == 2:
-		_button(actions, "← VOLTAR AO P1", func(): versus_pick_side = 1; versus_cursor = selected_character; versus_armed = true; _render(), "ghost", 190, 38)
+		_button(actions, "← VOLTAR AO P1", func(): versus_pick_side = 1; versus_cursor = versus_locked_p1; versus_armed = true; _render(), "ghost", 190, 38)
 	_button(actions, "CONFIRMAR LUTADOR", func(): _confirm_versus_character(), "primary", 250, 42)
 	_label(parent, _t("vs_keyboard_hint"), 10, GOLD_LIGHT, true)
 
 func _versus_pickable_fighters() -> Array[String]:
 	var result: Array[String] = []
 	var requires_unlock := versus_pick_side == 1 or versus_mode != "cpu"
+	requires_unlock = requires_unlock and not VERSUS_ALL_FIGHTERS
 	for fighter_id: String in FIGHTERS:
 		if requires_unlock and not ProfileData.is_fighter_unlocked(fighter_id):
 			continue
 		result.append(fighter_id)
+	if VERSUS_ALL_FIGHTERS:
+		result.append("sea_beast")
 	return result
 
 func _preview_versus_character(id: String) -> void:
@@ -1144,7 +1173,9 @@ func _confirm_versus_character() -> void:
 		_render()
 		return
 	if versus_pick_side == 1:
-		selected_character = versus_cursor
+		# Um lutador bloqueado vale só para o Versus; a campanha mantém o anterior.
+		if ProfileData.is_fighter_unlocked(versus_cursor):
+			selected_character = versus_cursor
 		versus_locked_p1 = versus_cursor
 		versus_pick_side = 2
 		versus_cursor = rival_character
@@ -2030,7 +2061,7 @@ func _draw_pause_overlay() -> void:
 
 func _start_versus(with_items: bool) -> void:
 	var difficulty := StringName(str(options_values.get("difficulty", "medium")))
-	var setup := BattleModes.versus(StringName(selected_character), StringName(rival_character), selected_stage, training_mode or versus_mode == "cpu", difficulty)
+	var setup := BattleModes.versus(StringName(versus_locked_p1), StringName(rival_character), selected_stage, training_mode or versus_mode == "cpu", difficulty)
 	setup.training = training_mode
 	if with_items and not versus_picks.is_empty():
 		var rng := RandomNumberGenerator.new()
@@ -2100,7 +2131,7 @@ func _leave_battle(destination: String) -> void:
 	if destination == "versus":
 		versus_step = "characters" if training_mode else "mode"
 		versus_pick_side = 1
-		versus_cursor = selected_character
+		versus_cursor = versus_locked_p1
 		versus_armed = false
 		_prepare_versus_cursor()
 	_render()

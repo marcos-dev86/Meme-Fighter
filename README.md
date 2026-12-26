@@ -1,7 +1,7 @@
 # Meme Fighter RPG — versão Godot
 
 **Meme Fighter RPG** é um jogo de luta 2D com RPG de exploração, criado originalmente em React Native/Expo/TypeScript
-(rascunho: https://github.com/marcos-dev86/Meme-Fighter-Game).
+(rascunho: https://github.com/marcos-dev86/Meme-Fighter-expo).
 
 **Este projeto é o porte e a melhoria do jogo original para a Godot Engine.** O jogo não está sendo convertido linha por linha:
 está sendo **reconstruído** com a arquitetura da Godot (cenas, nós, recursos e sinais), preservando a identidade, os personagens,

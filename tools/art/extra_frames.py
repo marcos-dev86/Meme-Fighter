@@ -122,18 +122,6 @@ def orb(img, degrees, scale):
     return sample(img, cx + dx * np.cos(a) + dy * np.sin(a), cy - dx * np.sin(a) + dy * np.cos(a))
 
 
-def ball_charge(img, ball, scale, degrees, moves, pins):
-    """Aura em forma de bola nas mãos: o corpo respira e a bola pulsa."""
-    cx, cy, radius = ball
-    body = warp(img, moves, pins)
-    xs, ys = grid(img)
-    a = np.radians(degrees)
-    dx, dy = (xs - cx) / scale, (ys - cy) / scale
-    grown = sample(img, cx + dx * np.cos(a) + dy * np.sin(a), cy - dx * np.sin(a) + dy * np.cos(a))
-    grown[dx ** 2 + dy ** 2 > radius ** 2] = 0
-    return over(body, grown)
-
-
 def walk_between(first, second, t=0.5):
     """Quadro intermediário da caminhada por fluxo óptico entre dois originais."""
     import cv2
@@ -191,18 +179,12 @@ def build(char):
                 half = [(x, y, dx * 0.5, dy * 0.5) for x, y, dx, dy in moves]
                 save(warp(source, half, pins), char, f"idle_{'c' if suffix == 'a' else 'd'}")
 
-    charge = data["charge"]
+    # Orc e Soldado têm a aura feita em aura.py, a partir da arte do autor.
+    charge = data.get("charge")
     source = load(char, "charge")
-    for suffix, phase, key in (("a", 1.25, "a"), ("b", 3.75, "b"), ("c", 2.5, "a"), ("d", 5.0, "b")):
+    for suffix, phase, key in (("a", 1.25, "a"), ("b", 3.75, "b"), ("c", 2.5, "a"), ("d", 5.0, "b")) if charge else ():
         moves = charge[key]
-        if "ball" in charge:
-            scale = {"a": 1.14, "b": 1.22, "c": 1.07, "d": 1.17}[suffix]
-            frame = ball_charge(source, charge["ball"], scale, phase * 20, moves, charge["pins"])
-        elif "outline" not in charge:
-            # Aura misturada com pedras: ondula o desenho inteiro, sem separar o corpo.
-            frame = warp(flames(source, phase, charge.get("amp", 7.0)), moves, charge["pins"])
-        else:
-            frame = aura(source, charge["outline"], phase, charge.get("amp", 7.0), moves, charge["pins"])
+        frame = aura(source, charge["outline"], phase, charge.get("amp", 7.0), moves, charge["pins"])
         save(frame, char, f"charge_{suffix}")
 
     for suffix, phase, stretch in (("a", 2.1, 1.08), ("b", 4.2, 0.93)):
