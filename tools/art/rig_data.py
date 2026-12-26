@@ -121,6 +121,48 @@ SOLDIER = {
 }
 
 
+# Ninja: o pulo e o gancho saem da guarda (o idle é uma capa fechada, sem pernas).
+NINJA_SHADOW = {"top": 174, "hard": 186, "colors": [(27, 22, 38), (33, 29, 43), (20, 18, 27)], "oval": (177, 198),
+                "line": 3}
+NINJA_ARM = [(134, 122), (144, 114), (150, 122), (158, 130), (170, 134), (178, 142), (177, 152), (168, 158),
+             (154, 158), (146, 150), (146, 140), (138, 134)]
+NINJA = {
+    "source": "guard",
+    "base": (90, 184),
+    "hip": (95, 140),
+    "ground_shadow": NINJA_SHADOW,
+    "parts": {
+        "front_arm": part("torso", (140, 122), NINJA_ARM, joint=9),
+        "leg_back": part("hips", (76, 142), [
+            (44, 146), (56, 140), (80, 140), (74, 154), (62, 166), (58, 176), (62, 184), (20, 184), (20, 160),
+            (32, 152)], joint=16, cut_outline=False),
+        "foot_back": part("leg_back", (40, 166), [(18, 162), (58, 160), (64, 188), (18, 188)],
+                          exclusive=False, cut_outline=False),
+        "leg_front": part("hips", (112, 140), [
+            (100, 140), (132, 136), (142, 148), (143, 164), (136, 174), (145, 177), (145, 184), (110, 184),
+            (112, 170), (104, 160), (98, 150)], joint=12, cut_outline=False),
+        "foot_front": part("leg_front", (124, 168), [(108, 170), (146, 170), (148, 183), (110, 183)],
+                           exclusive=False, cut_outline=False),
+    },
+    "legs_below": 142,
+    "crotch": [(74, 136), (106, 136), (112, 150), (106, 168), (82, 168), (72, 150)],
+    "order": ["leg_back", "foot_back", "torso", "leg_front", "foot_front", "front_arm"],
+}
+
+# Mystic: túnica inteira, numa peça só; a capa solta balança por deformação.
+MYSTIC_SHADOW = {"top": 188, "hard": 195, "colors": [(26, 19, 50), (35, 23, 58), (40, 27, 71), (20, 11, 40)],
+                 "oval": (190, 198)}
+MYSTIC = {
+    "base": (90, 194),
+    "hip": (92, 150),
+    "ground_shadow": MYSTIC_SHADOW,
+    "parts": {},
+    "legs_below": 200,
+    "still": [(90, 60), (115, 40), (100, 100), (100, 150), (92, 185), (70, 190), (110, 190), (130, 130), (75, 110)],
+    "order": ["torso"],
+}
+
+
 def limbs(torso, rear, front, back_leg, front_leg, **extra):
     """Poses para quem tem perna + pé (Gadigago, Orc, Soldado)."""
     return {"torso": torso, "rear_arm": rear, "front_arm": front,
@@ -132,6 +174,19 @@ def dogge(torso, rear, front, back_leg, front_leg, **extra):
     return {"torso": torso, "rear_arm": rear, "front_arm": front,
             "thigh_back": (back_leg[0], 0, 0), "shin_back": (back_leg[1], 0, 0),
             "thigh_front": (front_leg[0], 0, 0), "shin_front": (front_leg[1], 0, 0), **extra}
+
+
+def ninja(torso, arm, back_leg, front_leg, **extra):
+    return {"torso": torso, "front_arm": (arm, 0, 0), "leg_back": (back_leg[0], 0, 0), "foot_back": (back_leg[1], 0, 0),
+            "leg_front": (front_leg[0], 0, 0), "foot_front": (front_leg[1], 0, 0), **extra}
+
+
+def mystic(torso, cape, **extra):
+    """cape: (dx, dy) da ponta da capa; positivo em dy desce."""
+    dx, dy = cape
+    moves = [(8, 95, dx, dy), (45, 55, dx * 0.5, dy * 0.5), (8, 165, dx, dy), (30, 130, dx * 0.6, dy * 0.6),
+             (145, 165, -dx * 0.3, dy * 0.5)]
+    return {"torso": torso, "warp": moves, **extra}
 
 
 # jump1 agacha, jump2 decola, jump3 topo, jump4 cai, jump5 aterrissa.
@@ -168,9 +223,25 @@ FRAMES = {
         "jump5": limbs((8, 0, 12), (-10, 0, -1), (30, 0, 1), (22, -30), (-26, 34), squash=(1.06, 0.92)),
         "flash_a": limbs((-6, -4, 1), (34, -4, 0), (-18, 0, 0), (0, 0), (0, 0)),
     },
+    "ninja": {
+        "jump1": ninja((6, 0, 9), 20, (14, -14), (-16, 18), squash=(1.05, 0.94)),
+        "jump2": ninja((-3, 0, -5), -30, (8, 4), (-8, -4), squash=(0.96, 1.05), airborne=True),
+        "jump3": ninja((5, 0, -2), -28, (-12, 14), (-24, 22), airborne=True),
+        "jump4": ninja((-2, 0, 0), -40, (4, 8), (-14, 12), airborne=True),
+        "jump5": ninja((8, 0, 11), 26, (16, -18), (-18, 22), squash=(1.07, 0.92)),
+        "flash_a": ninja((-6, -3, 1), 36, (0, 0), (0, 0)),
+    },
+    "mystic": {
+        "jump1": mystic((7, 0, 8), (-2, 3), squash=(1.07, 0.9)),
+        "jump2": mystic((-4, 0, -6), (4, 14), squash=(0.93, 1.08), airborne=True),
+        "jump3": mystic((4, 0, -4), (-5, -8), airborne=True),
+        "jump4": mystic((-2, 0, 0), (2, -18), squash=(0.97, 1.03), airborne=True),
+        "jump5": mystic((8, 0, 6), (-6, -4), squash=(1.1, 0.88)),
+        "flash_a": mystic((-6, -3, 1), (5, 2)),
+    },
 }
 
-RIGS = {"dogge": DOGGE, "gadigago": GADIGAGO, "orc": ORC, "soldier": SOLDIER}
+RIGS = {"dogge": DOGGE, "gadigago": GADIGAGO, "orc": ORC, "soldier": SOLDIER, "ninja": NINJA, "mystic": MYSTIC}
 
 # ---------------------------------------------------------------- Gancho (golpe forte)
 # Recortado do strong.png: o braço do soco gira de baixo para cima.
@@ -228,6 +299,39 @@ UPPERCUTS = {
         "erase": [[(108, 82), (118, 88), (123, 98), (134, 106), (134, 123), (117, 124), (110, 112), (108, 98)]],
         "order": ["torso", "arm"],
     },
+    # Ninja: corpo da guarda (sem o punho parado) com o braço do soco do strong.
+    "ninja": {
+        "source": "guard",
+        "base": (90, 184),
+        "hip": (95, 140),
+        "ground_shadow": NINJA_SHADOW,
+        "widen": 34,
+        "parts": {
+            "arm": part("torso", (142, 114), [
+                (204, 112), (216, 108), (232, 116), (244, 110), (250, 96), (260, 86), (270, 80), (282, 88),
+                (298, 92), (314, 104), (315, 152), (300, 162), (262, 164), (246, 152), (242, 140), (228, 138),
+                (206, 132)], graft=("strong", -68, -8)),
+        },
+        "legs_below": 200,
+        "erase": [NINJA_ARM],
+        "order": ["torso", "arm"],
+    },
+    "mystic": {
+        "source": "idle",
+        "base": (90, 194),
+        "hip": (92, 150),
+        "ground_shadow": MYSTIC_SHADOW,
+        # A moldura do idle é estreita para o braço esticado.
+        "widen": 34,
+        "parts": {
+            "arm": part("torso", (110, 82), [
+                (190, 90), (215, 90), (234, 88), (246, 80), (252, 70), (264, 66), (292, 66), (304, 82), (304, 112),
+                (290, 128), (262, 130), (248, 118), (238, 114), (222, 112), (204, 106), (190, 104)],
+                graft=("strong", -79, -17)),
+        },
+        "legs_below": 200,
+        "order": ["torso", "arm"],
+    },
 }
 
 
@@ -261,6 +365,20 @@ UPPERCUT_FRAMES = {
         upper((-7, 2, -3), (-52, 14, -2), (0.94, 1.09), behind=True),
         upper((-10, 0, -4), (-68, 16, -6), (0.96, 1.06), behind=True),
         upper((-2, 0, 0), (-18, 4, -2)),
+    ],
+    "ninja": [
+        upper((9, -3, 4), (60, -4, 4), (1.06, 0.9)),
+        upper((4, 0, 2), (28, 0, 2), (1.02, 0.96)),
+        upper((-7, 2, -3), (-52, 8, -2), (0.95, 1.08), behind=True),
+        upper((-10, 0, -4), (-66, 10, -6), (0.96, 1.06), behind=True),
+        upper((-2, 0, 0), (-18, 4, -2)),
+    ],
+    "mystic": [
+        upper((8, -3, 4), (60, -4, 4), (1.07, 0.9)),
+        upper((3, 0, 2), (28, 0, 2), (1.02, 0.96)),
+        upper((-6, 2, -3), (-38, 8, 0), (0.95, 1.07), behind=True),
+        upper((-9, 0, -4), (-44, 10, -2), (0.96, 1.05), behind=True),
+        upper((-2, 0, 0), (-16, 4, -2)),
     ],
     "soldier": [
         upper((5, -2, 4), (62, -4, 4), (1.05, 0.92)),

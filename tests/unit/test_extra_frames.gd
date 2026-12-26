@@ -1,11 +1,11 @@
 extends TestCase
-## Quadros extras (Dogge, Gadigago, Orc, Soldado): carga, andar refeito, pulo e quem ficou de fora.
+## Quadros extras (seis personagens): carga, andar refeito, pulo, apoio e quem ficou de fora.
 
-const TRIAL: Array[StringName] = [&"dogge", &"gadigago", &"orc", &"soldier"]
+const TRIAL: Array[StringName] = [&"dogge", &"gadigago", &"orc", &"soldier", &"ninja", &"mystic"]
 ## Quem tem o andar refeito, com as duas pernas se mexendo.
-const STRIDING: Array[StringName] = [&"dogge", &"gadigago", &"soldier"]
+const STRIDING: Array[StringName] = [&"dogge", &"gadigago", &"soldier", &"ninja"]
 ## Quem tem a aura de seis quadros feita a partir das artes do autor.
-const AURA: Array[StringName] = [&"orc", &"soldier"]
+const AURA: Array[StringName] = [&"orc", &"soldier", &"ninja", &"mystic"]
 
 
 func test_trial_fighters_load_every_extra_frame() -> void:
@@ -21,7 +21,8 @@ func test_trial_fighters_load_every_extra_frame() -> void:
 		check_eq(sprites.frame_count(&"charge"), 6 if id in AURA else 5, "%s: quadros da aura" % id)
 		check_eq(sprites.frame_count(&"strong"), 5, "%s: gancho em 5 quadros" % id)
 		check_eq(sprites.ult_frames.size(), 3, "%s: efeito do SUPER" % id)
-		check_eq(sprites.orb_frames.size(), 3, "%s: orbe" % id)
+		# O Ninja não tem esfera própria no material original.
+		check_eq(sprites.orb_frames.size(), 0 if id == &"ninja" else 3, "%s: orbe" % id)
 
 
 func test_striding_fighters_use_the_new_walk_cycle() -> void:
@@ -58,8 +59,20 @@ func test_padded_frames_keep_the_feet_on_the_floor() -> void:
 			check_eq(sprites.lift(&"jump", i), (sprites.frame_height - tex.get_height()) * 0.5, "%s jump%d" % [id, i + 1])
 
 
+## Pulo e gancho saem de outra pose: o apoio usado tem de bater com o desenho, sem teleporte.
+func test_rigged_frames_stand_where_the_fighter_is() -> void:
+	for id in TRIAL:
+		var sprites := FighterSprites.load_for(id)
+		for case: Array in [[&"jump", 0], [&"jump", 4], [&"strong", 4]]:
+			var animation: StringName = case[0]
+			var index: int = case[1]
+			var tex := sprites.frames.get_frame_texture(animation, index)
+			var drift := sprites._support_offset(tex, false) - sprites.anchor(animation, index)
+			check(absf(drift) <= 16.0, "%s %s %d deslocado em %.0f px" % [id, animation, index, drift])
+
+
 func test_other_fighters_are_unchanged() -> void:
-	var sprites := FighterSprites.load_for(&"ninja")
+	var sprites := FighterSprites.load_for(&"tank")
 	check_eq(sprites.frame_count(&"jump"), 0, "sem pulo novo")
 	check_eq(sprites.frame_count(&"idle"), 1, "parado como antes")
 	check(sprites.extended.is_empty(), "nenhuma animação trocada")

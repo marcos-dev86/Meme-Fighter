@@ -30,6 +30,12 @@ const STRIDE_POSES: Array[String] = [
 ## Ela já vem centrada nos pés, por isso não usa o apoio de outro quadro.
 const AURA_POSES: Array[String] = ["charge_a", "charge_b", "charge_c", "charge_d", "charge_e", "charge_f"]
 const JUMP_POSES: Array[String] = ["jump1", "jump2", "jump3", "jump4", "jump5"]
+## Pose de onde saíram o pulo e o gancho de quem não usa a de sempre (idle e strong).
+## O apoio dos quadros extras tem de vir dela, senão o golpe aparece deslocado.
+const JUMP_SOURCE: Dictionary[StringName, String] = {&"ninja": "guard"}
+const UPPERCUT_SOURCE: Dictionary[StringName, String] = {
+	&"orc": "idle", &"soldier": "idle", &"ninja": "guard", &"mystic": "idle",
+}
 const EXPRESSIONS: Array[String] = ["exp1", "exp2", "exp3", "exp4"]
 ## Faixa de baixo da imagem usada para achar o centro dos pés.
 const FEET_BAND := 0.14
@@ -196,9 +202,9 @@ func _has_extras(animation: StringName) -> bool:
 ## Quadro extra usa o apoio do original de onde saiu, para não tremer.
 func _anchor_pose(pose: String) -> String:
 	if pose.begins_with("jump") or pose == "flash_a":
-		return "idle"
+		return JUMP_SOURCE.get(id, "idle")
 	if pose.begins_with("strong_"):
-		return "strong"
+		return UPPERCUT_SOURCE.get(id, "strong")
 	if pose.begins_with("stride_"):
 		return "walk2"
 	if pose.begins_with("walk"):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Ciclo de andar com as duas pernas se mexendo (Dogge, Soldado e Gadigago).
+"""Ciclo de andar com as duas pernas se mexendo (Dogge, Soldado, Gadigago e Ninja).
 
-Nos quadros originais desses três a mesma perna fica sempre na frente. Aqui o
+Nos quadros originais desses quatro a mesma perna fica sempre na frente. Aqui o
 tronco vem de um walk original e a perna é recortada dele e usada duas vezes:
 de perto e de longe (mais escura), meio ciclo atrasada.
 Saída: assets/sprites-v2-extra/<personagem>/stride_0..stride_9.png.
@@ -15,6 +15,8 @@ from PIL import Image, ImageDraw
 from scipy.ndimage import binary_dilation, distance_transform_edt, label
 
 from extra_frames import warp
+from rig import Rig
+from rig_data import RIGS
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "assets/sprites-v2"
@@ -244,6 +246,38 @@ GADIGAGO = {
 
 CHARACTERS = {"dogge": DOGGE, "soldier": SOLDIER, "gadigago": GADIGAGO}
 
+# O Ninja anda agachado, com os pés afastados: cada perna dá o seu passo sem cruzar com a outra.
+# Usa o mesmo boneco de recorte do pulo (rig_data.NINJA), tirado da guarda.
+RIG_WALKS = {"ninja": {"stride": 12.0, "lift": 12.0, "arm": 7.0}}
+
+
+def step(cfg, phase):
+    """Quanto o pé anda e sobe: metade do ciclo no chão indo para trás, metade no ar."""
+    if phase < 0.5:
+        return cfg["stride"] * (1.0 - 4.0 * phase), 0.0
+    swing = (phase - 0.5) / 0.5
+    return cfg["stride"] * (2.0 * swing - 1.0), cfg["lift"] * np.sin(np.pi * swing)
+
+
+def build_rig_walk(char, force):
+    cfg = RIG_WALKS[char]
+    spec = RIGS[char]
+    rig = Rig(np.array(Image.open(SRC / char / f"{spec['source']}.png").convert("RGBA")), spec)
+    folder = OUT / char
+    folder.mkdir(parents=True, exist_ok=True)
+    for index in range(FRAMES):
+        path = folder / f"stride_{index}.png"
+        if path.exists() and not force:
+            continue
+        phase = index / FRAMES
+        frame = {"torso": (0, 0, -2.0 * abs(np.sin(2 * np.pi * phase))),
+                 "front_arm": (cfg["arm"] * np.cos(2 * np.pi * phase), 0, 0)}
+        for side, offset in (("front", 0.0), ("back", 0.5)):
+            x, lift = step(cfg, (phase + offset) % 1.0)
+            # Agachado, a perna desliza inteira: girar um apoio tão aberto faria o corpo pular.
+            frame[f"leg_{side}"] = (0, round(x), -round(lift))
+        Image.fromarray(rig.pose(frame), "RGBA").save(path, optimize=True)
+
 
 def ground_shadow(cfg, img, ankles):
     """Sombra sob cada pé, na cor da sombra desenhada no original."""
@@ -264,6 +298,9 @@ def ground_shadow(cfg, img, ankles):
 
 
 def build(char, force):
+    if char in RIG_WALKS:
+        build_rig_walk(char, force)
+        return
     cfg = CHARACTERS[char]
     img = np.array(Image.open(SRC / char / f"{cfg['source']}.png").convert("RGBA"))
     colors = palette_of(img)
@@ -322,6 +359,6 @@ def build(char, force):
 
 
 if __name__ == "__main__":
-    for name in [a for a in sys.argv[1:] if a != "--force"] or CHARACTERS:
+    for name in [a for a in sys.argv[1:] if a != "--force"] or [*CHARACTERS, *RIG_WALKS]:
         build(name, "--force" in sys.argv)
         print(name, "ok")

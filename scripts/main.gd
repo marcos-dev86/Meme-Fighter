@@ -44,13 +44,14 @@ const FIGHTER_NAMES := {
 	"dogking": "REI DOS CÃES", "tank": "TANK", "ninja": "SOMBRA", "poseidon": "KUROSHIO",
 	"mystic": "ENCAPUZADO", "green_dragon": "DRAGÃO DA FLORESTA", "ice_dragon": "DRAGÃO DO GELO",
 	"shadow_dragon": "DRAGÃO SOMBRIO", "troll_face": "TROLL FACE", "cara_tranquilo": "CARA TRANQUILO",
-	"sahur": "TOCÃO", "sahur_god": "SAHUR GOD", "sahur_evil": "SAHUR EVIL", "sea_beast": "SEA BEAST"
+	"sahur": "TOCÃO", "sahur_god": "SAHUR GOD", "sahur_evil": "SAHUR EVIL"
 }
-## A pedido do autor, para testar: no Versus todos os lutadores ficam liberados, inclusive o
-## chefe Sea Beast. Campanha, Torre e loja continuam cobrando os desbloqueios.
-## Volte para false antes de publicar.
+## A pedido do autor, para testar: no Versus todos os jogáveis ficam liberados.
+## Campanha, Torre e loja continuam cobrando os desbloqueios. Volte para false antes de publicar.
 const VERSUS_ALL_FIGHTERS := true
-const VERSUS_COLUMNS := 6
+## Chefes do modo história: não são jogáveis no Versus.
+const STORY_BOSSES: Array[String] = ["green_dragon", "ice_dragon", "shadow_dragon", "sea_beast"]
+const VERSUS_COLUMNS := 7
 const VERSUS_DIRECTION_KEYS: Array[Key] = [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_A, KEY_D, KEY_W, KEY_S]
 const STAGE_COUNT := 13
 const STAGE_NAMES := ["Montanhas", "Vila", "Rio Outonal", "Vulcão", "Neve", "Trevas", "Ilha Misteriosa", "Cassino", "Floresta", "Acampamento", "Praia", "Caverna", "Mar Aberto"]
@@ -1142,11 +1143,11 @@ func _versus_pickable_fighters() -> Array[String]:
 	var requires_unlock := versus_pick_side == 1 or versus_mode != "cpu"
 	requires_unlock = requires_unlock and not VERSUS_ALL_FIGHTERS
 	for fighter_id: String in FIGHTERS:
+		if fighter_id in STORY_BOSSES:
+			continue
 		if requires_unlock and not ProfileData.is_fighter_unlocked(fighter_id):
 			continue
 		result.append(fighter_id)
-	if VERSUS_ALL_FIGHTERS:
-		result.append("sea_beast")
 	return result
 
 func _preview_versus_character(id: String) -> void:

@@ -189,7 +189,8 @@ def build(char):
 
     for suffix, phase, stretch in (("a", 2.1, 1.08), ("b", 4.2, 0.93)):
         save(projectile(load(char, "ult"), phase, 9.0, stretch), char, f"ult_{suffix}")
-    for suffix, degrees, scale in (("a", 24, 0.9), ("b", -27, 1.08)):
+    # Nem todos têm esfera própria (o Ninja não tem orb.png).
+    for suffix, degrees, scale in (("a", 24, 0.9), ("b", -27, 1.08)) if (SRC / char / "orb.png").exists() else ():
         save(orb(load(char, "orb"), degrees, scale), char, f"orb_{suffix}")
 
     # Quem tem o andar refeito (stride.py) não usa quadros intermediários do walk.
@@ -197,7 +198,7 @@ def build(char):
         first, second = load(char, f"walk{step}"), load(char, f"walk{step % 5 + 1}")
         save(walk_between(first, second), char, f"walk{step}_a")
 
-    rig = Rig(load(char, "idle"), RIGS[char])
+    rig = Rig(load(char, RIGS[char].get("source", "idle")), RIGS[char])
     for name, frame in FRAMES[char].items():
         save(rig.pose(frame), char, name)
 
